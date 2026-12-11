@@ -178,7 +178,7 @@ async function bes(env, req, user) {
   ];
   let text = '', out = null;
   try {
-    out = await env.AI.run('@cf/google/gemma-4-26b-a4b-it', { messages: msgs, max_tokens: 450, temperature: 0.6 });
+    out = await env.AI.run('@cf/google/gemma-4-26b-a4b-it', { messages: msgs, max_tokens: 600, temperature: 0.6, chat_template_kwargs: { enable_thinking: false } });
     text = out?.response ?? out?.choices?.[0]?.message?.content ?? out?.result?.response ?? '';
     if (typeof text !== 'string') text = String(text || '');
   } catch (e) {
