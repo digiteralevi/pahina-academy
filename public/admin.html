@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tl" data-theme="dark" data-acc="violet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin • Pahina Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+<script>try{const l=JSON.parse(localStorage.getItem('pa-look')||'{}');if(l.theme)document.documentElement.dataset.theme=l.theme;if(l.acc)document.documentElement.dataset.acc=l.acc}catch(e){}</script>
+<style>body{padding-bottom:40px}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}.kpis div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.kpis b{display:block;font-size:28px;font-weight:800}.kpis span{font-size:13px;color:var(--mute)}
+.list{display:grid;gap:8px}.item{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}.item small{color:var(--mute);display:block;margin-top:4px}
+.tabsA{display:flex;gap:8px;overflow-x:auto;margin:10px 0 16px}.tabsA button{flex:none;min-height:42px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-weight:600}.tabsA button.on{background:var(--grad);color:#fff;border-color:transparent}
+.pane{display:none}.pane.on{display:block}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><div class="mark">P</div><div>Pahina Academy<small>Admin dashboard</small></div></a><a class="btn ghost sm" href="/" style="margin-left:auto">Back to Academy</a></div></header>
+<div class="wrap" id="app"><p class="mute">Loading...</p></div>
+<div class="toast" id="toast" hidden></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;setTimeout(()=>e.hidden=true,3000)};
+async function api(p,b){const r=await fetch('/api'+p,b===undefined?{}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Error');return d}
+const day=s=>String(s||'').slice(0,16).replace('T',' ');
+let D,tab='wishes',ann=[];
+async function load(){
+ try{D=await api('/admin/overview')}catch(e){$('#app').innerHTML=`<h1>Admin</h1><p>${esc(e.message)} <a href="/">Mag-sign in muna</a> gamit ang admin Gmail.</p>`;return}
+ try{ann=JSON.parse(D.settings.announcements||'[]')}catch(e){ann=[]}
+ draw();
+}
+function draw(){
+ const s=D.students,active=s.filter(x=>x.last_seen&&new Date(x.last_seen.replace(' ','T')+'Z')>Date.now()-7*864e5).length;
+ const pending=D.submissions.filter(x=>x.status==='pending').length;
+ $('#app').innerHTML=`<h1>Admin</h1>
+ <div class="kpis"><div><b>${s.length}</b><span>students</span></div><div><b>${active}</b><span>active this week</span></div><div><b>${D.wishes.length}</b><span>hinahanap nila</span></div><div><b>${pending}</b><span>to review</span></div></div>
+ <div class="tabsA">${[['wishes','Hinahanap nila'],['questions','Tanong kay Bes'],['students','Students'],['quizzes','Quiz answers'],['reviews','Final Challenge'],['settings','Community + Announcements']].map(([k,l])=>`<button data-t="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
+ <div class="pane ${tab==='wishes'?'on':''}"><p class="mute">Mga gusto o hinahanap ng students na wala pa sa Academy. Galing kay Bes at sa Profile form.</p><div class="list">${D.wishes.map(w=>`<div class="item">${esc(w.wish)}<small>${esc(w.name||'Student')} • ${day(w.at)}${w.source&&w.source!=='form'?` • sinabi kay Bes: "${esc(w.source)}"`:' • galing sa form'}</small></div>`).join('')||'<p class="mute">Wala pa.</p>'}</div></div>
+ <div class="pane ${tab==='questions'?'on':''}"><p class="mute">Latest 300 na tanong ng students kay Bes.</p><div class="list">${D.questions.map(q=>`<div class="item">${esc(q.content)}<small>${esc(q.name||'Student')} • ${day(q.at)}</small></div>`).join('')||'<p class="mute">Wala pa.</p>'}</div></div>
+ <div class="pane ${tab==='students'?'on':''}"><div class="card" style="padding:6px 16px"><div class="scroll"><table class="stack"><thead><tr><th>Student</th><th>Work / Goal</th><th class="n">Lessons</th><th class="n">Quizzes</th><th>Last seen</th></tr></thead><tbody>${s.map(x=>`<tr><td data-l="Student"><b>${esc(x.name)}</b><br><span class="mute" style="font-size:13px">${esc(x.email)}</span></td><td data-l="Work / Goal">${esc(x.role)}<br><span class="mute" style="font-size:13px">${esc(x.goal)}</span></td><td data-l="Lessons" class="n">${x.lessons}</td><td data-l="Quizzes" class="n">${x.quizzes_passed}</td><td data-l="Last seen">${day(x.last_seen)}${x.cert?'<br><span class="tag ok">Graduate</span>':''}</td></tr>`).join('')}</tbody></table></div></div></div>
+ <div class="pane ${tab==='quizzes'?'on':''}"><div class="list">${D.quizzes.map(q=>`<div class="item"><b>${esc(q.name)}</b> • ${esc(q.lesson_id)} • ${q.score}/${q.total} ${q.passed?'<span class="tag ok">Passed</span>':'<span class="tag l">Not yet</span>'} • ${q.attempts} attempt(s)<small style="white-space:pre-line;color:var(--ink);margin-top:8px">${esc(q.written)}</small><small>${day(q.at)}</small></div>`).join('')||'<p class="mute">Wala pa.</p>'}</div></div>
+ <div class="pane ${tab==='reviews'?'on':''}"><p class="mute">Pag in-approve mo ang Final Challenge, automatic na lalabas ang certificate ng student.</p><div class="list">${D.submissions.map(x=>`<div class="item"><b>${esc(x.name)}</b> • ${esc(x.kind)} • <span class="tag ${x.status==='approved'?'ok':x.status==='pending'?'':'l'}">${esc(x.status)}</span><br><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.link)}</a>${x.notes?`<small>${esc(x.notes)}</small>`:''}
+  ${x.status==='pending'?`<div style="display:grid;gap:8px;margin-top:10px"><textarea rows="2" id="fb${x.id}" placeholder="Feedback para sa student"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-rv="${x.id}" data-s="approved">Approve${x.kind==='final'?' + issue certificate':''}</button><button class="btn sm ghost" data-rv="${x.id}" data-s="needs_work">Needs work</button></div></div>`:''}</div>`).join('')||'<p class="mute">Wala pang submissions.</p>'}</div></div>
+ <div class="pane ${tab==='settings'?'on':''}">
+  <div class="card"><h3>Community link</h3><p class="mute" style="font-size:15px">Private FB Group, Messenger community o Discord. Lalabas sa Home ng students. Iwanang blank para "coming soon."</p><form id="cf" style="display:grid;gap:10px"><input id="cl" placeholder="https://facebook.com/groups/..." value="${esc(D.settings.community_link||'')}"><button class="btn">Save link</button></form></div>
+  <div class="card" style="margin-top:16px"><h3>Announcements</h3><p class="mute" style="font-size:15px">Lalabas sa Home. Max 10, pinakabago sa taas.</p><div class="list" id="annList">${ann.map((a,i)=>`<div class="item"><b>${esc(a.title)}</b> ${esc(a.body)}<small>${esc(a.date)} • <button class="more" data-del="${i}" style="padding:0">Delete</button></small></div>`).join('')}</div>
+  <form id="af" style="display:grid;gap:10px;margin-top:12px"><input id="at" placeholder="Title (e.g. Bagong lesson!)" maxlength="120"><textarea id="ab" rows="2" placeholder="Details" maxlength="600"></textarea><button class="btn">Post announcement</button></form></div>
+ </div>`;
+}
+document.addEventListener('click',async e=>{
+ const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;draw();return}
+ const r=e.target.closest('[data-rv]');if(r){try{const x=await api('/admin/review',{id:+r.dataset.rv,status:r.dataset.s,feedback:$('#fb'+r.dataset.rv).value});toast(x.certificate?'Approved! Certificate '+x.certificate:'Saved');load()}catch(err){toast(err.message)}return}
+ const d=e.target.closest('[data-del]');if(d){ann.splice(+d.dataset.del,1);await saveAnn();return}
+});
+async function saveAnn(){try{await api('/admin/settings',{announcements:ann});toast('Saved');load()}catch(e){toast(e.message)}}
+document.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(e.target.id==='cf'){try{await api('/admin/settings',{community_link:$('#cl').value.trim()});toast('Saved');load()}catch(err){toast(err.message)}}
+ if(e.target.id==='af'){const title=$('#at').value.trim();if(!title)return;ann.unshift({date:new Date().toLocaleDateString('en-PH',{month:'short',day:'numeric'}),title,body:$('#ab').value.trim()});await saveAnn()}
+});
+load();
+</script>
+</body>
+</html>

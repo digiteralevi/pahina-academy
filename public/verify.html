@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tl" data-theme="light" data-acc="violet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify certificate • Pahina Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+<style>body{padding:0}.box{max-width:560px;margin:8vh auto;padding:0 16px}</style>
+</head>
+<body>
+<div class="box">
+ <a class="logo" href="/"><div class="mark">P</div><div>Pahina Academy<small>Client Solutions • by Digitera Levi</small></div></a>
+ <h1 style="margin-top:28px">Verify a certificate</h1>
+ <p class="mute">I-type ang certificate code (example: PCSA-2026-00001).</p>
+ <form id="f" class="form" style="margin-top:14px"><label>Certificate code<input id="code" autocomplete="off" required></label><button class="btn">Verify</button></form>
+ <div id="out" class="card" style="margin-top:16px" hidden></div>
+</div>
+<script>
+const out=document.getElementById('out'),inp=document.getElementById('code');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function check(code){
+  out.hidden=false;out.textContent='Checking...';
+  try{const r=await fetch('/api/verify?code='+encodeURIComponent(code));const d=await r.json();
+   out.innerHTML=d.valid?`<span class="tag ok">Valid certificate ✓</span><h2 style="margin-top:12px">${esc(d.name)}</h2><p>natapos ang <b>${esc(d.course)}</b> sa Pahina Client Solutions Academy.</p><p class="mute" style="font-size:14px;margin-bottom:0">Code ${esc(d.code)} • Issued ${esc(String(d.issuedAt).slice(0,10))}<br>Certificate of completion ng isang free online course. Hindi government-accredited na diploma.</p>`
+   :`<span class="tag l">Hindi makita</span><p style="margin-bottom:0">Walang certificate na ganitong code. I-check ang spelling, o i-message ang student.</p>`;
+  }catch(e){out.textContent='Hindi maka-connect. Try ulit.'}
+}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();check(inp.value.trim())});
+const q=new URLSearchParams(location.search).get('code');if(q){inp.value=q;check(q)}
+</script>
+</body>
+</html>

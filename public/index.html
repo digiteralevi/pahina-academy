@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tl" data-theme="dark" data-acc="violet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pahina Academy • Website & Funnel Strategist</title>
+<meta name="description" content="Free Taglish course para sa VAs at SMMs: maging website at funnel strategist. Short lessons, situation quizzes, templates at certificate.">
+<meta name="theme-color" content="#07060e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+<script>try{const l=JSON.parse(localStorage.getItem('pa-look')||'{}');if(l.theme)document.documentElement.dataset.theme=l.theme;if(l.acc)document.documentElement.dataset.acc=l.acc}catch(e){}</script>
+</head>
+<body class="out">
+
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#home"><div class="mark" aria-hidden="true">P</div><div>Pahina Academy<small>Client Solutions • by Digitera Levi</small></div></a>
+  <nav class="nav" id="nav"></nav>
+  <button class="iconbtn tm" id="themeBtn" aria-label="Light or dark mode"></button>
+  <button class="avatar av" data-go="me" aria-label="Profile"></button>
+ </div>
+</header>
+
+<main id="main">
+<div class="view on loading" id="v-loading">Saglit lang...</div>
+
+<!-- LOGIN -->
+<section class="view enroll glow" id="v-login">
+ <div class="wrap">
+  <div>
+   <span class="tag">Free • Batch 1 • Enrollment open</span>
+   <h1 style="margin-top:14px">From VA or SMM, to <span class="gtext">website at funnel strategist.</span></h1>
+   <p class="mute" style="max-width:52ch;font-size:17px">Libre 'to. Short lessons, totoong client situations, templates na magagamit mo agad, at certificate pag natapos mo. Kaya kahit phone lang ang gamit mo.</p>
+   <div class="steps"><span>1. Sign in</span><span>2. Gawin ang Student ID</span><span>3. Learn</span><span>4. Quiz at Challenge</span><span>5. Graduate</span></div>
+   <div class="form">
+    <b>Mag-enroll gamit ang Google account mo</b>
+    <div class="gbox" id="gBtn"></div>
+    <p class="mute" style="font-size:13px;margin:0" id="loginMsg">Name at email lang ang kukunin namin sa Google. Walang password na kailangan.</p>
+   </div>
+   <p class="mute" style="font-size:13px;margin-top:14px">May certificate na? <a href="/verify">I-verify dito</a></p>
+  </div>
+  <div class="idwrap orbs"><div class="idcard" aria-hidden="true"><div class="hd"><div class="logo" style="font-size:14px"><div class="mark" style="width:30px;height:30px;font-size:14px;border-radius:9px">P</div>Pahina Academy</div><div class="chip"></div></div><div class="bd"><div class="photo">You</div><dl><div><dt>Student</dt><dd class="nm2">Ikaw na 'to</dd></div><div><dt>Course</dt><dd>Website &amp; Funnel Strategist</dd></div><div><dt>Batch</dt><dd>1 • Dec 2026</dd></div></dl></div><div class="ft"><span>Future strategist</span><span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div></div>
+ </div>
+</section>
+
+<!-- ENROLL / ONBOARDING -->
+<section class="view enroll glow" id="v-enroll">
+ <div class="wrap">
+  <div>
+   <span class="tag">Step 2 of 2</span>
+   <h1 style="margin-top:14px">Gawin natin ang <span class="gtext">Student ID</span> mo.</h1>
+   <form class="form" id="enrollForm" novalidate>
+    <label for="fName">Pangalan mo (ito ang lalabas sa certificate)<input id="fName" autocomplete="name" maxlength="60" required></label>
+    <label for="fRole">Ano ang work mo ngayon?<select id="fRole"><option>Virtual Assistant</option><option>Social Media Manager</option><option>Freelancer (iba pa)</option><option>Nagsisimula pa lang</option></select></label>
+    <label for="fGoal">Ano ang goal mo in 30 days?<select id="fGoal"><option>Makuha ang first website client ko</option><option>Mag-add ng website service sa current clients ko</option><option>Matuto muna, chill lang</option></select></label>
+    <label for="fMarket">Sino ang target clients mo?<select id="fMarket"><option>Local PH small businesses</option><option>International clients</option><option>Both / hindi pa sure</option></select></label>
+    <button class="btn" type="submit">Tara, start na!</button>
+    <p class="mute" style="font-size:13px;margin:0">Tap ang photo box sa ID para mag-add ng picture mo. Optional lang.</p>
+   </form>
+  </div>
+  <div class="idwrap orbs"><div class="idslot"></div></div>
+ </div>
+</section>
+
+<!-- HOME -->
+<section class="view" id="v-home"><div class="wrap">
+ <div class="hello"><label class="avatar lg av" style="cursor:pointer" aria-label="Add photo"></label><div><p class="mute" style="margin:0" id="today"></p><h1 id="hi">Hi!</h1><p class="mute" style="margin:4px 0 0" id="goalLine"></p></div></div>
+ <div class="grid2">
+  <div>
+   <div class="card next" id="nextCard"></div>
+   <div class="stats" id="stats"></div>
+   <p class="sec">Learning path</p>
+   <ul class="path" id="miniPath"></ul>
+   <button class="btn ghost" data-go="learn">Tingnan ang buong path</button>
+  </div>
+  <div style="display:grid;gap:16px">
+   <div class="card"><div class="prog"><svg class="ring" id="ring" viewBox="0 0 120 120" aria-hidden="true"></svg><div><div class="big" id="pct">0%</div><div class="mute">ng available lessons, tapos na</div><p style="margin:8px 0 0;font-size:15px" id="pctNote"></p></div></div></div>
+   <div class="card"><h3>Badges</h3><div class="badges" id="badges"></div></div>
+   <div class="card comm" id="commCard"></div>
+   <div class="card ann" id="annCard"></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- LEARN -->
+<section class="view" id="v-learn"><div class="wrap">
+ <h1>Learning path</h1>
+ <p class="mute">Bukas na ang lahat ng lessons na live. Bagong lessons, inilalabas weekly. Pinaka-sulit kung in order ka.</p>
+ <p class="sec">Free • Website &amp; Funnel Strategist</p>
+ <ul class="path" id="fullPath"></ul>
+ <p class="sec">Pro tracks • Paid, coming soon</p>
+ <div class="pro">
+  <div class="mod"><header><h3>Lead Generation Funnel Specialist</h3><span class="tag paid">Pro</span></header><p>Lead magnet, booking at follow-up funnels para sa local businesses.</p></div>
+  <div class="mod"><header><h3>Mini Apps na Paulit-ulit Mabebenta</h3><span class="tag paid">Pro</span></header><p>Gumawa ng small apps na nag-a-automate ng work ng business owners, tapos ibenta sa maraming clients.</p></div>
+  <div class="mod"><header><h3>White-label Pahina Tools</h3><span class="tag paid">Pro</span></header><p>I-resell ang Pahina tools under your own brand. Hindi mo na kailangang mag-build from scratch.</p></div>
+ </div>
+</div></section>
+
+<!-- LESSON -->
+<section class="view" id="v-lesson"><div class="wrap" id="lessonWrap"></div></section>
+
+<!-- QUIZ -->
+<section class="view" id="v-quiz"><div class="wrap" style="max-width:780px" id="quizWrap"></div></section>
+
+<!-- GRADES -->
+<section class="view" id="v-grades"><div class="wrap">
+ <h1>Report card</h1>
+ <p class="mute">Lahat ng progress at scores mo, per module.</p>
+ <div class="card" style="margin-top:16px;padding:6px 16px"><div class="scroll"><table class="stack"><thead><tr><th>Module</th><th class="n">Lessons</th><th class="n">Quizzes passed</th><th>Status</th></tr></thead><tbody id="gBody"></tbody></table></div></div>
+ <div class="card" style="margin-top:16px" id="finalCard"></div>
+ <button class="btn ghost" style="margin-top:16px" data-go="cert">Tingnan ang certificate mo</button>
+</div></section>
+
+<!-- CERT -->
+<section class="view" id="v-cert"><div class="wrap">
+ <h1>Certificate mo</h1>
+ <p class="mute" id="certIntro"></p>
+ <div class="lock" style="margin-top:18px" id="certLock">
+  <div class="cert">
+   <div class="seal"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+   <div class="of">Pahina Client Solutions Academy • powered by Digitera Levi</div>
+   <h2 style="margin-top:14px;font-size:clamp(22px,4vw,32px)">Certificate of Completion</h2>
+   <p style="margin-top:14px">Ibinibigay ang certificate na 'to kay</p>
+   <div class="nm" id="certName"></div>
+   <p>dahil natapos niya ang</p>
+   <div class="crs">Website &amp; Funnel Strategist</div>
+   <p style="font-size:14px;color:#5d5880">8 modules, lahat ng situation quizzes, 6 portfolio projects at ang Final Challenge</p>
+   <div class="sig"><div>levi<br><span style="color:#5d5880">Founder, Digitera Levi</span></div><div class="qrbox"><div class="qr" id="qr"></div><span><b id="certCode"></b><br><span style="color:#5d5880">Scan para i-verify<br><span id="certUrl"></span></span></span></div></div>
+   <p style="font-size:12px;color:#5d5880;margin-top:18px">Certificate of completion ng isang free online course. Hindi ito government-accredited na diploma.</p>
+  </div>
+  <div class="ovl" id="certOvl"><div><b>Locked pa</b><p style="margin:6px 0 0;font-size:15px">Tapusin ang 8 modules at ang Final Challenge. Pag na-approve, dito lalabas ang certificate mo.</p></div></div>
+ </div>
+ <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap" id="certBtns" hidden><button class="btn" id="printCert">Download / Print</button><a class="btn ghost" id="verifyLink" href="#">Open verify page</a></div>
+</div></section>
+
+<!-- TOOLKIT -->
+<section class="view" id="v-toolkit"><div class="wrap">
+ <h1>Toolkit</h1>
+ <p class="mute">Done-for-you templates, scripts at tools. I-copy sa Google Drive mo, i-edit, gamitin agad sa client. Libre lahat para sa students.</p>
+ <div class="fchips" id="fchips"></div>
+ <div class="res" id="res"></div>
+</div></section>
+
+<!-- ME -->
+<section class="view" id="v-me"><div class="wrap">
+ <h1>Profile</h1>
+ <div class="grid2" style="margin-top:18px">
+  <div style="display:grid;gap:16px">
+   <div class="card">
+    <h3>Itsura ng app mo</h3>
+    <p class="mute" style="font-size:15px">Pili ka ng kulay na bet mo. Sa'yo lang 'to, hindi sa ibang students.</p>
+    <div class="sw" id="sw"></div>
+    <p style="font-weight:600;margin-top:18px">Mode</p>
+    <div class="seg" id="seg"><button data-t="light">Light</button><button data-t="dark">Dark</button></div>
+   </div>
+   <div class="card">
+    <h3>May hinahanap ka pa ba sa Academy?</h3>
+    <p class="mute" style="font-size:15px">Topic, template, tool, kahit ano. Babasahin 'to ni levi.</p>
+    <form id="wishForm" style="display:grid;gap:10px"><textarea id="wishText" rows="3" maxlength="300" placeholder="Sana may lesson about..."></textarea><button class="btn" type="submit">I-send kay levi</button></form>
+   </div>
+   <div class="card" id="adminCard" hidden><h3>Admin</h3><p class="mute" style="font-size:15px">Students, quiz results, Final Challenge reviews at lahat ng hinahanap nila kay Bes.</p><a class="btn" href="/admin">Open admin dashboard</a></div>
+  </div>
+  <div>
+   <div class="idwrap orbs" style="padding-top:8px"><div class="idslot"></div></div>
+   <div class="card" style="margin-top:10px"><dl style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;font-size:15px"><dt class="mute">Email</dt><dd style="margin:0;overflow-wrap:anywhere" id="meEmail"></dd><dt class="mute">Work</dt><dd style="margin:0" id="meRole"></dd><dt class="mute">Goal</dt><dd style="margin:0" id="meGoal"></dd><dt class="mute">Market</dt><dd style="margin:0" id="meMarket"></dd></dl>
+   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><button class="btn ghost" data-go="enroll">I-edit ang info</button><button class="btn ghost" id="rmPhoto">Tanggalin ang photo</button><button class="btn ghost" id="logout">Sign out</button></div></div>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<button class="fab" id="fab" aria-label="Chat with Bes"><span class="bf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01" stroke-linecap="round" stroke-width="3"/></svg></span><span class="lbl">Ask Bes</span></button>
+<section class="chat" id="chat" aria-label="Bes, Academy buddy">
+ <header><div class="avatar" style="width:40px;height:40px">B</div><div><b>Bes</b><small>Your Academy buddy • AI, puwedeng magkamali</small></div><button class="x" id="chatX" aria-label="Close">×</button></header>
+ <div class="msgs" id="msgs" aria-live="polite"></div>
+ <div class="chips" id="chips"></div>
+ <form id="chatF"><input id="chatI" placeholder="Type mo lang, kahit ano..." autocomplete="off" maxlength="800" aria-label="Message"><button aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 12 20 4l-6 16-3-7z"/></svg></button></form>
+</section>
+
+<nav class="tabs" id="tabs"></nav>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="/vendor/qrcode.js"></script>
+<script src="/content.js"></script>
+<script src="/app.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="window.gsiReady&&window.gsiReady()"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT, google_sub TEXT UNIQUE NOT NULL, email TEXT NOT NULL, name TEXT NOT NULL, role TEXT DEFAULT '', goal TEXT DEFAULT '', market TEXT DEFAULT '', photo TEXT, theme TEXT DEFAULT 'dark', acc TEXT DEFAULT 'violet', enrolled INTEGER DEFAULT 0, created_at TEXT DEFAULT (datetime('now')), last_seen TEXT);
+CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, user_id INTEGER NOT NULL, expires_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS progress(user_id INTEGER NOT NULL, lesson_id TEXT NOT NULL, done_at TEXT DEFAULT (datetime('now')), PRIMARY KEY(user_id, lesson_id));
+CREATE TABLE IF NOT EXISTS quiz_results(user_id INTEGER NOT NULL, lesson_id TEXT NOT NULL, score INTEGER, total INTEGER, written TEXT, passed INTEGER, attempts INTEGER DEFAULT 1, at TEXT DEFAULT (datetime('now')), PRIMARY KEY(user_id, lesson_id));
+CREATE TABLE IF NOT EXISTS submissions(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, kind TEXT NOT NULL, link TEXT, notes TEXT, status TEXT DEFAULT 'pending', feedback TEXT, at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS certificates(code TEXT PRIMARY KEY, user_id INTEGER UNIQUE NOT NULL, issued_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS bes_messages(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, role TEXT, content TEXT, at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS bes_wishes(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, wish TEXT, source TEXT, at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS admins(email TEXT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT);
+CREATE INDEX IF NOT EXISTS idx_bes_user ON bes_messages(user_id, at);
