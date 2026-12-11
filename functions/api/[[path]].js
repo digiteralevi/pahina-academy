@@ -176,13 +176,13 @@ async function bes(env, req, user) {
     { role: 'system', content: BES_SYSTEM + `\n\nStudent na kausap mo: ${first}. Work: ${user.role || 'hindi pa sinabi'}. Goal: ${user.goal || 'hindi pa sinabi'}.` },
     ...history.map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: clip(m.content, 800) }))
   ];
-  let text = '';
+  let text = '', out = null;
   try {
-    const out = await env.AI.run('@cf/google/gemma-4-26b-a4b-it', { messages: msgs, max_tokens: 450, temperature: 0.6 });
+    out = await env.AI.run('@cf/google/gemma-4-26b-a4b-it', { messages: msgs, max_tokens: 450, temperature: 0.6 });
     text = out?.response ?? out?.choices?.[0]?.message?.content ?? out?.result?.response ?? '';
     if (typeof text !== 'string') text = String(text || '');
   } catch (e) {
-    return json({ reply: null, fallback: true });
+    return json({ reply: null, fallback: true, why: String(e && e.message || e).slice(0, 200), hasAI: !!env.AI });
   }
   text = text.trim();
   // Wish capture: the model tags things students want that the Academy doesn't have yet.
@@ -191,7 +191,7 @@ async function bes(env, req, user) {
   const stmts = [env.DB.prepare("INSERT INTO bes_messages(user_id,role,content) VALUES(?,'assistant',?)").bind(user.id, clip(text, 3000))];
   for (const w of wishes) stmts.push(env.DB.prepare("INSERT INTO bes_wishes(user_id,wish,source) VALUES(?,?,?)").bind(user.id, w, last));
   await env.DB.batch(stmts);
-  if (!text) return json({ reply: null, fallback: true });
+  if (!text) return json({ reply: null, fallback: true, why: 'empty', raw: JSON.stringify(out).slice(0, 300) });
   return json({ reply: text });
 }
 
