@@ -341,9 +341,9 @@ body.out .sbtn{display:none}
 .pflive{display:grid;gap:12px}
 .slug{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
 .slug span{flex:none;padding:0 0 0 12px;color:var(--mute);font-size:14px;white-space:nowrap}
-@media(max-width:640px){.slug{display:grid}.slug span{padding:10px 14px 0;font-size:13px;white-space:normal;overflow-wrap:anywhere}.slug input{padding:2px 14px 10px;font-weight:600}}
 .slug input{border:0;padding-left:2px;background:none}
 .slug input:focus{outline:none}
+@media(max-width:640px){.slug{display:grid}.slug span{padding:10px 14px 0;font-size:13px;white-space:normal;overflow-wrap:anywhere}.slug input{padding:2px 14px 10px;font-weight:600}}
 .pflive .rowbtns{margin-top:0}
 .pfprev{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:12px}
 .pfbar{display:flex;justify-content:space-between;align-items:center;padding:0 6px 10px}
