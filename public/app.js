@@ -77,7 +77,10 @@ function show() {
   $('#fab').classList.remove('away');
   window.scrollTo(0, 0);
 }
-document.addEventListener('click', async e => { const b = e.target.closest('.pbox .copy'); if (!b) return; const t = b.parentElement.querySelector('pre').innerText; try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1800); } catch (err) { toast('Hindi ma-copy. I-long press at i-copy na lang.'); } });
+const plang = () => { try { return localStorage.getItem('pa-plang') || 'tl'; } catch (e) { return 'tl'; } };
+function applyPL(l) { l = l || plang(); $$('.pbox').forEach(bx => { if (!bx.querySelector('pre[data-pl="' + l + '"]')) return; bx.querySelectorAll('pre[data-pl]').forEach(p => p.hidden = p.dataset.pl !== l); bx.querySelectorAll('.plang [data-pl]').forEach(x => { x.classList.toggle('on', x.dataset.pl === l); x.setAttribute('aria-pressed', x.dataset.pl === l); }); }); }
+document.addEventListener('click', e => { const b = e.target.closest('.pbox .plang [data-pl]'); if (!b) return; try { localStorage.setItem('pa-plang', b.dataset.pl); } catch (err) {} applyPL(b.dataset.pl); });
+document.addEventListener('click', async e => { const b = e.target.closest('.pbox .copy'); if (!b) return; const box = b.closest('.pbox'); const t = (box.querySelector('pre:not([hidden])') || box.querySelector('pre')).innerText; try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1800); } catch (err) { toast('Hindi ma-copy. I-long press at i-copy na lang.'); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && !b.disabled) { e.preventDefault(); go(b.dataset.go); } });
 addEventListener('hashchange', show);
 
@@ -231,6 +234,7 @@ function renderLesson(id) {
     <div class="card"><h3>May tanong?</h3><p style="font-size:15px;margin-bottom:0">Tap ang <b>Ask Bes</b> sa baba. Kung may hinahanap ka pang wala dito, sabihin mo lang kay Bes, makakarating kay levi.</p></div>
    </aside>
   </div>`;
+  applyPL();
   $$('.act').forEach(c => { c.checked = localStorage.getItem('pa-act-' + c.dataset.k) === '1'; c.addEventListener('change', () => localStorage.setItem('pa-act-' + c.dataset.k, c.checked ? '1' : '0')); });
   const tq = $('#toQuiz'); if (tq) tq.addEventListener('click', () => { markDone(l.id); go('quiz/' + l.id); });
   const md = $('#markDone'); if (md) md.addEventListener('click', async () => { await markDone(l.id); go(nxt ? 'lesson/' + nxt.id : 'home'); if (!nxt) toast('Nice! Tapos mo na lahat ng live lessons.'); });

@@ -325,6 +325,7 @@ window.COURSE = {
 <ol><li><b>Huwag i-paste ang private info.</b> Pangalan at number ng customers, address, passwords, GCash o bank details, at confidential na files ni client. Palitan ng "[Customer A]" o "[presyo]." Kung client docs, magpaalam muna kay client.</li><li><b>Ikaw pa rin ang editor.</b> Nag-iimbento minsan ang AI ng presyo, stats, testimonials at "guaranteed results." Basahin at i-check lahat bago i-post o i-send. Pag may mali, ikaw ang mananagot, hindi ang AI.</li></ol>
 
 <h3><span>4</span>Real example</h3>
+<p class="mute" style="font-size:14px">Tip: May <b>Taglish</b> at <b>English</b> version ang bawat prompt box dito. I-tap ang English kung international ang client mo, o kung mas sanay kang mag-prompt in English.</p>
 <p>Si Mae, SMM ng <b>Crumbs by Tin</b>, isang home bakery sa QC, ₱7,000 a month. Ito ang 5 tasks na ginagawa niya every week, vague vs expert.</p>
 
 <p class="vlab">Example 1: Caption</p>
@@ -333,7 +334,7 @@ window.COURSE = {
 <p><b>Lumabas:</b> "Indulge in the heavenly taste of our freshly baked Ube Pandesal! Soft, fluffy, and bursting with flavor, perfect for breakfast or merienda. Order now and treat yourself! #UbePandesal #Bakery #Yummy #SweetTooth"</p>
 <p>Walang presyo, walang paano mag-order, English na pang-hotel, at puwedeng gamitin ng kahit anong bakery sa mundo.</p>
 <p><b>Expert prompt:</b></p>
-<div class="pbox"><button class="copy" type="button">Copy</button><pre class="prompt">Ikaw ay SMM ng Crumbs by Tin, isang home bakery sa Teachers Village, QC. Taglish ang page, casual at parang kapitbahay ang tono.
+<div class="pbox"><div class="ptop"><div class="plang" role="group" aria-label="Language"><button type="button" data-pl="tl" class="on">Taglish</button><button type="button" data-pl="en">English</button></div><button class="copy" type="button">Copy</button></div><pre class="prompt" data-pl="tl">Ikaw ay SMM ng Crumbs by Tin, isang home bakery sa Teachers Village, QC. Taglish ang page, casual at parang kapitbahay ang tono.
 
 Context: Bagong product: ube cheese pandesal, 12 pcs for ₱180. Pre-order lang, cut-off every Thursday 6 PM, pick-up Saturday o via Lalamove. Karamihan ng customers ay working moms, 25 to 40, nag-o-order para sa baon at merienda ng pamilya.
 
@@ -343,7 +344,17 @@ Format: 3 versions. Max 4 short lines bawat isa. First line ay hook na pang-stop
 
 Constraints: Walang "indulge," "elevate," "heavenly." Walang emoji at hashtag. Huwag magdagdag ng promo o presyo na wala dito.
 
-Example ng tono na pumatok dati: "Ubos na naman ang ensaymada by 10 AM. Kaya ngayong linggo, dinoble na namin."</pre></div>
+Example ng tono na pumatok dati: "Ubos na naman ang ensaymada by 10 AM. Kaya ngayong linggo, dinoble na namin."</pre><pre class="prompt" data-pl="en" hidden>You are the social media manager of Crumbs by Tin, a home bakery in Teachers Village, Quezon City. The page sounds casual and friendly, like a neighbor.
+
+Context: New product: ube cheese pandesal, 12 pcs for PHP 180. Pre-order only, cut-off every Thursday 6 PM, pick-up on Saturday or via Lalamove. Most customers are working moms, 25 to 40, who order for their family's baon and merienda.
+
+Task: Write a Facebook caption announcing the ube cheese pandesal.
+
+Format: 3 versions. Max 4 short lines each. The first line is a scroll-stopping hook. The last line is the CTA: comment "ORDER" to get the order form.
+
+Constraints: Write the captions in Taglish, because the customers are Filipino. No "indulge," "elevate," or "heavenly." No emojis or hashtags. Don't add any promo or price that isn't listed here.
+
+Example of a caption that did well on the page: "Ubos na naman ang ensaymada by 10 AM. Kaya ngayong linggo, dinoble na namin."</pre></div>
 <p><b>Lumabas (1 sa 3 versions):</b></p>
 <blockquote class="good">"Yung baon na hindi na kailangang painitin.<br>Ube cheese pandesal, 12 pcs for ₱180.<br>Pre-order hanggang Thursday 6 PM, pick-up Saturday o Lalamove.<br>Comment ORDER at ise-send namin ang form."</blockquote>
 <p>Bakit iba? Alam ng AI ang presyo, ang deadline, ang customer at ang tono. Kaya specific, at may malinaw na next step ang customer.</p>
@@ -354,7 +365,7 @@ Example ng tono na pumatok dati: "Ubos na naman ang ensaymada by 10 AM. Kaya nga
 <blockquote class="bad">"Paano ko sasabihin sa client na hindi kasama ang TikTok?"</blockquote>
 <p><b>Lumabas:</b> Isang mahabang English letter na nagsisimula sa "Dear Valued Client, I hope this message finds you well..." at may 4 paragraphs. Masyadong formal para sa Messenger, at mukhang galit ka.</p>
 <p><b>Expert prompt:</b></p>
-<div class="pbox"><button class="copy" type="button">Copy</button><pre class="prompt">Ikaw ay experienced freelance SMM na magaling mag-handle ng clients nang friendly pero may boundaries.
+<div class="pbox"><div class="ptop"><div class="plang" role="group" aria-label="Language"><button type="button" data-pl="tl" class="on">Taglish</button><button type="button" data-pl="en">English</button></div><button class="copy" type="button">Copy</button></div><pre class="prompt" data-pl="tl">Ikaw ay experienced freelance SMM na magaling mag-handle ng clients nang friendly pero may boundaries.
 
 Context: Client ko ang owner ng isang home bakery. ₱7,000/month ang rate ko para sa FB at IG: 12 posts a month at pag-reply sa comments. Ngayon gusto niyang idagdag ang TikTok "same rate na lang." Gusto ko siyang i-keep na client at ayokong ma-offend siya. Puwede kong gawin ang TikTok as add-on.
 
@@ -362,7 +373,15 @@ Task: Sumulat ng Messenger reply sa kanya.
 
 Format: Max 5 short lines, Taglish, may "po." Isang malinaw na tanong sa dulo.
 
-Constraints: Huwag mag-sorry nang sobra. Huwag maglagay ng exact na presyo ng add-on, sasabihin ko lang na magse-send ako ng quote. Walang emoji.</pre></div>
+Constraints: Huwag mag-sorry nang sobra. Huwag maglagay ng exact na presyo ng add-on, sasabihin ko lang na magse-send ako ng quote. Walang emoji.</pre><pre class="prompt" data-pl="en" hidden>You are an experienced freelance social media manager who handles clients in a friendly way, with clear boundaries.
+
+Context: My client owns a home bakery. My rate is PHP 7,000/month for Facebook and Instagram: 12 posts a month plus replying to comments. Now the owner wants to add TikTok "for the same rate." I want to keep this client and I don't want to offend them. I can do TikTok as an add-on.
+
+Task: Write a Messenger reply to the owner.
+
+Format: Max 5 short lines, in Taglish, with "po." End with one clear question.
+
+Constraints: Don't over-apologize. Don't give an exact price for the add-on; just say I'll send a quote. No emojis.</pre></div>
 <p><b>Lumabas:</b></p>
 <blockquote class="good">"Thank you po sa tiwala, gusto ko rin pong ma-try ang TikTok para sa Crumbs! Sa current package po natin, FB at IG po ang sakop. Puwede ko pong idagdag ang TikTok as add-on, may sariling plan at video schedule. Send ko po ang quote bukas, okay lang po ba?"</blockquote>
 <p>Bakit iba? Alam ng AI ang scope, ang goal mo (i-keep si client), at ang channel (Messenger, hindi email). Kaya maikli, magalang, at may boundary.</p>
@@ -372,7 +391,7 @@ Constraints: Huwag mag-sorry nang sobra. Huwag maglagay ng exact na presyo ng ad
 <blockquote class="bad">"Gawan mo ako ng content calendar for December."</blockquote>
 <p><b>Lumabas:</b> 31 araw ng "Day 1: Share a fun fact. Day 2: Behind the scenes. Day 3: Customer testimonial..." Walang kinalaman sa bakery, walang Christmas orders, at sobrang dami para sa 12-post package.</p>
 <p><b>Expert prompt:</b></p>
-<div class="pbox"><button class="copy" type="button">Copy</button><pre class="prompt">Ikaw ay content strategist ng isang home bakery sa QC na pre-order lang.
+<div class="pbox"><div class="ptop"><div class="plang" role="group" aria-label="Language"><button type="button" data-pl="tl" class="on">Taglish</button><button type="button" data-pl="en">English</button></div><button class="copy" type="button">Copy</button></div><pre class="prompt" data-pl="tl">Ikaw ay content strategist ng isang home bakery sa QC na pre-order lang.
 
 Context: Goal this December: mapuno ang Christmas pre-orders ng ube cheese pandesal, ensaymada at food tray bilang regalo. Cut-off ng Christmas orders: Dec 20. Package ko: 12 posts sa December, 3 posts a week (Mon, Wed, Fri). Pumapatok sa page: behind-the-scenes ng pagbe-bake at customer photos (may permiso).
 
@@ -382,7 +401,17 @@ Format: Table na may columns: Date, Post type (photo/reel/carousel), Topic, Hook
 
 Constraints: May at least 2 posts na nagpapaalala ng Dec 20 cut-off. Huwag mag-imbento ng discount. Taglish ang hooks.
 
-Pagkatapos ng table, bigyan mo ako ng 1 line kung bakit ganito ang pagkakasunod-sunod.</pre></div>
+Pagkatapos ng table, bigyan mo ako ng 1 line kung bakit ganito ang pagkakasunod-sunod.</pre><pre class="prompt" data-pl="en" hidden>You are the content strategist of a pre-order-only home bakery in Quezon City.
+
+Context: Goal this December: fill up Christmas pre-orders for ube cheese pandesal, ensaymada, and food trays as gifts. Christmas order cut-off: Dec 20. My package: 12 posts in December, 3 posts a week (Mon, Wed, Fri). What performs well on the page: behind-the-scenes baking and customer photos (with permission).
+
+Task: Create a December content calendar.
+
+Format: A table with columns: Date, Post type (photo/reel/carousel), Topic, Hook (first line), CTA. Exactly 12 rows.
+
+Constraints: At least 2 posts must remind followers of the Dec 20 cut-off. Don't make up discounts. Write the hooks in Taglish.
+
+After the table, give me 1 line on why you ordered the posts this way.</pre></div>
 <p><b>Lumabas:</b> Isang table na may 12 rows, Mon-Wed-Fri. Unang week ay "Paano namin ginagawa ang ensaymada" (reel), pangalawa ay gift ideas, at Dec 15 at Dec 19 ay may "5 araw na lang bago ang cut-off." May dahilan pa kung bakit nauuna ang behind-the-scenes bago ang hard sell.</p>
 <p>Bakit iba? May goal, may deadline, may bilang ng posts, at alam ng AI kung ano ang pumapatok. Kaya plan na siya, hindi listahan ng random ideas.</p>
 
@@ -391,7 +420,7 @@ Pagkatapos ng table, bigyan mo ako ng 1 line kung bakit ganito ang pagkakasunod-
 <blockquote class="bad">"Gumawa ka ng proposal para sa SMM services."</blockquote>
 <p><b>Lumabas:</b> 2-page na template na puno ng "[Client Name]," "We are a results-driven agency," at "Guaranteed 300% growth in engagement." Hindi ka agency, at bawal mangako ng ganyan.</p>
 <p><b>Expert prompt:</b></p>
-<div class="pbox"><button class="copy" type="button">Copy</button><pre class="prompt">Ikaw ay freelance SMM na sumusulat ng simple at malinaw na 1-page proposal para sa small business owners sa Pilipinas.
+<div class="pbox"><div class="ptop"><div class="plang" role="group" aria-label="Language"><button type="button" data-pl="tl" class="on">Taglish</button><button type="button" data-pl="en">English</button></div><button class="copy" type="button">Copy</button></div><pre class="prompt" data-pl="tl">Ikaw ay freelance SMM na sumusulat ng simple at malinaw na 1-page proposal para sa small business owners sa Pilipinas.
 
 Context: Galing ako sa 15-min discovery call sa isang milk tea shop sa Marikina. Notes ko:
 - Owner ang nagre-reply sa DMs, madalas gabi na. "Ang dami nagtatanong ng price pero hindi bumibili."
@@ -404,7 +433,20 @@ Task: Sumulat ng 1-page proposal.
 Format: Sections: (1) "Ang sinabi n'yo" gamit ang words ng owner, (2) Option A at Option B na may kasama at presyo, (3) Timeline, (4) Next step: "Reply GO, Option A or B."
 Option A: ₱6,000, 12 posts + saved replies. Option B: ₱8,000, Option A + weekly report at 4 reels.
 
-Constraints: Taglish, simple. Walang "guaranteed," walang imbentong stats o past clients. Max 300 words.</pre></div>
+Constraints: Taglish, simple. Walang "guaranteed," walang imbentong stats o past clients. Max 300 words.</pre><pre class="prompt" data-pl="en" hidden>You are a freelance social media manager who writes simple, clear 1-page proposals for small business owners in the Philippines.
+
+Context: I just had a 15-minute discovery call with a milk tea shop in Marikina. My notes:
+- The owner answers the DMs, often late at night. "So many people ask for the price but don't buy."
+- Only 2 to 3 posts a week, no schedule.
+- Goal: more orders on weekdays.
+- Budget: around PHP 5,000 to PHP 8,000 a month.
+
+Task: Write a 1-page proposal.
+
+Format: Sections: (1) "What you told me," using the owner's own words, (2) Option A and Option B with inclusions and price, (3) Timeline, (4) Next step: "Reply GO, Option A or B."
+Option A: PHP 6,000, 12 posts + saved replies. Option B: PHP 8,000, Option A + weekly report and 4 reels.
+
+Constraints: Simple Taglish. No "guaranteed," no made-up stats or past clients. Max 300 words.</pre></div>
 <p><b>Lumabas:</b> Isang 1-page proposal na nagsisimula sa "Sabi n'yo po, ang dami nagtatanong ng price pero hindi bumibili," tapos 2 malinaw na options at next step. Puwede nang i-paste sa proposal template mo sa Toolkit.</p>
 <p>Bakit iba? Ginamit ng AI ang totoong call notes mo at ang presyo na <i>ikaw</i> ang nag-set. Ikaw ang strategist, siya ang taga-ayos ng words.</p>
 
@@ -413,7 +455,7 @@ Constraints: Taglish, simple. Walang "guaranteed," walang imbentong stats o past
 <blockquote class="bad">"Magkano dapat singil ng SMM sa Pilipinas?"</blockquote>
 <p><b>Lumabas:</b> "Rates vary depending on experience, scope, and location. Typically ₱5,000 to ₱50,000..." Sobrang lawak, walang basis, at hindi mo alam kung saan galing ang numbers.</p>
 <p><b>Expert prompt:</b></p>
-<div class="pbox"><button class="copy" type="button">Copy</button><pre class="prompt">Ikaw ay business coach ng mga freelancer. Tulungan mo akong i-compute ang rate ko gamit LANG ang numbers na ibibigay ko. Huwag kang gumamit ng market rates na hindi mo sigurado.
+<div class="pbox"><div class="ptop"><div class="plang" role="group" aria-label="Language"><button type="button" data-pl="tl" class="on">Taglish</button><button type="button" data-pl="en">English</button></div><button class="copy" type="button">Copy</button></div><pre class="prompt" data-pl="tl">Ikaw ay business coach ng mga freelancer. Tulungan mo akong i-compute ang rate ko gamit LANG ang numbers na ibibigay ko. Huwag kang gumamit ng market rates na hindi mo sigurado.
 
 Context: Inquiry ng client: 12 FB posts a month + pag-reply sa comments, 1 page.
 Oras ko bawat post (caption + design + scheduling): 1.5 hours.
@@ -424,7 +466,18 @@ Target ko: ₱350 per hour.
 Task: I-compute ang total hours at ang monthly rate.
 
 Format: Table: Item, Hours, Subtotal. Tapos total, at isang rounded na "quote price."
-Pagkatapos, sumulat ng 3-line Messenger reply na nag-eexplain ng rate sa client, Taglish, walang sorry.</pre></div>
+Pagkatapos, sumulat ng 3-line Messenger reply na nag-eexplain ng rate sa client, Taglish, walang sorry.</pre><pre class="prompt" data-pl="en" hidden>You are a business coach for freelancers. Help me compute my rate using ONLY the numbers I give you. Don't use market rates you're not sure about.
+
+Context: Client inquiry: 12 Facebook posts a month + replying to comments, 1 page.
+My time per post (caption + design + scheduling): 1.5 hours.
+Replying to comments: 20 minutes a day, 22 days a month.
+Monthly report: 1 hour.
+My target: PHP 350 per hour.
+
+Task: Compute the total hours and the monthly rate.
+
+Format: A table: Item, Hours, Subtotal. Then the total, and a rounded "quote price."
+After that, write a 3-line Messenger reply explaining the rate to the client, in Taglish, with no apology.</pre></div>
 <p><b>Lumabas:</b> Table: posts 18 hours, replies mga 7.3 hours, report 1 hour, total mga 26.3 hours. Sa ₱350 per hour, mga ₱9,217, rounded quote ₱9,200. Plus isang maikling reply na "12 posts at daily replies sa comments po ang kasama, kaya ₱9,200 po a month."</p>
 <p>Bakit iba? Hindi mo pinahulaan sa AI ang presyo mo. Ikaw ang nagbigay ng oras at target, at ang AI ang nag-compute at nag-ayos ng words. <b>Laging i-double check ang math.</b></p>
 
@@ -432,9 +485,38 @@ Pagkatapos, sumulat ng 3-line Messenger reply na nag-eexplain ng rate sa client,
 <p>Hindi kailangang perfect ang first try. Huwag mag-umpisa ulit sa vague. Mag-follow up nang specific:</p>
 <ul><li>"Version 2 ang pinakamalapit. Gawin mong mas maikli, 3 lines lang."</li><li>"Masyadong formal. Isulat ulit na parang nagme-Messenger ka sa kakilala."</li><li>"Tanggalin ang lahat ng claim na wala sa binigay ko."</li><li>"Ano pa ang kailangan mong malaman para gumanda 'to? Tanungin mo ako."</li></ul>
 
+<p class="vlab">International client? English ang output</p>
+<p>Same 7 parts pa rin. Pero sa foreign client, dagdagan mo ng 3 bagay:</p>
+<ul><li><b>Anong klaseng English at tono.</b> "Natural US English" o "UK English," at "friendly but professional."</li><li><b>Currency at time zone.</b> "USD," "Client is in New York (EST)." Para tama ang presyo at oras sa output.</li><li><b>Mga stiff na phrase na iiwasan.</b> "Kindly," "revert back," "do the needful," "Dear Sir/Madam." Tama sa grammar, pero tunog-template sa foreign client.</li></ul>
+<p>Puwede kang mag-prompt sa Taglish at humingi ng English na output. Ang mahalaga, kumpleto ang context.</p>
+<p><b>Vague prompt:</b></p>
+<blockquote class="bad">"Reply to my client, he wants another revision."</blockquote>
+<p><b>Lumabas:</b> "Dear Sir/Madam, Kindly be informed that the revisions have already been consumed. Please revert back at your earliest convenience regarding additional charges." Tama ang grammar, pero malamig at parang naiinis ka.</p>
+<p><b>Expert prompt:</b></p>
+<div class="pbox"><div class="ptop"><div class="plang" role="group" aria-label="Language"><button type="button" data-pl="tl" class="on">Taglish</button><button type="button" data-pl="en">English</button></div><button class="copy" type="button">Copy</button></div><pre class="prompt" data-pl="tl">Ikaw ay freelance web designer na nagwo-work with US small business owners at nagsusulat in natural, friendly US English.
+
+Context: Client ko ay isang life coach sa Texas. Nag-agree kami in writing sa USD 500 landing page na may 2 rounds of revisions. Tapos na ang 2 rounds. Ngayon, gusto niya ng 3rd round para palitan ang layout at colors. Okay lang sa akin gawin as add-on: USD 60 per extra round.
+
+Task: Sumulat ng email reply sa client.
+
+Format: Max 5 short sentences. Warm, confident, hindi defensive. Isang simpleng tanong sa dulo.
+
+Constraints: Iwasan ang stiff na phrases gaya ng "kindly," "revert back," "do the needful" at "Dear Sir/Madam." Huwag mag-sorry tungkol sa scope. Huwag mangako ng deadline, iko-confirm ko pag nag-reply na siya.</pre><pre class="prompt" data-pl="en" hidden>You are a freelance web designer who works with US small business owners and writes in natural, friendly US English.
+
+Context: My client is a life coach in Texas. We agreed in writing on a USD 500 landing page with 2 rounds of revisions. Both rounds are done. Now the client wants a 3rd round to change the layout and colors. I'm happy to do it as an add-on: USD 60 per extra round.
+
+Task: Write an email reply to the client.
+
+Format: Max 5 short sentences. Warm and confident, not defensive. End with one simple question.
+
+Constraints: Avoid stiff phrases like "kindly," "revert back," "do the needful," and "Dear Sir/Madam." Don't apologize for the scope. Don't promise a deadline; I'll confirm it once they reply.</pre></div>
+<p><b>Lumabas:</b></p>
+<blockquote class="good">"Hi Dana, thanks so much for the feedback! We've used the two revision rounds included in our agreement, and I'd love to help with the new layout and colors. I can do a third round as an add-on for USD 60. Want me to go ahead?"</blockquote>
+<p>Bakit iba? Alam ng AI kung anong English, kung magkano, at kung ano ang scope. Kaya friendly, malinaw ang boundary, at may next step.</p>
+
 <p class="vlab">Copy-ready template: pang-lahat ng task</p>
-<p>I-save 'to sa Notes ng phone mo. Palitan lang ang laman ng [ ].</p>
-<div class="pbox"><button class="copy" type="button">Copy</button><pre class="prompt">Role: Ikaw ay [anong expert, halimbawa: SMM ng isang (business type) sa (city)].
+<p>I-save 'to sa Notes ng phone mo. Palitan lang ang laman ng [ ]. Piliin ang English kung English ang gusto mong gamitin.</p>
+<div class="pbox"><div class="ptop"><div class="plang" role="group" aria-label="Language"><button type="button" data-pl="tl" class="on">Taglish</button><button type="button" data-pl="en">English</button></div><button class="copy" type="button">Copy</button></div><pre class="prompt" data-pl="tl">Role: Ikaw ay [anong expert, halimbawa: SMM ng isang (business type) sa (city)].
 
 Context: [Ano ang business, ano ang ibinebenta, magkano, paano mag-order. Sino ang customers. Ano ang nangyayari ngayon o ano ang goal.]
 
@@ -446,7 +528,19 @@ Constraints: [Mga bawal na words, walang emoji, walang imbentong presyo o claims
 
 Example: [I-paste ang 1 sample ng tono na gusto mo, kung meron.]
 
-Bago ka sumagot, tanungin mo muna ako ng hanggang 3 tanong kung may kulang na info.</pre></div>
+Bago ka sumagot, tanungin mo muna ako ng hanggang 3 tanong kung may kulang na info.</pre><pre class="prompt" data-pl="en" hidden>Role: You are [what kind of expert, for example: social media manager for a (business type) in (city or country)].
+
+Context: [What the business is, what it sells, how much, how to order. Who the customers are. What's happening now or what the goal is.]
+
+Task: [One clear thing to do.]
+
+Format: [How many versions, how long, table or list, and what language. For an international client: "natural US English" or "UK English."]
+
+Constraints: [Banned words, no emojis, no made-up prices or claims, the tone you want.]
+
+Example: [Paste 1 sample of the tone you want, if you have one.]
+
+Before you answer, ask me up to 3 questions if any info is missing.</pre></div>
 
 <p class="vlab">Next level: ang Pahina VA Career Coach</p>
 <p>Ito ang expert prompting na ginawang buong coach. Isang prompt lang, at nagiging personal VA coach mo ang ChatGPT, Claude o Gemini: 5-day full-focus bootcamp na may assessment, graded tasks, mock clients at Save Code para makapag-continue ka. <a href="https://pahina-va-coach.vercel.app" target="_blank" rel="noopener">Buksan at i-copy ang prompt dito</a>.</p>
@@ -476,7 +570,7 @@ Bago ka sumagot, tanungin mo muna ako ng hanggang 3 tanong kung may kulang na in
     { c: 'Templates', t: 'doc', n: 'Sample service agreement', d: 'Plain-English agreement: scope, revisions, payment, ownership. Hindi legal advice.', f: 'Google Doc', url: '' },
     { c: 'Templates', t: 'doc', n: 'Portfolio project briefs', d: '4 ready briefs: dental booking page, bakery order funnel, business audit, coach lead magnet.', f: 'Google Doc', url: '' },
     { c: 'Scripts', t: 'script', n: 'Outreach script bank', d: 'FB, IG at email outreach, follow-ups, at replies pag sinabing "mahal."', f: 'Google Doc', url: '' },
-    { c: 'Scripts', t: 'script', n: 'AI prompt templates', d: 'Copy-ready prompts para sa captions, client replies, content calendar, proposal at rate quote.', f: 'In-app', url: '#lesson/m8l8' },
+    { c: 'Scripts', t: 'script', n: 'AI prompt templates', d: 'Copy-ready prompts, Taglish at English, para sa captions, client replies, content calendar, proposal, rate quote at international clients.', f: 'In-app', url: '#lesson/m8l8' },
     { c: 'Scripts', t: 'script', n: '"I got it!" client messages', d: 'Ready replies pag may problem, delay o pagkakamali.', f: 'In-app', url: '#lesson/m1l2' },
     { c: 'Calculators', t: 'sheet', n: 'Rate at pricing calculator', d: 'Per hour o per package. Lalabas ang presyo, 50/50 split at effective hourly rate, sa PHP at USD.', f: 'In-app', url: '#rates' },
     { c: 'Calculators', t: 'sheet', n: 'Lead list tracker', d: 'Business, observation, date sent, reply, next follow-up.', f: 'Google Sheet', url: '' },
