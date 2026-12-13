@@ -285,7 +285,7 @@ function renderRes() {
   $('#fchips').innerHTML = cats.map(c => `<button class="${c === fil ? 'on' : ''}" data-f="${esc(c)}">${esc(c)}</button>`).join('');
   $('#res').innerHTML = C.toolkit.filter(r => fil === 'All' || r.c === fil).map(r => {
     const lk = !r.url, inApp = r.url && r.url.startsWith('#');
-    const btn = lk ? '<span class="mute" style="font-size:13px">Ilalabas this week</span>' : inApp ? `<a class="btn sm ghost" href="${esc(r.url)}">Open</a>` : `<a class="btn sm" href="${esc(r.url)}" target="_blank" rel="noopener">Copy to my Drive</a>`;
+    const btn = lk ? '<span class="mute" style="font-size:13px">Ilalabas this week</span>' : inApp ? `<a class="btn sm ghost" href="${esc(r.url)}">Open</a>` : `<a class="btn sm" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.b || 'Copy to my Drive')}</a>`;
     return `<div class="ri ${lk ? 'lk' : ''}"><div class="ty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${tIcon[r.t] || tIcon.doc}</svg></div><h3>${esc(r.n)}</h3><p>${esc(r.d)}</p><div class="meta"><span class="tag l">${esc(r.f)}</span>${btn}</div></div>`;
   }).join('');
 }

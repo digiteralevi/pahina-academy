@@ -448,6 +448,9 @@ Example: [I-paste ang 1 sample ng tono na gusto mo, kung meron.]
 
 Bago ka sumagot, tanungin mo muna ako ng hanggang 3 tanong kung may kulang na info.</pre></div>
 
+<p class="vlab">Next level: ang Pahina VA Career Coach</p>
+<p>Ito ang expert prompting na ginawang buong coach. Isang prompt lang, at nagiging personal VA coach mo ang ChatGPT, Claude o Gemini: 5-day full-focus bootcamp na may assessment, graded tasks, mock clients at Save Code para makapag-continue ka. <a href="https://pahina-va-coach.vercel.app" target="_blank" rel="noopener">Buksan at i-copy ang prompt dito</a>.</p>
+
 <h3><span>5</span>Your turn</h3>`,
           actions: [
             'Kunin ang huling vague prompt na ginamit mo sa ChatGPT o ibang AI. Isulat ulit gamit ang 7 parts, tapos i-compare ang dalawang output.',
@@ -477,6 +480,7 @@ Bago ka sumagot, tanungin mo muna ako ng hanggang 3 tanong kung may kulang na in
     { c: 'Scripts', t: 'script', n: '"I got it!" client messages', d: 'Ready replies pag may problem, delay o pagkakamali.', f: 'In-app', url: '#lesson/m1l2' },
     { c: 'Calculators', t: 'sheet', n: 'Project pricing calculator', d: 'I-tick ang items, lalabas ang price, 50/50 split at effective hourly rate. May USD tab.', f: 'Google Sheet', url: '' },
     { c: 'Calculators', t: 'sheet', n: 'Lead list tracker', d: 'Business, observation, date sent, reply, next follow-up.', f: 'Google Sheet', url: '' },
+    { c: 'Guides', t: 'tool', n: 'Pahina VA Career Coach', d: 'Isang prompt na ginagawang personal VA coach ang ChatGPT, Claude o Gemini. 5-day full-focus bootcamp na may graded tasks at mock clients.', f: 'Free page', b: 'Open the coach', url: 'https://pahina-va-coach.vercel.app' },
     { c: 'Guides', t: 'doc', n: '30-day First Client plan', d: 'Week-by-week plan from niche to first proposal.', f: 'In-app', url: '#learn' }
   ]
 };
