@@ -73,7 +73,8 @@ function show() {
   $$('#nav [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === tab));
   $$('#tabs [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === (tab === 'cert' ? 'grades' : tab)));
   if (v === 'enroll' && U) { $('#fName').value = U.name || ''; $('#fRole').value = U.role || 'Virtual Assistant'; $('#fGoal').value = U.goal || 'Makuha ang first website client ko'; $('#fMarket').value = U.market || 'Local PH small businesses'; }
-  $('#fab').style.display = !U || !U.enrolled || v === 'enroll' ? 'none' : '';
+  $('#fab').style.display = !U || !U.enrolled || v === 'enroll' || v === 'portfolio' ? 'none' : '';
+  $('#fab').classList.remove('away');
   window.scrollTo(0, 0);
 }
 document.addEventListener('click', async e => { const b = e.target.closest('.pbox .copy'); if (!b) return; const t = b.parentElement.querySelector('pre').innerText; try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1800); } catch (err) { toast('Hindi ma-copy. I-long press at i-copy na lang.'); } });
@@ -718,7 +719,11 @@ $('#nicheWrap').addEventListener('click', e => {
 });
 
 // ---------- portfolio builder ----------
-let PF = null, pfInq = [], pfDirty = false, pfDev = 'd', pending = null;
+let PF = null, pfInq = [], pfDirty = false, pfDev = innerWidth < 700 ? 'm' : 'd', pending = null;
+// On phones, tuck the Ask Bes button away while scrolling down so it never sits on top of content.
+let lastY = 0;
+addEventListener('scroll', () => { const y = root.scrollTop || scrollY, f = $('#fab'); if (innerWidth <= 780 && f) f.classList.toggle('away', y > lastY && y > 80); lastY = y; }, { passive: true });
+const slugFix = v => String(v || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/-{2,}/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
 const slugify = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
 const ROLE_TITLE = { 'Virtual Assistant': 'Virtual Assistant', 'Social Media Manager': 'Social Media Manager', 'Freelancer (iba pa)': 'Freelancer', 'Nagsisimula pa lang': 'Virtual Assistant' };
 const pfGet = p => p.split('.').reduce((o, k) => o == null ? undefined : o[k], PF.data);
@@ -779,7 +784,8 @@ function pfRenderForm() {
 function pfRenderLive() {
   const live = PF.saved && PF.published;
   $('#pfLive').innerHTML = `<div class="mch"><b>Link ng portfolio mo</b>${live ? '<span class="tag ok">Live</span>' : PF.saved ? '<span class="tag l">Draft, private pa</span>' : '<span class="tag l">Hindi pa naka-save</span>'}</div>
-   <div class="slug"><span>${esc(location.host)}/p/</span><input id="pfSlug" value="${esc(PF.slug)}" maxlength="40" aria-label="Link name" autocapitalize="off" spellcheck="false"></div>
+   <div class="slug"><span>${esc(location.host)}/p/</span><input id="pfSlug" value="${esc(PF.slug)}" maxlength="40" aria-label="Link name" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+   <small class="mute" style="font-size:13px;margin-top:-6px">Maliliit na letra, numbers at gitling (-) lang. Example: ana-reyes-va</small>
    <label class="check"><input type="checkbox" id="pfPub" ${PF.published ? 'checked' : ''}>I-publish (makikita ng kahit sino na may link)</label>
    <div class="rowbtns"><button class="btn" id="pfSave" ${pfDirty || !PF.saved ? '' : 'disabled'}>${pfDirty || !PF.saved ? 'Save' : 'Saved'}</button>${live ? `<button class="btn ghost" id="pfCopy">Copy link</button><a class="btn ghost" href="/p/${esc(PF.slug)}" target="_blank" rel="noopener">Open</a>` : ''}</div>`;
 }
@@ -843,9 +849,13 @@ $('#pfLive').addEventListener('input', e => {
   if (e.target.id === 'pfSlug') { const v = e.target.value.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').slice(0, 40); if (v !== e.target.value) e.target.value = v; PF.slug = v; pfMark(); }
   if (e.target.id === 'pfPub') { PF.published = e.target.checked; pfMark(); }
 });
+$('#pfLive').addEventListener('change', e => { if (e.target.id === 'pfSlug') { const f = slugFix(e.target.value); if (f !== e.target.value) { e.target.value = f; PF.slug = f; pfPreview(); } } });
 $('#pfLive').addEventListener('click', async e => {
   if (e.target.id === 'pfSave') {
-    const b = e.target; b.disabled = true; b.textContent = 'Saving...';
+    const b = e.target, fixed = slugFix(PF.slug);
+    if (fixed !== PF.slug) { PF.slug = fixed; const si = $('#pfSlug'); if (si) si.value = fixed; }
+    if (PF.slug.length < 3) { toast('Gawing at least 3 letters ang link mo.'); const si = $('#pfSlug'); if (si) si.focus(); return; }
+    b.disabled = true; b.textContent = 'Saving...';
     try {
       const r = await api('/portfolio', { slug: PF.slug, published: PF.published, data: PF.data });
       PF.saved = true; pfDirty = false; pfMeta = { slug: r.slug, published: r.published };

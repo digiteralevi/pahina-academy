@@ -209,7 +209,9 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:24px;z-index:7;height:56px;padding:0 20px 0 8px;border-radius:99px;border:1px solid var(--glassline);background:var(--grad);color:#fff;font-weight:700;display:flex;align-items:center;gap:10px;box-shadow:0 18px 40px -16px color-mix(in srgb,var(--a1) 80%,transparent)}
 .fab .bf{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
 [hidden]{display:none!important}
-@media(max-width:780px){.fab{bottom:76px;padding:0 8px}.fab .lbl{display:none}}
+@media(max-width:780px){.fab{bottom:76px;padding:0 8px}.fab .lbl{display:none}body{padding-bottom:150px}}
+.fab{transition:transform .25s,opacity .25s}
+.fab.away{transform:translateY(24px) scale(.8);opacity:0;pointer-events:none}
 .chat{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:92px;z-index:8;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100svh - 120px));display:none;flex-direction:column;border-radius:24px;overflow:hidden;background:color-mix(in srgb,var(--solid) 94%,transparent);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
 .chat.on{display:flex}
 @media(max-width:780px){.chat{bottom:12px;height:calc(100svh - 84px)}}
@@ -338,7 +340,8 @@ body.out .sbtn{display:none}
 .inq:first-child{border-top:0;padding-top:0}
 .pflive{display:grid;gap:12px}
 .slug{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
-.slug span{padding:0 0 0 12px;color:var(--mute);font-size:14px;white-space:nowrap}
+.slug span{flex:none;padding:0 0 0 12px;color:var(--mute);font-size:14px;white-space:nowrap}
+@media(max-width:640px){.slug{display:grid}.slug span{padding:10px 14px 0;font-size:13px;white-space:normal;overflow-wrap:anywhere}.slug input{padding:2px 14px 10px;font-weight:600}}
 .slug input{border:0;padding-left:2px;background:none}
 .slug input:focus{outline:none}
 .pflive .rowbtns{margin-top:0}
