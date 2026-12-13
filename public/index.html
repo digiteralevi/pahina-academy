@@ -19,6 +19,7 @@
  <div class="wrap">
   <a class="logo" href="#home"><div class="mark" aria-hidden="true">P</div><div>Pahina Academy<small>Client Solutions • by Digitera Levi</small></div></a>
   <nav class="nav" id="nav"></nav>
+  <button class="sbtn" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
   <button class="iconbtn tm" id="themeBtn" aria-label="Light or dark mode"></button>
   <button class="avatar av" data-go="me" aria-label="Profile"></button>
  </div>
@@ -79,6 +80,7 @@
   <div style="display:grid;gap:16px">
    <div class="card"><div class="prog"><svg class="ring" id="ring" viewBox="0 0 120 120" aria-hidden="true"></svg><div><div class="big" id="pct">0%</div><div class="mute">ng available lessons, tapos na</div><p style="margin:8px 0 0;font-size:15px" id="pctNote"></p></div></div></div>
    <div class="card"><h3>Badges</h3><div class="badges" id="badges"></div></div>
+   <div class="card"><h3>Mga tool mo</h3><p class="mute" style="font-size:15px;margin:4px 0 0">Libre lahat. Tap lang para buksan.</p><div class="apps mini" id="homeApps"></div></div>
    <div class="card comm" id="commCard"></div>
    <div class="card ann" id="annCard"></div>
   </div>
@@ -89,6 +91,7 @@
 <section class="view" id="v-learn"><div class="wrap">
  <h1>Learning path</h1>
  <p class="mute">Bukas na ang lahat ng lessons na live. Bagong lessons, inilalabas weekly. Pinaka-sulit kung in order ka.</p>
+ <div class="card ovr" id="overall"></div>
  <p class="sec">Free • Website &amp; Funnel Strategist</p>
  <ul class="path" id="fullPath"></ul>
  <p class="sec">Pro tracks • Paid, coming soon</p>
@@ -109,14 +112,18 @@
 <section class="view" id="v-grades"><div class="wrap">
  <h1>Report card</h1>
  <p class="mute">Lahat ng progress at scores mo, per module.</p>
- <div class="card" style="margin-top:16px;padding:6px 16px"><div class="scroll"><table class="stack"><thead><tr><th>Module</th><th class="n">Lessons</th><th class="n">Quizzes passed</th><th>Status</th></tr></thead><tbody id="gBody"></tbody></table></div></div>
+ <div class="card" style="margin-top:16px;padding:6px 16px"><div class="scroll"><table class="stack"><thead><tr><th>Module</th><th>Progress</th><th class="n">Quizzes passed</th><th>Status</th><th>Certificate</th></tr></thead><tbody id="gBody"></tbody></table></div></div>
  <div class="card" style="margin-top:16px" id="finalCard"></div>
  <button class="btn ghost" style="margin-top:16px" data-go="cert">Tingnan ang certificate mo</button>
 </div></section>
 
 <!-- CERT -->
 <section class="view" id="v-cert"><div class="wrap">
- <h1>Certificate mo</h1>
+ <h1>Certificates mo</h1>
+ <p class="mute">May certificate ka bawat module na matapos mo, at isang malaking certificate pag natapos mo ang buong course. Lahat may QR at verify link.</p>
+ <p class="sec">Module certificates</p>
+ <div class="mcg" id="mcGrid"></div>
+ <p class="sec">Course certificate</p>
  <p class="mute" id="certIntro"></p>
  <div class="lock" style="margin-top:18px" id="certLock">
   <div class="cert">
@@ -136,10 +143,50 @@
  <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap" id="certBtns" hidden><button class="btn" id="printCert">Download / Print</button><a class="btn ghost" id="verifyLink" href="#">Open verify page</a></div>
 </div></section>
 
+<!-- MODULE CERT -->
+<section class="view" id="v-mcert"><div class="wrap">
+ <button class="btn ghost sm" data-go="cert">← Lahat ng certificates</button>
+ <h1 style="margin-top:16px">Module certificate</h1>
+ <p class="mute" id="mcIntro"></p>
+ <div style="margin-top:18px" id="mcWrap"></div>
+ <div class="rowbtns" id="mcBtns"><button class="btn" id="mcPng">Download picture (PNG)</button><button class="btn ghost" id="mcPrint">Print o i-save as PDF</button><button class="btn ghost" id="mcCopy">Copy verify link</button></div>
+</div></section>
+
+<!-- PORTFOLIO -->
+<section class="view" id="v-portfolio"><div class="wrap wide">
+ <button class="btn ghost sm" data-go="toolkit">← Toolkit</button>
+ <h1 style="margin-top:16px">Portfolio builder</h1>
+ <p class="mute" style="max-width:64ch">Punan lang ang mga box. Habang nagta-type ka, makikita mo agad ang itsura sa kanan. Pag ready na, i-publish para may link ka nang ipapakita sa clients.</p>
+ <div class="pfgrid">
+  <div class="pff" id="pfForm"><div class="card">Saglit lang...</div></div>
+  <aside class="pfside">
+   <div class="card pflive" id="pfLive"></div>
+   <div class="pfprev"><div class="pfbar"><b>Live preview</b><div class="seg sm" id="pfDev"><button data-d="m">Phone</button><button data-d="d" class="on">Laptop</button></div></div><div class="pfscreen" id="pfScreen"><iframe id="pfFrame" title="Portfolio preview" sandbox="allow-scripts allow-popups"></iframe></div></div>
+   <div class="card up"><span class="tag">Next level</span><h3 style="margin-top:10px">Gusto mo ng buong website na may booking at checkout?</h3><p class="mute" style="font-size:15px">Ang portfolio ay pang-showcase. Pag ready ka na sa full website o sales funnel para sa sarili mo o sa client, gamitin ang Pahina Builder.</p><a class="btn sm ghost" href="https://pahinabuilderpage.vercel.app" target="_blank" rel="noopener">Tingnan ang Pahina Builder</a></div>
+  </aside>
+ </div>
+</div></section>
+
+<!-- RATES -->
+<section class="view" id="v-rates"><div class="wrap">
+ <button class="btn ghost sm" data-go="toolkit">← Toolkit</button>
+ <h1 style="margin-top:16px">Rate calculator</h1>
+ <p class="mute" style="max-width:64ch">Alamin kung magkano dapat ang singil mo, per hour o per package, sa PHP at USD. Ilagay lang ang numbers mo, kami na ang bahala sa math.</p>
+ <div class="seg" id="rcMode" style="margin-top:14px"><button data-m="hr" class="on">Per hour</button><button data-m="pkg">Per package</button></div>
+ <div class="grid2" style="margin-top:16px"><div class="card" id="rcForm"></div><div id="rcOut" style="display:grid;gap:16px"></div></div>
+</div></section>
+
+<!-- NICHE -->
+<section class="view" id="v-niche"><div class="wrap" style="max-width:860px" id="nicheWrap"></div></section>
+
 <!-- TOOLKIT -->
 <section class="view" id="v-toolkit"><div class="wrap">
  <h1>Toolkit</h1>
- <p class="mute">Done-for-you templates, scripts at tools. I-copy sa Google Drive mo, i-edit, gamitin agad sa client. Libre lahat para sa students.</p>
+ <p class="mute">Lahat ng tools at templates mo, nasa isang lugar. Libre lahat para sa students.</p>
+ <p class="sec">Apps na nasa loob ng Academy</p>
+ <div class="apps" id="apps"></div>
+ <p class="sec">Templates, scripts at guides</p>
+ <p class="mute" style="font-size:15px;margin-top:-6px">I-copy sa Google Drive mo, i-edit, gamitin agad sa client.</p>
  <div class="fchips" id="fchips"></div>
  <div class="res" id="res"></div>
 </div></section>
@@ -183,8 +230,16 @@
 <nav class="tabs" id="tabs"></nav>
 <div class="toast" id="toast" role="status" hidden></div>
 
+<div class="srch" id="srch" hidden role="dialog" aria-modal="true" aria-label="Search">
+ <div class="sbox">
+  <div class="sin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" placeholder="Ano ang hinahanap mo? Example: presyo, portfolio, galit na client" autocomplete="off" aria-label="Search"><button class="x" id="sx" aria-label="Close">Esc</button></div>
+  <div class="sres" id="sres"></div>
+ </div>
+</div>
+
 <script src="/vendor/qrcode.js"></script>
 <script src="/content.js"></script>
+<script src="/pf-render.js"></script>
 <script src="/app.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer onload="window.gsiReady&&window.gsiReady()"></script>
 </body>
