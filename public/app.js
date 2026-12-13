@@ -69,6 +69,7 @@ function show() {
   $('#fab').style.display = !U || !U.enrolled || v === 'enroll' ? 'none' : '';
   window.scrollTo(0, 0);
 }
+document.addEventListener('click', async e => { const b = e.target.closest('.pbox .copy'); if (!b) return; const t = b.parentElement.querySelector('pre').innerText; try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1800); } catch (err) { toast('Hindi ma-copy. I-long press at i-copy na lang.'); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && !b.disabled) { e.preventDefault(); go(b.dataset.go); } });
 addEventListener('hashchange', show);
 

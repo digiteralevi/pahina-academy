@@ -146,6 +146,11 @@ input,textarea,select{font:16px "Plus Jakarta Sans",sans-serif;padding:12px 14px
 .lsn blockquote{margin:10px 0;padding:12px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
 .lsn .bad{border-left:4px solid var(--bad)}.lsn .good{border-left:4px solid var(--ok)}
 .lsn ol,.lsn ul{padding-left:22px}.lsn li{margin:6px 0}
+.lsn .vlab{margin:34px 0 6px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.pbox{position:relative;margin:10px 0;border-radius:14px;background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--ok)}
+.pbox pre.prompt{margin:0;padding:14px 16px;padding-top:44px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.pbox .copy{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--acc)}
+.pbox .copy.ok{color:var(--ok)}
 .key{font-weight:700;font-size:19px;line-height:1.4;background:var(--tint);border:1px solid color-mix(in srgb,var(--a1) 35%,var(--line));border-radius:18px;padding:16px 18px;margin:14px 0}
 .side{position:sticky;top:80px;display:grid;gap:14px}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px;padding:8px 0;cursor:pointer}

@@ -164,7 +164,7 @@ window.COURSE = {
     { n: 7, t: 'Outreach: i-send ang first email', when: 'Week 4', d: 'Responsible outreach, walang spam. I-send ang demo sa prospect mo.', ch: 'I-draft ang email', pf: 'Outreach sequence', lessons: [] },
     {
       n: 8, t: 'First Client Roadmap', when: 'Available na', open: true,
-      d: 'From "wala pa akong client" to signed deal with downpayment. 7 short lessons, isang action per lesson.',
+      d: 'From "wala pa akong client" to signed deal with downpayment. 7 short lessons, isang action per lesson, plus 1 bonus lesson sa tamang AI prompting.',
       ch: 'Mock proposal at contract', pf: 'Proposal + contract set',
       lessons: [
         {
@@ -294,6 +294,175 @@ window.COURSE = {
             ],
             written: { prompt: 'Isulat ang first outreach message na ise-send mo sa isang totoong business sa niche mo. Isama ang business name, 1 specific observation, ano ang ginagawa mo in 1 sentence, at isang maliit na tanong.', rubric: ['May specific observation (hindi generic na "Ganda ng page ninyo!").', 'Offer in 1 sentence, walang jargon.', 'Nagtatapos sa maliit at madaling tanong (hindi "Hire me?").', 'Wala pang price, at tunog tao, hindi robot.'] }
           }
+        },
+        {
+          id: 'm8l8', t: 'Bonus: Tamang prompting sa ChatGPT at ibang AI', min: 14, live: true,
+          key: 'Kasing-galing lang ng brief mo ang AI. Vague na prompt, generic na output. Kumpletong brief, draft na halos ready nang i-send.',
+          body: `
+<h3><span>1</span>What is it?</h3>
+<p>Ang <b>prompt</b> ay ang instruction na tinatype mo sa ChatGPT, Claude, Gemini o kahit anong AI tool. Isipin mo ang AI na parang bagong VA na sobrang bilis magsulat, pero <b>walang alam</b> sa client mo: hindi niya kilala ang business, ang customers, ang presyo, ang tono ng page, at kung ano ang ayaw ni client.</p>
+<p>Pag kulang ang sinabi mo, huhulaan niya ang lahat. At ang hula ng AI ay laging ang <b>"average" ng internet</b>: safe, generic, mahaba, at tunog-robot. Kaya pareho-pareho ang captions na nakikita mo online na nagsisimula sa "Indulge in..." o "Elevate your...".</p>
+<p>Dalawang klase ng prompting:</p>
+<ul><li><b>Vague prompting:</b> isang linya, walang context. "Gawan mo ako ng caption para sa bakery."</li><li><b>Expert prompting:</b> parang brief na ibibigay mo sa isang magaling na kasama. May role, context, task, format, limits at example.</li></ul>
+
+<h3><span>2</span>Why does it matter?</h3>
+<ul><li><b>Napapansin ni client ang generic na AI output.</b> Pag pareho ang tunog ng posts mo sa lahat ng page, ang iniisip niya: "Bakit pa kita babayaran, kaya ko rin 'yan."</li><li><b>Mas matagal ang revisions kaysa sa pagsulat.</b> Ang 10 segundong vague prompt ay nagiging 30 minutes na pag-edit. Ang 3 minutes na expert prompt ay draft na halos ready na.</li><li><b>Ang value mo ay ang alam mo, hindi ang pagta-type.</b> Ikaw ang may alam sa client, sa customers niya at sa numbers. Ang AI ay bilis lang. Pag pinagsama mo, doon ka nagiging strategist na may "assistant."</li></ul>
+<p>Ang mga SMM at VA na magaling mag-prompt, hindi sila pinapalitan ng AI. Sila ang nakakahawak ng 2 to 3 clients nang hindi napupuyat.</p>
+
+<h3><span>3</span>How do you do it?</h3>
+<p>Gamitin ang <b>7 parts ng expert prompt</b>. Hindi mo kailangan laging lahat, pero mas marami, mas maganda ang lalabas.</p>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Tanong na sinasagot</th><th>Sample</th></tr></thead><tbody>
+<tr><td><b>1. Role</b></td><td>Sino ang AI sa task na 'to?</td><td>"Ikaw ay SMM ng isang home bakery sa QC na 3 years nang nagsusulat ng Taglish captions."</td></tr>
+<tr><td><b>2. Context</b></td><td>Ano ang business, sino ang customers, ano ang nangyayari?</td><td>"Pre-order lang, cut-off Thursday 6 PM. Customers: working moms sa QC, 25 to 40."</td></tr>
+<tr><td><b>3. Task</b></td><td>Ano mismo ang gagawin? Isang malinaw na trabaho.</td><td>"Sumulat ng caption para sa bagong ube cheese pandesal."</td></tr>
+<tr><td><b>4. Format</b></td><td>Ano ang itsura ng sagot?</td><td>"3 versions, tig-4 lines max, may hook sa first line, may CTA sa dulo."</td></tr>
+<tr><td><b>5. Constraints</b></td><td>Ano ang bawal o limit?</td><td>"Walang 'indulge' o 'elevate.' Walang emoji. Huwag mag-imbento ng presyo o promo."</td></tr>
+<tr><td><b>6. Example</b></td><td>May sample ba ng tono na gusto mo?</td><td>"Ganito ang tono ng page: [i-paste ang 1 lumang caption na pumatok]."</td></tr>
+<tr><td><b>7. Iterate</b></td><td>Paano aayusin ang first draft?</td><td>"Version 2 ang pinakamalapit. Gawin mong mas maikli at mas casual."</td></tr>
+</tbody></table></div>
+<p><b>Pro move:</b> kung hindi mo pa alam lahat ng context, ipa-interview ka muna sa AI. Idagdag sa dulo ng prompt: <i>"Bago ka sumagot, tanungin mo muna ako ng hanggang 5 tanong na kailangan mo para gumanda ang output."</i></p>
+<p><b>2 rules bago mag-copy-paste:</b></p>
+<ol><li><b>Huwag i-paste ang private info.</b> Pangalan at number ng customers, address, passwords, GCash o bank details, at confidential na files ni client. Palitan ng "[Customer A]" o "[presyo]." Kung client docs, magpaalam muna kay client.</li><li><b>Ikaw pa rin ang editor.</b> Nag-iimbento minsan ang AI ng presyo, stats, testimonials at "guaranteed results." Basahin at i-check lahat bago i-post o i-send. Pag may mali, ikaw ang mananagot, hindi ang AI.</li></ol>
+
+<h3><span>4</span>Real example</h3>
+<p>Si Mae, SMM ng <b>Crumbs by Tin</b>, isang home bakery sa QC, ₱7,000 a month. Ito ang 5 tasks na ginagawa niya every week, vague vs expert.</p>
+
+<p class="vlab">Example 1: Caption</p>
+<p><b>Vague prompt:</b></p>
+<blockquote class="bad">"Gawan mo ako ng caption para sa ube pandesal."</blockquote>
+<p><b>Lumabas:</b> "Indulge in the heavenly taste of our freshly baked Ube Pandesal! Soft, fluffy, and bursting with flavor, perfect for breakfast or merienda. Order now and treat yourself! #UbePandesal #Bakery #Yummy #SweetTooth"</p>
+<p>Walang presyo, walang paano mag-order, English na pang-hotel, at puwedeng gamitin ng kahit anong bakery sa mundo.</p>
+<p><b>Expert prompt:</b></p>
+<div class="pbox"><button class="copy" type="button">Copy</button><pre class="prompt">Ikaw ay SMM ng Crumbs by Tin, isang home bakery sa Teachers Village, QC. Taglish ang page, casual at parang kapitbahay ang tono.
+
+Context: Bagong product: ube cheese pandesal, 12 pcs for ₱180. Pre-order lang, cut-off every Thursday 6 PM, pick-up Saturday o via Lalamove. Karamihan ng customers ay working moms, 25 to 40, nag-o-order para sa baon at merienda ng pamilya.
+
+Task: Sumulat ng FB caption para i-announce ang ube cheese pandesal.
+
+Format: 3 versions. Max 4 short lines bawat isa. First line ay hook na pang-stop-scroll. Huling line ay CTA: mag-comment ng "ORDER" para ma-send ang form.
+
+Constraints: Walang "indulge," "elevate," "heavenly." Walang emoji at hashtag. Huwag magdagdag ng promo o presyo na wala dito.
+
+Example ng tono na pumatok dati: "Ubos na naman ang ensaymada by 10 AM. Kaya ngayong linggo, dinoble na namin."</pre></div>
+<p><b>Lumabas (1 sa 3 versions):</b></p>
+<blockquote class="good">"Yung baon na hindi na kailangang painitin.<br>Ube cheese pandesal, 12 pcs for ₱180.<br>Pre-order hanggang Thursday 6 PM, pick-up Saturday o Lalamove.<br>Comment ORDER at ise-send namin ang form."</blockquote>
+<p>Bakit iba? Alam ng AI ang presyo, ang deadline, ang customer at ang tono. Kaya specific, at may malinaw na next step ang customer.</p>
+
+<p class="vlab">Example 2: Reply kay client</p>
+<p>Nag-message ang owner: "Mae, pa-post na rin sa TikTok ha, same rate na lang."</p>
+<p><b>Vague prompt:</b></p>
+<blockquote class="bad">"Paano ko sasabihin sa client na hindi kasama ang TikTok?"</blockquote>
+<p><b>Lumabas:</b> Isang mahabang English letter na nagsisimula sa "Dear Valued Client, I hope this message finds you well..." at may 4 paragraphs. Masyadong formal para sa Messenger, at mukhang galit ka.</p>
+<p><b>Expert prompt:</b></p>
+<div class="pbox"><button class="copy" type="button">Copy</button><pre class="prompt">Ikaw ay experienced freelance SMM na magaling mag-handle ng clients nang friendly pero may boundaries.
+
+Context: Client ko ang owner ng isang home bakery. ₱7,000/month ang rate ko para sa FB at IG: 12 posts a month at pag-reply sa comments. Ngayon gusto niyang idagdag ang TikTok "same rate na lang." Gusto ko siyang i-keep na client at ayokong ma-offend siya. Puwede kong gawin ang TikTok as add-on.
+
+Task: Sumulat ng Messenger reply sa kanya.
+
+Format: Max 5 short lines, Taglish, may "po." Isang malinaw na tanong sa dulo.
+
+Constraints: Huwag mag-sorry nang sobra. Huwag maglagay ng exact na presyo ng add-on, sasabihin ko lang na magse-send ako ng quote. Walang emoji.</pre></div>
+<p><b>Lumabas:</b></p>
+<blockquote class="good">"Thank you po sa tiwala, gusto ko rin pong ma-try ang TikTok para sa Crumbs! Sa current package po natin, FB at IG po ang sakop. Puwede ko pong idagdag ang TikTok as add-on, may sariling plan at video schedule. Send ko po ang quote bukas, okay lang po ba?"</blockquote>
+<p>Bakit iba? Alam ng AI ang scope, ang goal mo (i-keep si client), at ang channel (Messenger, hindi email). Kaya maikli, magalang, at may boundary.</p>
+
+<p class="vlab">Example 3: Content calendar</p>
+<p><b>Vague prompt:</b></p>
+<blockquote class="bad">"Gawan mo ako ng content calendar for December."</blockquote>
+<p><b>Lumabas:</b> 31 araw ng "Day 1: Share a fun fact. Day 2: Behind the scenes. Day 3: Customer testimonial..." Walang kinalaman sa bakery, walang Christmas orders, at sobrang dami para sa 12-post package.</p>
+<p><b>Expert prompt:</b></p>
+<div class="pbox"><button class="copy" type="button">Copy</button><pre class="prompt">Ikaw ay content strategist ng isang home bakery sa QC na pre-order lang.
+
+Context: Goal this December: mapuno ang Christmas pre-orders ng ube cheese pandesal, ensaymada at food tray bilang regalo. Cut-off ng Christmas orders: Dec 20. Package ko: 12 posts sa December, 3 posts a week (Mon, Wed, Fri). Pumapatok sa page: behind-the-scenes ng pagbe-bake at customer photos (may permiso).
+
+Task: Gumawa ng December content calendar.
+
+Format: Table na may columns: Date, Post type (photo/reel/carousel), Topic, Hook (first line), CTA. Eksaktong 12 rows.
+
+Constraints: May at least 2 posts na nagpapaalala ng Dec 20 cut-off. Huwag mag-imbento ng discount. Taglish ang hooks.
+
+Pagkatapos ng table, bigyan mo ako ng 1 line kung bakit ganito ang pagkakasunod-sunod.</pre></div>
+<p><b>Lumabas:</b> Isang table na may 12 rows, Mon-Wed-Fri. Unang week ay "Paano namin ginagawa ang ensaymada" (reel), pangalawa ay gift ideas, at Dec 15 at Dec 19 ay may "5 araw na lang bago ang cut-off." May dahilan pa kung bakit nauuna ang behind-the-scenes bago ang hard sell.</p>
+<p>Bakit iba? May goal, may deadline, may bilang ng posts, at alam ng AI kung ano ang pumapatok. Kaya plan na siya, hindi listahan ng random ideas.</p>
+
+<p class="vlab">Example 4: Proposal</p>
+<p><b>Vague prompt:</b></p>
+<blockquote class="bad">"Gumawa ka ng proposal para sa SMM services."</blockquote>
+<p><b>Lumabas:</b> 2-page na template na puno ng "[Client Name]," "We are a results-driven agency," at "Guaranteed 300% growth in engagement." Hindi ka agency, at bawal mangako ng ganyan.</p>
+<p><b>Expert prompt:</b></p>
+<div class="pbox"><button class="copy" type="button">Copy</button><pre class="prompt">Ikaw ay freelance SMM na sumusulat ng simple at malinaw na 1-page proposal para sa small business owners sa Pilipinas.
+
+Context: Galing ako sa 15-min discovery call sa isang milk tea shop sa Marikina. Notes ko:
+- Owner ang nagre-reply sa DMs, madalas gabi na. "Ang dami nagtatanong ng price pero hindi bumibili."
+- 2 to 3 posts lang a week, walang schedule.
+- Goal: mas maraming order sa weekdays.
+- Budget: around ₱5,000 to ₱8,000 a month.
+
+Task: Sumulat ng 1-page proposal.
+
+Format: Sections: (1) "Ang sinabi n'yo" gamit ang words ng owner, (2) Option A at Option B na may kasama at presyo, (3) Timeline, (4) Next step: "Reply GO, Option A or B."
+Option A: ₱6,000, 12 posts + saved replies. Option B: ₱8,000, Option A + weekly report at 4 reels.
+
+Constraints: Taglish, simple. Walang "guaranteed," walang imbentong stats o past clients. Max 300 words.</pre></div>
+<p><b>Lumabas:</b> Isang 1-page proposal na nagsisimula sa "Sabi n'yo po, ang dami nagtatanong ng price pero hindi bumibili," tapos 2 malinaw na options at next step. Puwede nang i-paste sa proposal template mo sa Toolkit.</p>
+<p>Bakit iba? Ginamit ng AI ang totoong call notes mo at ang presyo na <i>ikaw</i> ang nag-set. Ikaw ang strategist, siya ang taga-ayos ng words.</p>
+
+<p class="vlab">Example 5: Rate quote</p>
+<p><b>Vague prompt:</b></p>
+<blockquote class="bad">"Magkano dapat singil ng SMM sa Pilipinas?"</blockquote>
+<p><b>Lumabas:</b> "Rates vary depending on experience, scope, and location. Typically ₱5,000 to ₱50,000..." Sobrang lawak, walang basis, at hindi mo alam kung saan galing ang numbers.</p>
+<p><b>Expert prompt:</b></p>
+<div class="pbox"><button class="copy" type="button">Copy</button><pre class="prompt">Ikaw ay business coach ng mga freelancer. Tulungan mo akong i-compute ang rate ko gamit LANG ang numbers na ibibigay ko. Huwag kang gumamit ng market rates na hindi mo sigurado.
+
+Context: Inquiry ng client: 12 FB posts a month + pag-reply sa comments, 1 page.
+Oras ko bawat post (caption + design + scheduling): 1.5 hours.
+Pag-reply sa comments: 20 minutes a day, 22 araw a month.
+Monthly report: 1 hour.
+Target ko: ₱350 per hour.
+
+Task: I-compute ang total hours at ang monthly rate.
+
+Format: Table: Item, Hours, Subtotal. Tapos total, at isang rounded na "quote price."
+Pagkatapos, sumulat ng 3-line Messenger reply na nag-eexplain ng rate sa client, Taglish, walang sorry.</pre></div>
+<p><b>Lumabas:</b> Table: posts 18 hours, replies mga 7.3 hours, report 1 hour, total mga 26.3 hours. Sa ₱350 per hour, mga ₱9,217, rounded quote ₱9,200. Plus isang maikling reply na "12 posts at daily replies sa comments po ang kasama, kaya ₱9,200 po a month."</p>
+<p>Bakit iba? Hindi mo pinahulaan sa AI ang presyo mo. Ikaw ang nagbigay ng oras at target, at ang AI ang nag-compute at nag-ayos ng words. <b>Laging i-double check ang math.</b></p>
+
+<p class="vlab">Kapag hindi pa tama ang lumabas: iterate</p>
+<p>Hindi kailangang perfect ang first try. Huwag mag-umpisa ulit sa vague. Mag-follow up nang specific:</p>
+<ul><li>"Version 2 ang pinakamalapit. Gawin mong mas maikli, 3 lines lang."</li><li>"Masyadong formal. Isulat ulit na parang nagme-Messenger ka sa kakilala."</li><li>"Tanggalin ang lahat ng claim na wala sa binigay ko."</li><li>"Ano pa ang kailangan mong malaman para gumanda 'to? Tanungin mo ako."</li></ul>
+
+<p class="vlab">Copy-ready template: pang-lahat ng task</p>
+<p>I-save 'to sa Notes ng phone mo. Palitan lang ang laman ng [ ].</p>
+<div class="pbox"><button class="copy" type="button">Copy</button><pre class="prompt">Role: Ikaw ay [anong expert, halimbawa: SMM ng isang (business type) sa (city)].
+
+Context: [Ano ang business, ano ang ibinebenta, magkano, paano mag-order. Sino ang customers. Ano ang nangyayari ngayon o ano ang goal.]
+
+Task: [Isang malinaw na gagawin.]
+
+Format: [Ilang versions, gaano kahaba, table o list, anong language.]
+
+Constraints: [Mga bawal na words, walang emoji, walang imbentong presyo o claims, tono.]
+
+Example: [I-paste ang 1 sample ng tono na gusto mo, kung meron.]
+
+Bago ka sumagot, tanungin mo muna ako ng hanggang 3 tanong kung may kulang na info.</pre></div>
+
+<h3><span>5</span>Your turn</h3>`,
+          actions: [
+            'Kunin ang huling vague prompt na ginamit mo sa ChatGPT o ibang AI. Isulat ulit gamit ang 7 parts, tapos i-compare ang dalawang output.',
+            'Gumawa ng "client brief" sa Notes ng phone mo para sa 1 client (o practice business): business, customers, presyo, paano mag-order, tono, at mga bawal. Ito ang ipe-paste mo sa Context tuwing magpo-prompt.',
+            'I-save ang copy-ready template at gamitin sa susunod na caption o client reply mo. Mag-iterate ng at least 2 beses bago i-final.'
+          ],
+          quiz: {
+            q: [
+              { q: 'Kailangan mo ng caption para sa promo ng salon client mo. Alin ang prompt na magbibigay ng pinaka-usable na output?', o: ['"Gawan mo ako ng caption para sa salon."', '"Gawan mo ako ng viral na caption, yung papatok."', '"Ikaw ay SMM ng isang salon sa Cebu. Promo: hair rebond ₱1,500 hanggang Dec 31, booking via Messenger. Sumulat ng 3 versions, max 4 lines, Taglish, walang emoji, CTA na mag-message para mag-book."', '"Sumulat ka ng 50 captions para sa salon para may pagpipilian ako."'], a: 2, w: ['Walang context, kaya hula lang ng AI ang presyo, promo at tono. Generic ang lalabas.', 'Walang AI na makakapag-promise ng viral. Wala ring info tungkol sa promo.', 'Yes! May role, context, task, format at constraints. Specific ang lalabas at may malinaw na next step ang customer.', 'Dami lang, pero pareho pa ring generic dahil walang context. Mas matagal mo pang babasahin.'] },
+              { q: 'Lumabas ang caption pero sobrang formal at mahaba. Ano ang best na next step?', o: ['Tanggapin na lang, AI naman ang gumawa.', 'Mag-follow up: "Masyadong formal. Isulat ulit, 3 lines lang, casual na Taglish, parang nagme-Messenger sa kakilala."', 'I-delete ang chat at i-type ulit ang parehong prompt.', 'Lumipat sa ibang AI tool kasi palpak ang ChatGPT.'], a: 1, w: ['Ikaw pa rin ang editor. Kung hindi bagay sa page, hindi pa tapos.', 'Yes! Iterate. Sinabi mo kung ano ang mali at kung ano ang gusto mo, kaya alam ng AI kung paano aayusin.', 'Same prompt, same klase ng sagot. Kailangan mong sabihin kung ano ang babaguhin.', 'Hindi tool ang problema. Kulang lang ang instruction.'] },
+              { q: 'Alin dito ang HINDI mo dapat i-paste sa free ChatGPT o ibang AI tool?', o: ['Ang draft caption mo na gusto mong paikliin.', 'Ang call notes mo na walang personal info ng customers.', 'Ang Excel ni client na may pangalan, phone number at address ng mga customers niya.', 'Ang menu at presyo na naka-post na sa page ni client.'], a: 2, w: ['Okay lang, sarili mong draft \'yan.', 'Okay lang, basta walang pangalan, number o private na detalye ng ibang tao.', 'Yes! Private info \'yan ng ibang tao. Palitan ng [Customer A], o huwag nang isama. Magpaalam muna kay client bago mag-paste ng files niya.', 'Okay lang, public na \'yan.'] },
+              { q: 'Gumawa ang AI ng proposal na may "Guaranteed 3x sales in 30 days" at "Trusted by 200+ clients." 2 pa lang ang clients mo. Ano ang gagawin mo?', o: ['I-send na lang, mukha namang professional.', 'Tanggalin ang lahat ng hindi totoo, at idagdag sa prompt: "Walang guarantee at walang imbentong stats o clients."', 'Palitan ng "Trusted by 50+ clients" para mas kapani-paniwala.', 'Itanong sa AI kung totoo ba.'], a: 1, w: ['Pag nahuli ni client, sira ang tiwala. At ikaw ang mananagot, hindi ang AI.', 'Yes! Ikaw ang editor. At sa constraints na, para hindi na maulit sa susunod.', 'Imbento pa rin \'yan, mas maliit lang.', 'Hindi alam ng AI ang totoong bilang ng clients mo. Ikaw lang ang may alam.'] }
+            ],
+            written: { prompt: 'Ang prompt mo dati: "Gawan mo ako ng content calendar para sa client ko." Client mo ay isang small gym sa Cavite (₱1,200 monthly membership, may free trial sa first visit, karamihan ng members ay office workers na nag-wo-workout after 6 PM). Isulat ulit ang prompt bilang expert prompt.', rubric: ['May Role at Context: anong business, offer, presyo at sino ang customers.', 'Malinaw ang Task at Format: ilang posts, anong buwan, table na may columns.', 'May Constraints: tono, language, walang imbentong claims o promo.', 'May Example o nag-request na magtanong muna ang AI bago sumagot.'] }
+          }
         }
       ]
     }
@@ -304,6 +473,7 @@ window.COURSE = {
     { c: 'Templates', t: 'doc', n: 'Sample service agreement', d: 'Plain-English agreement: scope, revisions, payment, ownership. Hindi legal advice.', f: 'Google Doc', url: '' },
     { c: 'Templates', t: 'doc', n: 'Portfolio project briefs', d: '4 ready briefs: dental booking page, bakery order funnel, business audit, coach lead magnet.', f: 'Google Doc', url: '' },
     { c: 'Scripts', t: 'script', n: 'Outreach script bank', d: 'FB, IG at email outreach, follow-ups, at replies pag sinabing "mahal."', f: 'Google Doc', url: '' },
+    { c: 'Scripts', t: 'script', n: 'AI prompt templates', d: 'Copy-ready prompts para sa captions, client replies, content calendar, proposal at rate quote.', f: 'In-app', url: '#lesson/m8l8' },
     { c: 'Scripts', t: 'script', n: '"I got it!" client messages', d: 'Ready replies pag may problem, delay o pagkakamali.', f: 'In-app', url: '#lesson/m1l2' },
     { c: 'Calculators', t: 'sheet', n: 'Project pricing calculator', d: 'I-tick ang items, lalabas ang price, 50/50 split at effective hourly rate. May USD tab.', f: 'Google Sheet', url: '' },
     { c: 'Calculators', t: 'sheet', n: 'Lead list tracker', d: 'Business, observation, date sent, reply, next follow-up.', f: 'Google Sheet', url: '' },
