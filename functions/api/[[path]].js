@@ -1,5 +1,11 @@
 // Pahina Academy API (Cloudflare Pages Functions). Bindings: DB (D1), AI (Workers AI).
 import { BES_SYSTEM } from '../../lib/bes.js';
+import '../../lib/win.js';
+import '../../public/content.js';
+import '../../public/pf-render.js';
+import { ensureTables, moduleCode } from '../../lib/extra.js';
+const COURSE = globalThis.COURSE;
+const PF = globalThis.PFRender;
 
 const COOKIE = 'pa_s';
 const DAY = 86400000;
@@ -90,15 +96,18 @@ async function logout(env, req) {
 }
 
 async function me(env, user) {
-  const [prog, quiz, cert, subs, admin] = await Promise.all([
+  await ensureTables(env);
+  const [prog, quiz, cert, subs, admin, mcerts, pf] = await Promise.all([
     env.DB.prepare('SELECT lesson_id, done_at FROM progress WHERE user_id=?').bind(user.id).all(),
     env.DB.prepare('SELECT lesson_id, score, total, passed, attempts, at FROM quiz_results WHERE user_id=?').bind(user.id).all(),
     env.DB.prepare('SELECT code, issued_at FROM certificates WHERE user_id=?').bind(user.id).first(),
     env.DB.prepare('SELECT id, kind, link, notes, status, feedback, at FROM submissions WHERE user_id=? ORDER BY id DESC').bind(user.id).all(),
-    isAdmin(env, user)
+    isAdmin(env, user),
+    env.DB.prepare('SELECT module, code, issued_at FROM module_certs WHERE user_id=? ORDER BY module').bind(user.id).all(),
+    env.DB.prepare('SELECT slug, published FROM portfolios WHERE user_id=?').bind(user.id).first()
   ]);
   env.DB.prepare("UPDATE users SET last_seen=datetime('now') WHERE id=?").bind(user.id).run();
-  return json({ user: publicUser(user, admin), progress: prog.results, quizzes: quiz.results, certificate: cert, submissions: subs.results });
+  return json({ user: publicUser(user, admin), progress: prog.results, quizzes: quiz.results, certificate: cert, submissions: subs.results, moduleCerts: mcerts.results, portfolio: pf ? { slug: pf.slug, published: !!pf.published } : null });
 }
 
 async function profile(env, req, user) {
@@ -155,9 +164,89 @@ async function submit(env, req, user) {
 
 async function verify(env, url) {
   const code = clip(url.searchParams.get('code'), 40).toUpperCase();
+  if (/^PCSA-M\d+-\d+$/.test(code)) {
+    await ensureTables(env);
+    const mc = await env.DB.prepare('SELECT c.code, c.module, c.issued_at, u.name FROM module_certs c JOIN users u ON u.id=c.user_id WHERE c.code=?').bind(code).first();
+    if (!mc) return json({ valid: false });
+    const m = COURSE.modules.find(x => x.n === mc.module);
+    return json({ valid: true, code: mc.code, name: mc.name, issuedAt: mc.issued_at, course: `Module ${mc.module}: ${m ? m.t : ''}`, kind: 'module' });
+  }
   const r = await env.DB.prepare('SELECT c.code, c.issued_at, u.name FROM certificates c JOIN users u ON u.id=c.user_id WHERE c.code=?').bind(code).first();
   if (!r) return json({ valid: false });
   return json({ valid: true, code: r.code, name: r.name, issuedAt: r.issued_at, course: 'Website & Funnel Strategist' });
+}
+
+// ---------- module certificates ----------
+async function moduleCert(env, req, user) {
+  const b = await req.json().catch(() => ({}));
+  const m = COURSE.modules.find(x => x.n === Number(b.module));
+  if (!m) return err('Invalid module.');
+  if (!m.lessons.length || m.lessons.some(l => !l.live)) return err('Hindi pa live lahat ng lessons sa module na ito.');
+  await ensureTables(env);
+  const ids = m.lessons.map(l => l.id), q = ids.map(() => '?').join(',');
+  const [prog, quiz] = await Promise.all([
+    env.DB.prepare(`SELECT lesson_id FROM progress WHERE user_id=? AND lesson_id IN (${q})`).bind(user.id, ...ids).all(),
+    env.DB.prepare(`SELECT lesson_id FROM quiz_results WHERE user_id=? AND passed=1 AND lesson_id IN (${q})`).bind(user.id, ...ids).all()
+  ]);
+  const dn = new Set(prog.results.map(r => r.lesson_id)), ps = new Set(quiz.results.map(r => r.lesson_id));
+  const left = m.lessons.filter(l => !dn.has(l.id) || (l.quiz && !ps.has(l.id)));
+  if (left.length) return err(`May ${left.length} lesson pa na tatapusin o ipapasa bago makuha ang certificate.`);
+  const code = moduleCode(m.n, user.id);
+  await env.DB.prepare('INSERT OR IGNORE INTO module_certs(code,user_id,module) VALUES(?,?,?)').bind(code, user.id, m.n).run();
+  const row = await env.DB.prepare('SELECT module, code, issued_at FROM module_certs WHERE user_id=? AND module=?').bind(user.id, m.n).first();
+  return json({ ok: true, cert: row });
+}
+
+// ---------- portfolio ----------
+const SLUG = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
+async function portfolioGet(env, user) {
+  await ensureTables(env);
+  const [p, inq] = await Promise.all([
+    env.DB.prepare('SELECT slug, published, data, updated_at FROM portfolios WHERE user_id=?').bind(user.id).first(),
+    env.DB.prepare('SELECT id, name, contact, service, message, at FROM inquiries WHERE user_id=? ORDER BY id DESC LIMIT 100').bind(user.id).all()
+  ]);
+  let data = {};
+  if (p) try { data = JSON.parse(p.data || '{}'); } catch (e) {}
+  return json({ portfolio: p ? { slug: p.slug, published: !!p.published, data, updatedAt: p.updated_at } : null, inquiries: inq.results });
+}
+async function portfolioSave(env, req, user) {
+  const b = await req.json().catch(() => ({}));
+  const slug = String(b.slug || '').trim().toLowerCase();
+  if (!SLUG.test(slug) || slug.includes('--')) return err('Ang link name ay 3 to 40 na letters, numbers o dash lang. Example: ana-reyes-va');
+  await ensureTables(env);
+  const taken = await env.DB.prepare('SELECT user_id FROM portfolios WHERE slug=? AND user_id<>?').bind(slug, user.id).first();
+  if (taken) return err('May gumagamit na ng link name na ito. Try ng iba, like may dagdag na apelyido o "-va".', 409);
+  const data = JSON.stringify(PF.clean(b.data));
+  try {
+    await env.DB.prepare(`INSERT INTO portfolios(user_id,slug,published,data,updated_at) VALUES(?,?,?,?,datetime('now'))
+      ON CONFLICT(user_id) DO UPDATE SET slug=excluded.slug, published=excluded.published, data=excluded.data, updated_at=excluded.updated_at`)
+      .bind(user.id, slug, b.published ? 1 : 0, data).run();
+  } catch (e) { return err('May gumagamit na ng link name na ito. Try ng iba.', 409); }
+  return json({ ok: true, slug, published: !!b.published });
+}
+async function inquiry(env, req) {
+  const b = await req.json().catch(() => ({}));
+  if (b.website) return json({ ok: true }); // bot trap
+  const slug = String(b.slug || '').toLowerCase();
+  if (!SLUG.test(slug)) return err('Portfolio not found.', 404);
+  await ensureTables(env);
+  const p = await env.DB.prepare('SELECT user_id, published, data FROM portfolios WHERE slug=?').bind(slug).first();
+  if (!p || !p.published) return err('Portfolio not found.', 404);
+  let d = {};
+  try { d = JSON.parse(p.data || '{}'); } catch (e) {}
+  if (d.inquiry === false) return err('This portfolio does not take inquiries here.');
+  const name = clip(b.name, 80), contact = clip(b.contact, 160), message = clip(b.message, 1500), service = clip(b.service, 80);
+  if (name.length < 2 || contact.length < 5 || message.length < 5) return err('Please fill in your name, contact and message.');
+  const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM inquiries WHERE user_id=? AND at > datetime('now','-1 day')").bind(p.user_id).first();
+  if ((n?.n || 0) >= 40) return err('This inbox is full for today. Please try again tomorrow.', 429);
+  await env.DB.prepare('INSERT INTO inquiries(user_id,name,contact,service,message) VALUES(?,?,?,?,?)').bind(p.user_id, name, contact, service, message).run();
+  return json({ ok: true });
+}
+async function inquiryDelete(env, req, user) {
+  const b = await req.json().catch(() => ({}));
+  await ensureTables(env);
+  await env.DB.prepare('DELETE FROM inquiries WHERE id=? AND user_id=?').bind(Number(b.id) || 0, user.id).run();
+  return json({ ok: true });
 }
 
 // ---------- Bes ----------
@@ -265,6 +354,7 @@ export async function onRequest({ request, env, params }) {
     if (path === '/auth/google' && m === 'POST') return googleLogin(env, request);
     if (path === '/logout' && m === 'POST') return logout(env, request);
     if (path === '/verify' && m === 'GET') return verify(env, url);
+    if (path === '/inquiry' && m === 'POST') return inquiry(env, request);
 
     const user = await currentUser(env, request);
     if (!user) return err('Mag-sign in muna.', 401);
@@ -275,6 +365,10 @@ export async function onRequest({ request, env, params }) {
     if (path === '/submit' && m === 'POST') return submit(env, request, user);
     if (path === '/bes' && m === 'POST') return bes(env, request, user);
     if (path === '/wish' && m === 'POST') return wish(env, request, user);
+    if (path === '/module-cert' && m === 'POST') return moduleCert(env, request, user);
+    if (path === '/portfolio' && m === 'GET') return portfolioGet(env, user);
+    if (path === '/portfolio' && m === 'POST') return portfolioSave(env, request, user);
+    if (path === '/inquiry/delete' && m === 'POST') return inquiryDelete(env, request, user);
 
     if (path.startsWith('/admin/')) {
       if (!(await isAdmin(env, user))) return err('Admin lang.', 403);

@@ -9,3 +9,7 @@ CREATE TABLE IF NOT EXISTS bes_wishes(id INTEGER PRIMARY KEY AUTOINCREMENT, user
 CREATE TABLE IF NOT EXISTS admins(email TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT);
 CREATE INDEX IF NOT EXISTS idx_bes_user ON bes_messages(user_id, at);
+CREATE TABLE IF NOT EXISTS module_certs(code TEXT PRIMARY KEY, user_id INTEGER NOT NULL, module INTEGER NOT NULL, issued_at TEXT DEFAULT (datetime('now')), UNIQUE(user_id, module));
+CREATE TABLE IF NOT EXISTS portfolios(user_id INTEGER PRIMARY KEY, slug TEXT UNIQUE NOT NULL, published INTEGER DEFAULT 0, data TEXT NOT NULL, updated_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS inquiries(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, name TEXT, contact TEXT, service TEXT, message TEXT, at TEXT DEFAULT (datetime('now')));
+CREATE INDEX IF NOT EXISTS idx_inq_user ON inquiries(user_id, at);
