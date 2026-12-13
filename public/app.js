@@ -838,7 +838,7 @@ $('#pfForm').addEventListener('input', e => {
 $('#pfForm').addEventListener('change', e => { if (e.target.tagName === 'SELECT' && e.target.dataset.p) { pfSet(e.target.dataset.p, e.target.value); pfMark(); } });
 function pfAddTool(v) { v = String(v || '').trim().slice(0, 30); if (!v) return; PF.data.tools = PF.data.tools || []; if (!PF.data.tools.includes(v) && PF.data.tools.length < 24) PF.data.tools.push(v); $('#pfTools').innerHTML = toolsHtml(); pfMark(); }
 $('#pfForm').addEventListener('click', async e => {
-  const tp = e.target.closest('[data-tpl]'); if (tp) { PF.data.template = tp.dataset.tpl; $$('#pfForm [data-tpl]').forEach(b => b.classList.toggle('on', b === tp)); pfMark(); return; }
+  const tp = e.target.closest('[data-tpl]'); if (tp) { PF.data.template = tp.dataset.tpl; const ta = (window.PFRender.TEMPLATES[tp.dataset.tpl] || {}).acc; if (ta) { PF.data.accent = ta; $$('#pfAcc button').forEach(b => b.classList.toggle('on', b.dataset.pacc === ta)); } $$('#pfForm [data-tpl]').forEach(b => b.classList.toggle('on', b === tp)); pfMark(); return; }
   const ac = e.target.closest('[data-pacc]'); if (ac) { PF.data.accent = ac.dataset.pacc; $$('#pfAcc button').forEach(b => b.classList.toggle('on', b === ac)); pfMark(); return; }
   const ad = e.target.closest('[data-add]'); if (ad) { const k = ad.dataset.add; PF.data[k].push({ ...LISTS[k].blank }); $('#pfl-' + k).innerHTML = listHtml(k); const ins = $$(`#pfl-${k} .pfi`); const last = ins[ins.length - 1]; if (last) last.querySelector('input,textarea').focus(); pfMark(); return; }
   const rm = e.target.closest('[data-rm]'); if (rm) { const k = rm.dataset.rm; PF.data[k].splice(+rm.dataset.i, 1); $('#pfl-' + k).innerHTML = listHtml(k); pfMark(); return; }
