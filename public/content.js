@@ -262,7 +262,7 @@ window.COURSE = {
 <h3><span>2</span>Why does it matter?</h3>
 <p>Pag kulang ang price mo, mapapagod ka at mababa ang kita. Pag sobra at walang explanation, ghosted. Pinapakita ng proposal kung bakit worth it.</p>
 <h3><span>3</span>How do you do it?</h3>
-<ol><li>Buksan ang Pricing Calculator (Toolkit). I-tick ang items, tingnan ang "effective rate per hour."</li><li>Option A = core items. Option B = A plus 1 or 2 items (usually support o auto-reply email).</li><li>Buksan ang proposal template (Toolkit). I-fill gamit ang call notes mo.</li><li>I-send within 24 hours, kasama ang next step: "Reply GO, Option A or B."</li></ol>
+<ol><li>Buksan ang <a href="#rates">Rate calculator</a> (nasa Toolkit), piliin ang "Per package," at i-tick ang items. Tingnan ang "effective rate per hour."</li><li>Option A = core items. Option B = A plus 1 or 2 items (usually support o auto-reply email).</li><li>Buksan ang proposal template (Toolkit). I-fill gamit ang call notes mo.</li><li>I-send within 24 hours, kasama ang next step: "Reply GO, Option A or B."</li></ol>
 <h3><span>4</span>Real example</h3>
 <p>Calculator: landing page + form = PHP 6,000, 12 hours, PHP 500/hour. Option B adds auto-reply email: PHP 7,500. Pinili ni client ang B kasi "para hindi na ako nagre-reply ng 11pm."</p>
 <p><b>Pricing tip:</b> First 1 to 3 clients, okay lang mas mababa para sa testimonial. Pero never libre, at laging may written scope. Taasan after every 2 to 3 projects.</p>
@@ -478,7 +478,7 @@ Bago ka sumagot, tanungin mo muna ako ng hanggang 3 tanong kung may kulang na in
     { c: 'Scripts', t: 'script', n: 'Outreach script bank', d: 'FB, IG at email outreach, follow-ups, at replies pag sinabing "mahal."', f: 'Google Doc', url: '' },
     { c: 'Scripts', t: 'script', n: 'AI prompt templates', d: 'Copy-ready prompts para sa captions, client replies, content calendar, proposal at rate quote.', f: 'In-app', url: '#lesson/m8l8' },
     { c: 'Scripts', t: 'script', n: '"I got it!" client messages', d: 'Ready replies pag may problem, delay o pagkakamali.', f: 'In-app', url: '#lesson/m1l2' },
-    { c: 'Calculators', t: 'sheet', n: 'Project pricing calculator', d: 'I-tick ang items, lalabas ang price, 50/50 split at effective hourly rate. May USD tab.', f: 'Google Sheet', url: '' },
+    { c: 'Calculators', t: 'sheet', n: 'Rate at pricing calculator', d: 'Per hour o per package. Lalabas ang presyo, 50/50 split at effective hourly rate, sa PHP at USD.', f: 'In-app', url: '#rates' },
     { c: 'Calculators', t: 'sheet', n: 'Lead list tracker', d: 'Business, observation, date sent, reply, next follow-up.', f: 'Google Sheet', url: '' },
     { c: 'Guides', t: 'tool', n: 'Pahina VA Career Coach', d: 'Isang prompt na ginagawang personal VA coach ang ChatGPT, Claude o Gemini. 5-day full-focus bootcamp na may graded tasks at mock clients.', f: 'Free page', b: 'Open the coach', url: 'https://pahina-va-coach.vercel.app' },
     { c: 'Guides', t: 'doc', n: '30-day First Client plan', d: 'Week-by-week plan from niche to first proposal.', f: 'In-app', url: '#learn' }

@@ -7,6 +7,13 @@ Free student app ng Pahina Client Solutions Academy (Website & Funnel Strategist
 - Bes chatbot: Cloudflare Workers AI (free 10k neurons/day), prompt in `lib/bes.js`. Falls back to built-in replies if the AI is busy.
 - Sign-in: Google (Client ID is stored in the D1 `settings` table, key `google_client_id`).
 
+## Student tools (Toolkit tab)
+- Module certificates: issued automatically (`POST /api/module-cert`) when every lesson of a module is live, done and its quiz passed. Code `PCSA-M{module}-{00001}`, checkable on `/verify`. PNG download is drawn in the browser.
+- Portfolio builder (`#portfolio`): saved in D1 `portfolios`; public page at `/p/{slug}` (`functions/p/[slug].js`), rendered by `public/pf-render.js` (shared by the live preview). Inquiries from the page go to D1 `inquiries` and show inside the builder.
+- Rate calculator (`#rates`) and Niche finder (`#niche`): run in the browser only, saved in localStorage. Sample rate ranges are in `RANGES` in `public/app.js`; niches in `NICHES`.
+- Search (top bar, or press `/`): searches lessons, modules, tools and Toolkit items.
+- New D1 tables are created automatically on first use (see `lib/extra.js`, also listed in `schema.sql`).
+
 ## Common edits
 - Add or edit a lesson: `public/content.js` (set `live: true` and add `body`). Also update the "Available na ngayon" line in `lib/bes.js`.
 - Toolkit links: `public/content.js` → `toolkit[].url` (use a Google Docs/Sheets `/copy` link).
@@ -16,4 +23,6 @@ Free student app ng Pahina Client Solutions Academy (Website & Funnel Strategist
 ## Structure
 - `public/` static app (index, admin, verify)
 - `functions/api/[[path]].js` API
+- `functions/p/[slug].js` public portfolio pages
+- `lib/extra.js` module certificate and portfolio helpers
 - `lib/bes.js` Bes system prompt
