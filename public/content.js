@@ -11,45 +11,49 @@ window.COURSE = {
       ch: 'Starting Mindset Check',
       lessons: [
         {
-          id: 'm1l1', t: 'Hindi ka sira, naka-autopilot ka lang', min: 6, live: true,
-          key: 'Hindi ikaw ang reaction mo. Habit lang \'yan, at napapalitan ang habit.',
+          id: 'm1l1', t: 'Bakit walang sales? Pag ikaw ang sinisisi ni client', min: 8, live: true,
+          video: 'https://youtu.be/LlNdRQInu04',
+          key: 'Ang posts mo ang nagdadala ng tao. Ang presyo, offer at bilis ng reply ang nagko-close ng sale.',
           body: `
 <h3><span>1</span>What is it?</h3>
-<p>Yung bigla mong pag-panic, pag-sisi, o pag-ghost kay client, hindi 'yan "ugali" na permanent. <b>Habit</b> 'yan, parang autopilot.</p>
-<p>Ganito ang takbo ng habit:</p>
-<ol><li><b>Trigger</b>: may nangyari. ("Pakibago ulit po.")</li><li><b>Thought</b>: yung sinabi ng isip mo. ("Ayaw niya sa work ko.")</li><li><b>Feeling</b>: hiya, inis, kaba.</li><li><b>Action</b>: yung ginawa mo. (Hindi nag-reply for 3 hours.)</li></ol>
-<p>Mabilis 'to, kaya feeling mo automatic. Pero may 4 na steps, at puwede kang pumasok sa gitna.</p>
+<p>Isa o dalawang buwan ka nang SMM ni client. Maganda ang posts, tumataas ang reach. Tapos isang araw:</p>
+<blockquote>"Ang ganda ng posts mo pero wala namang benta. Sayang lang bayad ko."</blockquote>
+<p>Masakit, kasi feeling mo ginawa mo naman lahat. Pero tingnan natin ang totoong daan ng isang sale. Tawag namin dito ang <b>sales chain</b>:</p>
+<ol><li><b>Reach</b>: nakita ng tao ang post.</li><li><b>Interest</b>: nag-react, nag-comment, nag-click.</li><li><b>Inquiry</b>: nagtanong. ("HM po?" "Saan location?")</li><li><b>Reply</b>: may sumagot sa tanong, mabilis at malinaw.</li><li><b>Payment</b>: nag-order at nagbayad.</li></ol>
+<p>Ang SMM, usually hawak ang <b>Reach, Interest at Inquiry</b>. Ang client, usually hawak ang <b>Reply at Payment</b>: presyo, offer, stocks, payment options, at kung gaano kabilis sumagot sa DMs.</p>
 
 <h3><span>2</span>Why does it matter?</h3>
-<p>Pag naniniwala kang "Ganito na talaga ako," hindi ka na magta-try magbago. Pero ang client, hindi nagbabayad sa mood mo. Nagbabayad siya sa <b>consistent</b> na tao na kalmado pag may problem.</p>
-<p>Good news: kung natutunan mo ang old reaction, matututunan mo rin ang bago.</p>
+<p>Pag hindi mo alam kung saan naputol ang chain, dalawa lang ang mangyayari:</p>
+<ul><li><b>Aakuin mo lahat.</b> Magso-sorry ka, magbibigay ng discount, at mukhang ikaw talaga ang problema. Madalas, ikaw pa rin ang mafa-fire.</li><li><b>Isisisi mo kay client.</b> "Hindi ko na po kasalanan 'yan." Tama ka man, talo ka pa rin kasi nawala ang tiwala.</li></ul>
+<p>Ang strategist, hindi nagdedepensa at hindi naninisi. <b>Hinahanap niya kung saan naputol ang chain, gamit ang numbers.</b> Dito ka nagiging partner ni client, hindi lang "taga-post."</p>
 
 <h3><span>3</span>How do you do it?</h3>
-<ol><li><b>Spot the trigger.</b> Ano ang usual na nagpapa-panic sa'yo? All caps na message? "Seen" lang? Revision?</li><li><b>Catch the thought.</b> Isulat mo yung exact na sinasabi ng isip mo. Pag nakasulat na, mas madaling makita kung totoo o kwento lang.</li><li><b>Pick the new action.</b> Gumawa ng if-then plan: "<i>Kapag</i> may revision request, <i>magre-reply ako within 15 mins</i> ng 'Noted po, babalikan ko kayo by 3 PM.'"</li><li><b>Ulit-ulitin.</b> Weeks to months bago maging automatic. Normal lang na sumablay minsan. Ang importante, napapansin mo na.</li></ol>
+<ol><li><b>Huwag munang mag-defend.</b> Mag-reply ng kalmado at humingi ng oras: "Thank you po sa pag-share. I-check ko po kung saan tayo nawawalan ng orders. Babalikan ko po kayo bukas ng 3 PM."</li><li><b>Kunin ang numbers ng last 30 days.</b> Reach at engagement sa Meta Business Suite (Insights). Bilangin ang nagtanong ng price o location sa comments at Inbox. Tingnan kung ilan ang hindi nasagot within 1 day. Tanungin si client kung ilan ang orders.</li><li><b>Hanapin ang pinakamalaking bagsak.</b> Isulat ang 5 numbers nang magkakatabi. Kung saan pinakamalaki ang drop, doon ang problema.</li><li><b>Mag-propose ng 1 fix, at sabihin kung sino ang gagawa.</b> Isang fix lang muna, para malinaw kung umubra.</li><li><b>Magkasundo sa goal na kontrolado mo, in writing.</b> Halimbawa: "At least 60 inquiries sa price o order this month, may weekly report." Hindi "₱100,000 sales," kasi hindi mo hawak ang presyo at ang Inbox niya.</li></ol>
 
 <h3><span>4</span>Real example</h3>
-<p>Si Mika, VA for 1 year. Nag-message ang client:</p>
-<blockquote>"Pakibago ulit yung caption, hindi pa rin siya swak."</blockquote>
-<p><b>Old autopilot:</b> "Ayaw niya talaga sa'kin" → hiya → 3 hours na hindi nagre-reply, tapos mahabang sorry.</p>
-<blockquote class="bad">"Sorry po talaga, hindi ko po alam bakit lagi akong mali. Sorry po ulit."</blockquote>
-<p><b>New plan</b> (if-then na ginawa niya last week):</p>
-<blockquote class="good">"Noted po! Para swak na this time, alin po ang mas gusto n'yo: mas short, o mas funny ang tone? Send ko po ang 2 versions by 3 PM."</blockquote>
-<p>Same trigger, ibang action. Walang drama, may next step pa.</p>
+<p>Si Joy, SMM ng isang milk tea shop for 2 months, ₱6,000 a month. Nag-message ang owner:</p>
+<blockquote>"Wala namang nagbabago sa sales. Parang sayang lang."</blockquote>
+<p><b>Talo na reply (wag ganito):</b></p>
+<blockquote class="bad">"Sorry po talaga, gagalingan ko pa po. Okay lang po kung bawasan n'yo muna ang bayad this month."</blockquote>
+<p>Chineck ni Joy ang last 30 days: <b>18,400 reach, 312 comments at DMs, 140 ang nagtanong ng price o location, 61 sa kanila ang hindi nasagot within 1 day, 9 orders.</b> Kita mo kung saan bumagsak? Sa Reply.</p>
+<p><b>Strategist reply (ganito):</b></p>
+<blockquote class="good">"Thank you po sa pag-share, gusto ko rin pong tumaas ang sales. Chineck ko po ang numbers this month: 140 po ang nagtanong ng price o location, pero 61 ang hindi nasagot within a day. Dito po tayo nawawalan ng orders. Suggest ko po: gagawa ako ng saved replies na may price at order link, at pinned post na may menu. Try po natin for 2 weeks, tapos i-compare natin ang orders?"</blockquote>
+<p>Walang sisi, may numbers, may next step. Note: "i-compare natin," hindi "guaranteed na tataas." Huwag mangako ng result na hindi mo hawak.</p>
 
 <h3><span>5</span>Your turn</h3>`,
           actions: [
-            'Isulat sa Notes ng phone mo ang 3 triggers na madalas mag-panic o mainis ka sa work.',
-            'Pumili ng isa, at gawan ng if-then plan: "Kapag ___, gagawin ko ___."',
-            'For 7 days, pag na-trigger ka, isulat lang: trigger, thought, feeling, action. 1 line lang bawat isa.'
+            'Isulat ang 5-step sales chain ng isang client mo (o ng practice business mo) at markahan kung alin ang hawak mo at alin ang hawak ni client.',
+            'Kunin ang numbers ng last 30 days: reach, nagtanong, hindi nasagot within 1 day, at orders. Hanapin ang pinakamalaking bagsak.',
+            'I-save sa Notes ng phone mo ang "Sales chain check" reply: thank you, numbers, saan bumagsak, 1 fix, at trial period.'
           ],
           quiz: {
             q: [
-              { q: 'Sabi ni Ana: "Ganito na talaga ako, mainitin ang ulo ko pag may revision." Ano ang tamang tingin dito base sa lesson?', o: ['Tama siya, personality na niya \'yan.', 'Habit \'yan na may trigger, thought, feeling at action, kaya napapalitan sa practice.', 'Iwasan na lang niya ang clients na nagpapa-revise.', 'Magbago siya in 1 day kung gusto talaga niya.'], a: 1, w: ['Pag ganito ang tingin, hindi ka na magta-try magbago.', 'Yes! Pag nakita mo ang 4 steps, may lugar kang puwedeng pasukan para magbago.', 'Halos lahat ng client may revision. Hindi \'yan solution.', 'Weeks to months bago maging automatic. Walang 1-day magic.'] },
-              { q: 'Alin dito ang "thought" sa habit loop?', o: ['Nag-message si client ng all caps.', '"Galit na siya sa\'kin, mafa-fire ako."', 'Kinakabahan ako.', 'Hindi ako nag-reply for 2 hours.'], a: 1, w: ['Trigger \'yan, yung nangyari.', 'Yes! Ito yung sinabi ng isip mo tungkol sa nangyari.', 'Feeling \'yan.', 'Action \'yan.'] },
-              { q: 'Alin ang magandang if-then plan?', o: ['"Magiging calm na ako lagi."', '"Kapag may revision request, magre-reply ako within 15 mins ng \'Noted po, babalikan ko kayo by [oras].\'"', '"Sana hindi na magalit si client."', '"Iiwasan ko na ang mga mahirap na client."'], a: 1, w: ['Goal \'yan, hindi plan. Walang trigger, walang specific na action.', 'Yes! May malinaw na trigger at specific na action. Ito ang madaling sundan pag kinakabahan ka.', 'Wish \'yan. Hindi mo kontrol si client.', 'Hindi realistic, at walang specific na trigger.'] },
-              { q: 'Isang linggo mo nang ginagawa ang if-then plan mo, pero kahapon sumablay ka at nag-panic ulit. Ano ang best na next step?', o: ['Quit na, hindi effective.', 'Isulat kung ano ang nangyari, tapos ituloy ang plan bukas.', 'Gumawa ng 10 bagong if-then plans.', 'Sisihin ang client kasi siya ang nag-trigger.'], a: 1, w: ['Normal ang sablay habang nagbabago ang habit. Hindi ibig sabihin failed na.', 'Yes! Napansin mo, so umaandar na ang change. Konting adjust lang at tuloy.', 'Mas mahirap sundan. Isa muna, gawing solid.', 'Trigger lang si client. Ang reaction mo ang kontrolado mo.'] }
+              { q: 'Isang buwan ka nang SMM. Nag-message si client: "Ang ganda ng posts pero walang sales." Ano ang best na first step?', o: ['Mag-sorry at mag-offer ng discount para hindi ka ma-fire.', 'Sabihing hindi mo na kasalanan kasi siya ang hindi nagre-reply.', 'Mag-reply nang kalmado, humingi ng oras, at i-check ang numbers ng bawat step ng sales chain.', 'Mag-post agad ng 5 promo posts para may benta bukas.'], a: 2, w: ['Inako mo ang problemang baka hindi naman sa\'yo. Mukha ka pang may kasalanan.', 'Baka tama ka, pero naninisi ka nang walang numbers. Mawawala ang tiwala.', 'Yes! Kalmado, may oras na binigay, at hahanapin mo kung saan talaga naputol ang chain.', 'Hula lang \'yan. Kung ang problema ay sa Reply, hindi \'yan maaayos ng dagdag na posts.'] },
+              { q: 'Alin dito ang usually hawak ni client, hindi ng SMM?', o: ['Consistency ng posting schedule.', 'Call to action sa caption.', 'Presyo, offer at bilis ng pag-reply sa inquiries.', 'Design ng graphics.'], a: 2, w: ['Sa\'yo \'yan bilang SMM.', 'Sa\'yo rin \'yan. Ikaw ang nagsusulat ng caption.', 'Yes! Ito ang Reply at Payment steps. Puwede kang mag-suggest, pero si client ang may final say.', 'Sa\'yo \'yan, o sa designer mo.'] },
+              { q: 'Last 30 days: 20,000 reach, 150 ang nagtanong ng price, 70 ang hindi nasagot within 1 day, 12 orders. Saan ang pinakamalaking problema?', o: ['Sa reach, kulang pa ang nakakakita.', 'Sa content, hindi interesting ang posts.', 'Sa Reply, halos kalahati ng nagtanong ay hindi nasagot agad.', 'Sa design ng logo.'], a: 2, w: ['20,000 reach at 150 inquiries, gumagana ang reach.', '150 ang nagtanong, so may interest. Hindi content ang pinakamahina.', 'Yes! 70 sa 150 ang naiwang walang sagot. Doon nawawala ang orders.', 'Walang numbers na nagtuturo diyan.'] },
+              { q: 'Alin ang best na goal na isusulat ninyo ni client para sa next 30 days?', o: ['"₱100,000 sales next month."', '"Mag-viral ang page."', '"At least 60 inquiries sa price o order, may weekly report."', '"Mas maraming likes kaysa sa competitor."'], a: 2, w: ['Hindi mo hawak ang presyo, stocks at Inbox niya. Delikado mangako niyan.', 'Walang may kontrol diyan, at hindi \'yan sales.', 'Yes! Malinaw, nabibilang, at kontrolado mo. May weekly report pa para kita ang progress.', 'Vanity number \'yan, hindi siya laging nagiging benta.'] }
             ],
-            written: { prompt: 'Isipin ang isang totoong situation sa work mo na nagpa-panic o nagpainis sa\'yo. Isulat ang trigger, thought, feeling at action. Tapos isulat ang bago mong if-then plan para dito.', rubric: ['May malinaw na trigger (ano ang nangyari).', 'May thought at feeling na nakasulat.', 'May if-then plan na may specific na action.', 'Realistic ang action, kaya mong gawin bukas.'] }
+            written: { prompt: 'SMM ka ng isang online ukay shop. Sabi ni client: "Sayang lang bayad ko sa\'yo, konti pa rin ang benta." Last 30 days: 9,800 reach, 96 ang nag-comment ng "mine" o "HM," 40 ang hindi na-reply-an, 15 orders. Isulat ang reply mo kay client.', rubric: ['Kalmado, may thank you o acknowledgement, walang sisi.', 'May numbers mula sa sales chain.', 'Malinaw kung saan bumagsak (Reply).', 'May 1 specific na fix at trial period, walang guaranteed na result.'] }
           }
         },
         {
