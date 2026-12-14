@@ -423,6 +423,7 @@ body.out .sbtn{display:none}
 .ps-cat small{font-size:13px;color:var(--mute);line-height:1.45}
 .ps-cat.on{border-color:color-mix(in srgb,var(--a1) 70%,var(--line));background:var(--tint)}
 .ps-cat.on .ai{background:var(--grad);color:#fff}
+@media (max-width:560px){.ps-cats{grid-template-columns:1fr 1fr;gap:10px}.ps-cat{padding:12px}.ps-cat small{display:none}.ps-cat .ai{width:34px;height:34px}}
 .ps-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ps-chips>button{min-height:40px;padding:0 15px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px}
 .ps-chips>button.on{background:var(--grad);color:#fff;border-color:transparent}
