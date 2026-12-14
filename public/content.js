@@ -171,7 +171,40 @@ window.COURSE = {
         { id: 'm1l16', t: 'Final situation assessment', min: 10 }
       ]
     },
-    { n: 2, t: 'Hanap ng client sa Google Maps', when: 'Week 2', d: 'Paano maghanap ng local business na kailangan ng website, step by step.', ch: 'Pumili ng 1 prospect', pf: 'Prospect research sheet', lessons: [] },
+    { n: 2, t: 'Hanap ng client sa Google Maps', when: 'Week 2', d: 'Paano maghanap ng local business na kailangan ng website, step by step.', ch: 'Pumili ng 1 prospect', pf: 'Prospect research sheet', lessons: [
+        {
+          id: 'm2l1', t: 'Find clients on Google Maps', min: 6, live: true,
+          key: 'Research first, message later. 5 good prospects beat 50 random ones.',
+          body: `
+<h3><span>1</span>What is it?</h3>
+<p>Google Maps is a free list of every local business near you: clinics, salons, gyms, tutoring centers, restaurants. A lot of them still don't have a website. That's your opportunity.</p>
+<h3><span>2</span>Why does it matter?</h3>
+<p>These businesses already have customers and a budget. Their address, reviews and phone number are all in one place, so you can tell right away if they're legit. No guessing.</p>
+<h3><span>3</span>How do you do it?</h3>
+<ol><li><b>Search: niche + city.</b> Example: <i>dental clinic near Marikina</i>. Stick to one niche for now.</li><li><b>Check the listing.</b> No Website button? Green flag. 20+ reviews? They have real customers. New photos or reviews in the last few months? They're active.</li><li><b>Check their Facebook or Instagram.</b> Look for a clear problem: every price question gets "PM sent," no booking link or a broken one, slow replies to comments.</li><li><b>Score it, 0 to 4.</b> 1 point each: no website, 20+ reviews, active, a problem you can fix. 3 or 4 = good prospect. 0 to 2 = skip for now.</li><li><b>Put it in a Google Sheet.</b> Columns: Business name, Maps link, Facebook page, Reviews, Website (yes/no), Score, Observation.</li></ol>
+<p>The <b>observation</b> is the most important column: one specific thing you saw. Not "their page looks bad." More like: "No booking link, so people can only book through DMs." You'll use it in your first message later.</p>
+<h3><span>4</span>Real example</h3>
+<p>Search: <i>dental clinic near Marikina</i>. You find a clinic (sample only) with 42 reviews, 4.8 stars, and no website. On Facebook, the comments are full of "how much?" and "can I book an appointment?"</p>
+<ul><li><b>Score:</b> 4 out of 4.</li><li><b>Observation:</b> "Lots of people ask about prices and schedules in the comments, but there's no booking page."</li></ul>
+<p>Quick tips: research first, message later. And don't collect 50 prospects. This isn't a shopping cart you have to fill.</p>
+<h3><span>5</span>Your turn</h3>`,
+          actions: [
+            'Search one niche + your city on Google Maps and open 5 to 10 businesses.',
+            'Add each one to a Google Sheet with these columns: Business name, Maps link, Facebook page, Reviews, Website (yes/no), Score, Observation.',
+            'Score all of them (0 to 4), then pick your 1 best prospect and write one specific observation. Don\'t message them yet.',
+            'Save the Sheet link. This is your Portfolio item: Prospect research sheet.'
+          ],
+          quiz: {
+            q: [
+              { q: 'You search "salon near Pasig" and get 40 results. What do you do first?', o: ['Message all 40 right away, more messages means more clients.', 'Open each result and check: website, number of reviews, and whether they\'re active.', 'Pick the one with the highest star rating and message them.', 'Pick the one closest to your house.'], a: 1, w: ['That\'s spam, and you don\'t know yet who actually needs you. Research first, message later.', 'Yes! Check the listing first so you only spend time on businesses that fit.', 'A high rating alone doesn\'t tell you if they need a website. They might already have a great one.', 'Distance doesn\'t matter much. You can work with them online.'] },
+              { q: 'Which listing is the best prospect?', o: ['4.9 stars, 3 reviews, no website, last review 2 years ago.', '4.6 stars, 85 reviews, no website, new photos last week, Facebook comments full of unanswered "how much?"', '4.8 stars, 200 reviews, a great website with online booking.', 'Marked "Permanently closed" on Google Maps.'], a: 1, w: ['No website, but only 3 reviews and no activity in 2 years. They might not even be open.', 'Yes! Real customers, active, no website, and a clear problem you can fix. That\'s a 4 out of 4.', 'They already have what you\'d sell them. Skip for now.', 'They\'re closed. No business, no client.'] },
+              { q: 'Which is the best observation for your Prospect research sheet?', o: ['"Their page is ugly."', '"They need a website."', '"Customers ask for prices in the Facebook comments, but every reply just says \'PM sent,\' and there\'s no price list or booking link."', '"Their business isn\'t doing well."'], a: 2, w: ['Too vague, and it sounds like an insult if you use it in a message.', 'True maybe, but it doesn\'t say why. Every business "needs a website" in your eyes.', 'Yes! It\'s specific, it\'s something you actually saw, and you can use it in your first message.', 'You don\'t know that, and it\'s not something you can see from the outside.'] },
+              { q: 'A gym: no website, 12 reviews, last review 8 months ago, and the booking link on their Facebook is broken. What\'s their score?', o: ['4 out of 4, good prospect.', '3 out of 4, good prospect.', '2 out of 4, skip for now.', '0 out of 4.'], a: 2, w: ['Count again: they don\'t have 20+ reviews, and they\'re not active.', 'Close, but they don\'t have 20+ reviews and their last review was 8 months ago.', 'Yes! 1 point for no website, 1 point for the broken link. No point for reviews or activity. Skip for now.', 'They get 1 point for no website and 1 for a problem you can fix.'] }
+            ],
+            written: { prompt: 'Pick one real business from your own Google Maps search. Write its row for your Prospect research sheet: business name, number of reviews, website (yes/no), score out of 4 with the reason for each point, and one specific observation.', rubric: ['It\'s a real business I found on Google Maps.', 'My score has a reason for each point (no website, 20+ reviews, active, a problem I can fix).', 'My observation is specific and something I actually saw on their listing or page.', 'I haven\'t messaged them yet. Research first, message later.'] }
+          }
+        }
+      ] },
     { n: 3, t: 'Client brief at website audit', when: 'Week 2', d: 'Ano ang itatanong, ano ang i-che-check, at paano isusulat ang simple brief.', ch: 'Isulat ang brief', pf: 'Website audit report', lessons: [] },
     { n: 4, t: 'Gawin ang demo website', when: 'Week 3', d: 'Mag-build ng demo para sa prospect mo, kahit wala kang coding skills.', ch: 'I-build ang demo', pf: 'Live demo website', lessons: [] },
     { n: 5, t: 'Funnel basics', when: 'Week 3', d: 'Paano nagiging lead ang visitor: page, offer, form, follow-up.', ch: 'I-map ang funnel', pf: 'Funnel map', lessons: [] },
