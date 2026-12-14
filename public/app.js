@@ -448,7 +448,7 @@ const APPS = [
   { k: 'portfolio', n: 'Portfolio builder', d: 'Gumawa ng portfolio website na may sariling link, booking button at inquiry form.', kw: 'portfolio website link resume profile samples showcase page' },
   { k: 'rates', n: 'Rate calculator', d: 'Alamin ang tamang singil mo per hour o per package, sa PHP at USD.', kw: 'presyo singil magkano price pricing rate bayad usd php package quote' },
   { k: 'niche', n: 'Niche finder', d: "Sagutin ang 6 na madaling tanong. Malalaman mo kung anong klase ng VA work ang bagay sa'yo.", kw: 'niche specialty ano ang bagay saan magsisimula quiz career' },
-  { k: 'prompts', n: 'Expert Prompt Studio', d: 'Gawing expert prompt ang brief mo para sa ChatGPT, Claude o Gemini. May quality check at sariling prompt library.', kw: 'prompt ai chatgpt claude gemini caption script expert template library check audit video image copywriting' },
+  { k: 'prompts', n: 'Expert Prompt Studio', d: 'Turn your brief into an expert prompt for ChatGPT, Claude or Gemini. Includes a quality check and your own prompt library.', kw: 'prompt ai chatgpt claude gemini caption script expert template library check audit video image copywriting' },
   { k: 'cert', n: 'Certificates', d: 'Tingnan at i-download ang module at course certificates mo.', kw: 'certificate cert diploma graduate verify badge' }
 ];
 const appSvg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${appIco[k]}</svg>`;
@@ -922,7 +922,7 @@ const KB = [
   [/cert|graduate|diploma/i, 'May module certificate ka pag natapos mo ang isang buong module, lalabas agad sa Certificate tab. Para sa full course certificate:\n1. Tapusin ang 8 modules\n2. Pumasa sa lahat ng situation quiz (3/4 pataas)\n3. I-submit ang Final Challenge\nPag approved ni levi, lalabas sa Certificate tab, may QR verify pa.'],
   [/quiz|pasa|bagsak|fail/i, 'Okay lang bumagsak, puwedeng mag-retake kahit ilang beses. Basahin ang explanation sa bawat maling sagot, doon talaga ang learning.'],
   [/presyo|price|singil|magkano/i, 'Gamitin ang Rate calculator sa Toolkit tab, bes! Ilagay lang ang gusto mong kitain at ilang oras ka magtatrabaho, lalabas ang tamang singil sa PHP at USD. Sample ranges lang ang nandoon, hindi guarantee. Nasa Module 8 Lesson 6 ang details.'],
-  [/prompt|chatgpt|gemini|\bai\b/i, 'Gamitin ang Expert Prompt Studio sa Toolkit tab, bes! Piliin ang work at task, punan ang brief, tapos "Buuin ang prompt." May I-check tab din para makita kung alin sa 7 parts ang kulang sa prompt mo. Nasa Bonus lesson ng Module 8 ang details.'],
+  [/prompt|chatgpt|gemini|\bai\b/i, 'Use the Expert Prompt Studio in the Toolkit tab! Pick the work and task, fill in the brief, then tap "Build prompt." The Check tab shows which of the 7 parts your prompt is missing. Details are in the Module 8 bonus lesson.'],
   [/template|proposal|contract|script|toolkit/i, 'Nasa Toolkit tab \'yan, bes! Proposal, agreement, outreach scripts at pricing calculator. Ilang links ay ilalabas this week.']
 ];
 const chipsList = ['Ano ang makukuha ko sa Academy?', 'Ano ang outcome after ng certificate?', 'Paano mag-reply sa galit na client?', 'Magkano dapat ang singil ko?'];
