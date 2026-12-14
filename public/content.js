@@ -260,6 +260,7 @@ window.COURSE = {
     { n: 4, t: 'Gawin ang demo website', when: 'Week 3', d: 'Mag-build ng demo para sa prospect mo, kahit wala kang coding skills.', ch: 'I-build ang demo', pf: 'Live demo website', lessons: [
         {
           id: 'm4l1', t: 'Build a premium demo website with Pahina', min: 8, live: true,
+          video: 'https://youtu.be/t1LcwWs55Yg',
           key: 'Owners say yes to what they can see. Show them their own website, already built.',
           body: `
 <h3><span>1</span>What is it?</h3>
