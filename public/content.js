@@ -174,6 +174,7 @@ window.COURSE = {
     { n: 2, t: 'Hanap ng client sa Google Maps', when: 'Week 2', d: 'Paano maghanap ng local business na kailangan ng website, step by step.', ch: 'Pumili ng 1 prospect', pf: 'Prospect research sheet', lessons: [
         {
           id: 'm2l1', t: 'Find clients on Google Maps', min: 6, live: true,
+          video: 'https://youtu.be/CY86iQan3Nw',
           key: 'Research first, message later. 5 good prospects beat 50 random ones.',
           body: `
 <h3><span>1</span>What is it?</h3>
