@@ -265,12 +265,13 @@ window.COURSE = {
           body: `
 <h3><span>1</span>What is it?</h3>
 <p>A <b>demo website</b> is a real-looking website for your prospect, built <b>before</b> they pay. Their name, their services, their prices, their photos.</p>
-<p>You'll build it with <b>Pahina Builder</b>. No coding, no design skills. About 15 minutes.</p>
+<p>You'll build it with <b>Pahina Builder</b>. No coding, no design skills. About 15 minutes. As an Academy student you get it free (Student Demo).</p>
 <h3><span>2</span>Why does it matter?</h3>
 <p>"I can build you a website" is easy to ignore. A link to <i>their</i> website, already done, is not. When the owner sees their clinic name on a premium site, the question changes from "Do I need this?" to "How much?"</p>
 <h3><span>3</span>How do you do it?</h3>
 <p><b>Step 1: Open Pahina and connect your free Gemini key</b> (one time only, 2 minutes).</p>
-<ol><li>Open Pahina Builder with your Academy access link.</li><li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, sign in with Gmail, click <b>Create API key</b>, then <b>Copy key</b>.</li><li>Back in Pahina, paste it in the <b>Gemini API Key</b> bar at the top. You'll see a green <b>Gemini key connected</b>. It's free.</li></ol>
+<div class="card" data-pahina-access style="margin:10px 0 14px"></div>
+<ol><li>In the box above, click <b>Get my Pahina access</b> (first time only), then <b>Open Pahina Builder</b>. Pahina opens in a new tab and remembers you on that device.</li><li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, sign in with Gmail, click <b>Create API key</b>, then <b>Copy key</b>.</li><li>Back in Pahina, paste it in the <b>Gemini API Key</b> bar at the top. You'll see a green <b>Gemini key connected</b>. It's free.</li></ol>
 <p><b>Step 2: Pick a sample niche kit.</b></p>
 <ol><li>Click <b>Offer</b> on the left. At the top you'll see <b>Start from a sample niche kit</b>.</li><li>Click your prospect's niche: Dental clinic, Restaurant, Milk tea shop, Real estate, Pet grooming &amp; shop, or Travel agency.</li><li>Type your prospect's <b>Business name, City, Phone</b> and <b>Messenger link</b> (from your Module 2 sheet).</li><li>Click <b>Fill everything for me</b>. Pahina fills in about 25 fields and picks the premium <b>Pro</b> template for that niche. Done in 1 second.</li></ol>
 <p><b>Step 3: Swap in their real details</b> (2 minutes, use your brief from Module 3).</p>
@@ -280,19 +281,20 @@ window.COURSE = {
 <p>Where to get photos: their Facebook page (for the demo only, ask before you publish), or free photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>. Sharp, bright photos only. Blurry photos make any website look cheap.</p>
 <p><b>Step 5: Generate.</b> Click <b>Generate my page</b> at the bottom and wait 1 to 3 minutes. Grab a coffee.</p>
 <p><b>Step 6: Check it like the owner will.</b></p>
-<ul><li>Click <b>Mobile</b> at the top of the preview. Most of their customers will see it on a phone.</li><li>Spot a word you don't like? Click <b>Edit Text</b>, click the text, and type.</li><li>Click <b>Export &gt; Download</b>. Then drag the file onto <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify Drop</a> (free) to get a live link.</li></ul>
+<ul><li>Click <b>Mobile</b> at the top of the preview. Most of their customers will see it on a phone.</li><li>Spot a word you don't like? Click <b>Edit Text</b>, click the text, and type.</li><li>Click <b>Share demo link</b> (next to Preview). You get a link that opens on any phone. Share again after a change, and the same link shows the new version.</li></ul>
+<p class="mute" style="font-size:14px">Student Demo links show a small "Made with Pahina" badge. Download and the client's own domain come with the full Pahina Builder, once your client says yes.</p>
 <h3><span>4</span>Real example</h3>
 <p>Smile Bright Dental (sample only): Dental clinic kit, name and city typed in, 8 photos named <i>smile patient, clinic room, dental chair, teeth whitening</i> and so on. One Generate, and it's a dark navy and gold clinic website with treatments, prices, the dentist, HMO list and a Book button.</p>
 <p class="mute" style="font-size:14px">Want it even better? Change one thing, then Generate again. Every version is saved in the <b>Versions</b> tab, so you can always go back.</p>
 <h3><span>5</span>Your turn</h3>
 <p><b>Build the demo for your prospect</b> (your challenge):</p>
-<ol><li>Open Pahina, connect your Gemini key, and pick the kit that matches your prospect from Module 2.</li><li>Type their name, city, phone and Messenger, then click <b>Fill everything for me</b>.</li><li>Fix their prices and hours, using your brief.</li><li>Add a hero photo and 5 to 8 named gallery photos.</li><li>Generate, check it on Mobile, and fix any wrong words with Edit Text.</li><li>Export, upload to <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify Drop</a>, and copy your live link. That's your Portfolio item: Live demo website.</li></ol>
+<ol><li>Open Pahina, connect your Gemini key, and pick the kit that matches your prospect from Module 2.</li><li>Type their name, city, phone and Messenger, then click <b>Fill everything for me</b>.</li><li>Fix their prices and hours, using your brief.</li><li>Add a hero photo and 5 to 8 named gallery photos.</li><li>Generate, check it on Mobile, and fix any wrong words with Edit Text.</li><li>Click <b>Share demo link</b> and copy it. That's your Portfolio item: Live demo website.</li></ol>
 <p>Don't send it to the prospect yet. In Module 7 you'll write the message that goes with it.</p>`,
           actions: [
-            'Connect your free Gemini key in Pahina (Google AI Studio > Create API key > paste in the top bar).',
+            'Get your free Pahina access in Step 1, open Pahina, and connect your free Gemini key (Google AI Studio > Create API key > paste in the top bar).',
             'Pick the sample niche kit for your Module 2 prospect, type their details, and click Fill everything for me.',
             'Add a hero photo and 5 to 8 gallery photos, each named the way the kit says, then click Generate my page.',
-            'Check it on Mobile, fix any wrong words, export, and put it online with Netlify Drop. Copy the live link: that\'s your Portfolio item: Live demo website.'
+            'Check it on Mobile, fix any wrong words, then click Share demo link and copy it: that\'s your Portfolio item: Live demo website.'
           ],
           quiz: {
             q: [
@@ -301,7 +303,7 @@ window.COURSE = {
               { q: 'Which change makes the biggest difference to how premium the demo looks?', o: ['Adding more text.', 'Sharp, bright, real photos.', 'Using 5 different fonts.', 'Making the page longer.'], a: 1, w: ['More text usually makes it look busier, not better.', 'Yes! Great photos make any design look expensive. Blurry ones make it look cheap.', 'The Pro template already picked fonts that match. More fonts look messy.', 'Longer isn\'t better. Clear is better.'] },
               { q: 'You don\'t know the clinic\'s real reviews yet. What do you put in the demo?', o: ['Make up 3 five-star reviews so it looks complete.', 'Leave reviews out, and use only real info you found.', 'Copy reviews from another clinic.', 'Write "Best clinic in the Philippines!"'], a: 1, w: ['Fake reviews can lose you the client the moment they read them.', 'Yes! Empty is fine. Pahina hides sections that have no info.', 'That\'s not their review. Never copy.', 'A claim you can\'t prove looks fake to the owner.'] }
             ],
-            written: { prompt: 'Paste the live link of your demo, and write 2 lines: what kit you used, and the one change you made that improved it most.', rubric: ['The link opens and works on my phone.', 'It has my prospect\'s real name, city and contact.', 'All photos are sharp and in the right sections.', 'Nothing is made up: no fake reviews, awards or numbers.'] }
+            written: { prompt: 'Paste your demo link (from Share demo link), and write 2 lines: what kit you used, and the one change you made that improved it most.', rubric: ['The link opens and works on my phone.', 'It has my prospect\'s real name, city and contact.', 'All photos are sharp and in the right sections.', 'Nothing is made up: no fake reviews, awards or numbers.'] }
           }
         }
       ] },

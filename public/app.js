@@ -236,9 +236,26 @@ function renderLesson(id) {
    </aside>
   </div>`;
   applyPL();
+  const pa = $('[data-pahina-access]'); if (pa) pahinaAccess(pa);
   $$('.act').forEach(c => { c.checked = localStorage.getItem('pa-act-' + c.dataset.k) === '1'; c.addEventListener('change', () => localStorage.setItem('pa-act-' + c.dataset.k, c.checked ? '1' : '0')); });
   const tq = $('#toQuiz'); if (tq) tq.addEventListener('click', () => { markDone(l.id); go('quiz/' + l.id); });
   const md = $('#markDone'); if (md) md.addEventListener('click', async () => { await markDone(l.id); go(nxt ? 'lesson/' + nxt.id : 'home'); if (!nxt) toast('Nice! Tapos mo na lahat ng live lessons.'); });
+}
+// ---------- Pahina Student Demo access (lib/demo.js on the server) ----------
+async function pahinaAccess(el, make) {
+  el.innerHTML = '<p class="mute" style="margin:0">Loading your Pahina access...</p>';
+  let d;
+  try { d = await api('/pahina-access', make ? {} : undefined); } catch (e) { el.innerHTML = `<p style="margin:0">${esc(e.message)}</p>`; return; }
+  if (!d.key) {
+    el.innerHTML = `<b>Your free Pahina Builder access</b><p style="margin:6px 0 12px">One click and you get your own Student Demo key. Full builder, free, no card.</p><button class="btn" id="paGet">Get my Pahina access</button>`;
+    $('#paGet').onclick = e => { e.target.disabled = true; pahinaAccess(el, true); };
+    return;
+  }
+  el.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><b>Your Pahina Builder access</b><span class="tag ok">Student Demo</span></div>
+    <p style="margin:6px 0 12px">Click the button. Pahina opens and remembers you on this device. On another phone or laptop, open this lesson again and click it there.</p>
+    <a class="btn" href="${esc(d.link)}" target="_blank" rel="noopener">Open Pahina Builder</a>
+    <p class="mute" style="font-size:14px;margin:12px 0 0">Your key: <code style="user-select:all">${esc(d.key)}</code>. Keep it private, it's only for you.</p>
+    ${d.demo ? `<p style="font-size:15px;margin:10px 0 0"><b>Your demo link:</b> <a href="${esc(d.demo.url)}" target="_blank" rel="noopener">${esc(d.demo.url)}</a> <span class="mute" style="font-size:13px">(updated ${esc(String(d.demo.updatedAt || '').slice(0, 16))} UTC)</span></p>` : '<p class="mute" style="font-size:14px;margin:8px 0 0">After you Generate, click <b>Share demo link</b> in Pahina. Your link shows up here too.</p>'}`;
 }
 async function markDone(id) {
   if (done.has(id)) return;
