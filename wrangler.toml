@@ -7,5 +7,11 @@ binding = "DB"
 database_name = "pahina-academy-db"
 database_id = "1665641b-054a-4d89-a9a3-b386426ee4b5"
 
+# Pahina Builder license database (same D1 the funnelcraft-license worker uses). Student Demo keys only (lib/demo.js).
+[[d1_databases]]
+binding = "LICENSE_DB"
+database_name = "funnelcraft_db"
+database_id = "f3cc7ff5-34da-4b58-8d7b-25a446ed4538"
+
 [ai]
 binding = "AI"

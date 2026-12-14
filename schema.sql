@@ -15,3 +15,8 @@ CREATE TABLE IF NOT EXISTS inquiries(id INTEGER PRIMARY KEY AUTOINCREMENT, user_
 CREATE INDEX IF NOT EXISTS idx_inq_user ON inquiries(user_id, at);
 CREATE TABLE IF NOT EXISTS studio_uses(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, kind TEXT, at TEXT DEFAULT (datetime('now')));
 CREATE INDEX IF NOT EXISTS idx_studio_user ON studio_uses(user_id, at);
+
+-- Student Demo Mode (lib/demo.js; also created on first use)
+CREATE TABLE IF NOT EXISTS pahina_keys(user_id INTEGER PRIMARY KEY, key TEXT UNIQUE NOT NULL, created_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS demo_sites(id TEXT PRIMARY KEY, key TEXT UNIQUE NOT NULL, user_id INTEGER, name TEXT, parts INTEGER NOT NULL, size INTEGER, shares INTEGER DEFAULT 0, updated_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS demo_parts(id TEXT NOT NULL, n INTEGER NOT NULL, body TEXT NOT NULL, PRIMARY KEY(id, n));

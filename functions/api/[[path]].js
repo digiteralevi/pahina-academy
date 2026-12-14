@@ -4,6 +4,7 @@ import '../../lib/win.js';
 import '../../public/content.js';
 import '../../public/pf-render.js';
 import { ensureTables, moduleCode } from '../../lib/extra.js';
+import { accessGet, accessCreate, share as demoShare, corsFor } from '../../lib/demo.js';
 const COURSE = globalThis.COURSE;
 const PF = globalThis.PFRender;
 
@@ -381,6 +382,13 @@ export async function onRequest({ request, env, params }) {
   const path = '/' + (params.path || []).join('/');
   const m = request.method;
   try {
+    if (path === '/demo/share') { // called by Pahina Builder (another site), auth = Student Demo key in the body
+      const cors = corsFor(request);
+      if (m === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+      if (m !== 'POST') return err('Not found.', 404);
+      const r = await demoShare(env, request, url.origin);
+      return json(r.body, r.status, cors);
+    }
     if (m === 'POST') {
       const origin = request.headers.get('origin');
       if (origin && origin !== url.origin) return err('Bad origin.', 403);
@@ -405,6 +413,11 @@ export async function onRequest({ request, env, params }) {
     if (path === '/module-cert' && m === 'POST') return moduleCert(env, request, user);
     if (path === '/portfolio' && m === 'GET') return portfolioGet(env, user);
     if (path === '/portfolio' && m === 'POST') return portfolioSave(env, request, user);
+    if (path === '/pahina-access' && m === 'GET') return json(await accessGet(env, user, url.origin));
+    if (path === '/pahina-access' && m === 'POST') {
+      if (!user.enrolled) return err('Mag-enroll muna.', 403);
+      try { return json(await accessCreate(env, user, url.origin)); } catch (e) { return err(e.message, e.status || 500); }
+    }
     if (path === '/inquiry/delete' && m === 'POST') return inquiryDelete(env, request, user);
 
     if (path.startsWith('/admin/')) {
