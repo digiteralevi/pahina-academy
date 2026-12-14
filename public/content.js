@@ -282,7 +282,8 @@ window.COURSE = {
 <p><b>Step 5: Generate.</b> Click <b>Generate my page</b> at the bottom and wait 1 to 3 minutes. Grab a coffee.</p>
 <p><b>Step 6: Check it like the owner will.</b></p>
 <ul><li>Click <b>Mobile</b> at the top of the preview. Most of their customers will see it on a phone.</li><li>Spot a word you don't like? Click <b>Edit Text</b>, click the text, and type.</li><li>Click <b>Share demo link</b> (next to Preview). You get a link that opens on any phone. Share again after a change, and the same link shows the new version.</li></ul>
-<p class="mute" style="font-size:14px">Student Demo links show a small "Made with Pahina" badge. Download and the client's own domain come with the full Pahina Builder, once your client says yes.</p>
+<p class="mute" style="font-size:14px">Your demo link is a <b>portfolio sample</b> and a <b>pitch</b>: it shows a "Demo / Portfolio sample" bar and a "Made with Pahina" badge, so it can't be the client's real website.</p>
+<div class="key"><b>Client said yes?</b> Upgrade to the full Pahina Builder to publish their website on their own domain, with no demo bar or badge. <a href="https://www.messenger.com/t/118441451362301" target="_blank" rel="noopener">Message us to upgrade</a>. Your demo link stays as your portfolio sample.</div>
 <h3><span>4</span>Real example</h3>
 <p>Smile Bright Dental (sample only): Dental clinic kit, name and city typed in, 8 photos named <i>smile patient, clinic room, dental chair, teeth whitening</i> and so on. One Generate, and it's a dark navy and gold clinic website with treatments, prices, the dentist, HMO list and a Book button.</p>
 <p class="mute" style="font-size:14px">Want it even better? Change one thing, then Generate again. Every version is saved in the <b>Versions</b> tab, so you can always go back.</p>
