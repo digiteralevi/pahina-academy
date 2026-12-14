@@ -57,47 +57,62 @@ window.COURSE = {
           }
         },
         {
-          id: 'm1l2', t: 'Panic Mode: pag may biglang problem', min: 7, live: true,
-          key: 'Pag may biglang problem sa client, hindi yung problem ang sumisira ng trust. Yung reaction mo.',
+          id: 'm1l2', t: 'Can you post it on TikTok too? Scope creep and how to charge for it', min: 8, live: true,
+          video: 'https://youtu.be/0u0t9n3ui-E',
+          key: 'Saying yes isn\'t the problem. A yes with no price and nothing in writing is.',
           body: `
 <h3><span>1</span>What is it?</h3>
-<p>Ang panic ay automatic reaction ng body mo pag feeling mo may threat. Tawag dito ay stress response, or "fight-or-flight."</p>
-<ul><li>Bibilis ang heartbeat mo.</li><li>Magiging tunnel vision ka. Problem lang ang nakikita mo, hindi yung solution.</li><li>Tatlo usually ang labas: <b>fight</b> (defensive na reply), <b>flight</b> (mag-o-offline), or <b>freeze</b> (nakatitig lang sa screen).</li></ul>
-<p>Normal 'yan. Ang problem, hindi naman life-or-death ang website na down, pero ganun mag-react ang body mo.</p>
-
+<p>You've been a salon's social media manager for 3 months: 12 Facebook posts a month for $400. Then one day:</p>
+<blockquote>"Can you post it on TikTok too? It's the same content anyway."</blockquote>
+<p>The next week: "Can you reply to our DMs too when you have time?" Then: "Can you also edit reels for my personal page?"</p>
+<p>This is <b>scope creep</b>: the work grows little by little, but the pay stays the same. Most clients don't mean any harm. They just don't see the hours behind each "just add this."</p>
 <h3><span>2</span>Why does it matter?</h3>
-<p>Hindi nagbabayad si client para sa perfect na work. Nagbabayad siya para may <b>maaasahan</b> siya pag may sablay.</p>
-<ul><li>Yung "Sorry po sorry po, hindi ko po alam" ang nagsasabi kay client na <i>walang may hawak</i>.</li><li>Yung walang reply for 3 hours, mas nakakatakot pa kaysa sa mismong problem.</li></ul>
-<p>Kung ano ang nakita ng client sa'yo sa first 15 minutes ng problem, 'yun ang tatatak sa kanya.</p>
-
+<p>Because your real hourly rate drops, even though your fee looks the same:</p>
+<ul><li><b>Month 1:</b> $400 for 20 hours = <b>$20 an hour</b>.</li><li><b>Month 3:</b> $400 for 36 hours = <b>about $11 an hour</b>.</li></ul>
+<p>Most people react in one of two ways, and both lose:</p>
+<ul><li><b>"Sure, no problem!"</b> with no extra pay. You end up burned out, and you start to resent the client.</li><li><b>"That's not included."</b> You're right, but you look hard to work with, and you miss out on extra income.</li></ul>
+<p>A strategist says yes, but with a price, and in writing.</p>
 <h3><span>3</span>How do you do it?</h3>
-<ol><li><b>Pause and breathe.</b> Slow inhale, mas mahabang exhale. 3 times. Huwag munang mag-reply.</li><li><b>I-name ang feeling.</b> "Kinakabahan ako kasi baka magalit siya."</li><li><b>3-Tanong Reset:</b> Ano ang totoong nangyari? Ano ang kontrolado ko? Ano ang next small step?</li></ol>
-<p>Tapos i-send ang <b>"I got it!" message</b>: <b>Nakita ko</b> (alam mo na ang problem), <b>Ginagawa ko</b> (ano ang chine-check mo), <b>Babalikan kita</b> (specific na oras ng update).</p>
-<p>Hindi mo kailangang alam na agad ang sagot para mag-reply. Kailangan mo lang ipakita na may may hawak.</p>
-
+<ol><li><b>Go back to your scope.</b> What did you actually agree on? If nothing is in writing, now is the time to write it down.</li><li><b>Count the extra hours.</b> TikTok isn't copy and paste: each video needs to be re-edited to vertical (9:16), with its own captions and audio, then posted, and someone has to watch the comments. Write down the hours for each task, then multiply by your hourly rate.</li><li><b>Say yes, with 2 options.</b> Option A: an add-on with a price. Option B: swap something in the current scope, same price. Let the client choose.</li><li><b>Put the new scope in writing before you start.</b> One message is enough: what's included, how much, and when it starts. No extra work until it's in writing.</li><li><b>Make an add-on menu.</b> The next time someone asks you to "just add" something, you already have an answer and a price. No more figuring it out on the spot.</li></ol>
 <h3><span>4</span>Real example</h3>
-<p>11 PM, nag-message si client:</p>
-<blockquote>"BAKIT DOWN ANG WEBSITE??? May ads kaming naka-run ngayon!!"</blockquote>
-<p><b>Panic reply (wag ganito):</b></p>
-<blockquote class="bad">"Hala sorry po!! Hindi ko po alam bakit, okay pa naman po kanina. Baka po sa hosting? Sorry po talaga."</blockquote>
-<p><b>"I got it!" reply (ganito):</b></p>
-<blockquote class="good">"Nakita ko na po. Chine-check ko na ngayon ang domain at hosting. Update ko po kayo within 15 minutes. Suggest ko rin po na i-pause muna ang ads para hindi masayang ang budget."</blockquote>
-<p>After 12 minutes: expired pala ang domain. Nag-send ng renew steps, at naglagay ng renewal reminder para hindi na maulit. Walang drama, walang sisi, may next step.</p>
-
+<p>Mika manages social media for a salon: $400 a month for 12 FB posts. The owner messages her:</p>
+<blockquote>"Can you post it on TikTok too? It's the same content anyway."</blockquote>
+<p><b>Losing reply (don't do this):</b></p>
+<blockquote class="bad">"Sure, no problem!"</blockquote>
+<p>Mika counted the hours: re-editing to vertical 3 hours, captions and audio 2 hours, posting 1 hour, comments 2 hours. <b>8 hours a month.</b> 8 × $20 = $160.</p>
+<p><b>Strategist reply (do this):</b></p>
+<blockquote class="good">"Yes, we can do that! TikTok works a bit differently from Facebook, though: each video needs to be re-edited to vertical, with its own captions and audio, and someone has to watch the comments. That's about 8 hours a month. Here are two options: (A) a TikTok add-on, 8 videos a month, for +$160. (B) We swap 4 of the FB posts for 4 TikTok videos, same price. Which works better for you? Once you pick, I'll update our scope and we can start next Monday."</blockquote>
+<p>The owner picked A. Mika sent a confirmation: "Just confirming: starting Monday, your plan includes 8 TikTok videos a month. Your new monthly rate is $560. DM replies and reels aren't included yet, but I'm happy to quote them."</p>
+<p>No apologies, no drama. A price, options, and everything in writing.</p>
 <h3><span>5</span>Your turn</h3>`,
           actions: [
-            'Gumawa ng sarili mong "I got it!" template at i-save sa Notes ng phone mo.',
-            'Isulat ang if-then plan mo: "Kapag naka-all caps si client, magbe-breathe muna ako 3 times bago mag-type."',
-            'I-practice sa free ChatGPT o Claude: "Act as an angry client whose website is down. Message me in Taglish. Rate my reply using Nakita ko / Ginagawa ko / Babalikan kita."'
+            'Write down the current scope for one client (or a practice client): what\'s included, how often, and what isn\'t included.',
+            'Work out your hourly rate: your monthly fee divided by the hours you actually work each month.',
+            'Make an add-on menu with 3 items, each with a price, and save it in your phone\'s Notes.'
           ],
           quiz: {
             q: [
-              { q: 'May 10 posts ka na naka-schedule para bukas. 8 PM ngayon, napansin mong mali ang price sa lahat ng graphics. Ano ang una mong gagawin?', o: ['I-message agad si client: "Sorry po, nagkamali po ako sa lahat ng posts, sobrang sorry po talaga."', 'I-unschedule muna lahat ng posts, ayusin ang graphics, tapos saka mag-message.', 'Hayaan na lang, baka hindi naman mapansin ng followers.', 'Sisihin si client kasi malabo yung brief niya.'], a: 1, w: ['Tama na mag-own up, pero sorry na walang plan, kakabahan lang si client.', 'Yes! Stop the damage muna, kaya mo gawin ngayon din. Tapos ayusin, tapos update na may solution na.', 'Flight mode \'yan, at mas malala pag nakita ng customers.', 'Kahit malabo ang brief, ang tanong ay "ano ang kaya kong ayusin ngayon?"'] },
-              { q: 'Nag-message si client: "Hindi gumagana yung booking form! Ang dami nang customer na nagrereklamo!" Hindi mo pa alam kung bakit. Ano ang best reply?', o: ['"Hindi ko po alam bakit, okay naman po siya kahapon."', '(Hindi muna magre-reply hangga\'t hindi pa naaayos.)', '"Nakita ko na po. Tine-test ko na ngayon ang form at email settings. Update ko po kayo within 20 minutes."', '"Baka po sa phone ng customers n\'yo ang problem."'], a: 2, w: ['Honest, pero walang plan.', 'Yung silence ang pinakanakakatakot kay client.', 'Yes! "I got it!" message: Nakita ko, Ginagawa ko, Babalikan kita. Hindi mo kailangang alam agad ang sagot.', 'Naninisi ka na bago pa mag-check. Pag ikaw pala ang mali, sira ang trust.'] },
-              { q: 'Nabasa mo ang galit na message ni client. Bumibilis ang heartbeat mo at gusto mo nang mag-type ng mahabang explanation. Ano ang tamang first step?', o: ['I-type na agad habang fresh pa, para mabilis ang reply.', 'Mag-breathe nang slow 3 times (mas mahaba ang exhale) at i-name ang feeling mo.', 'I-screenshot at i-send sa GC ng friends mo para may kakampi ka.', 'I-mute si client hanggang bukas.'], a: 1, w: ['Mabilis nga, pero defensive ang lalabas.', 'Yes! 1 to 2 minutes lang, pero ito ang pipigil sa kaba na siya ang mag-type ng reply mo.', 'Reklamo muna bago solution. Lesson 4 \'yan.', 'Flight mode, at lalo lang magagalit si client.'] },
-              { q: 'Na-delete mo by accident ang Google Sheet ni client na may leads. Alin dito ang "totoong nangyari" (facts), hindi kwento ng isip mo?', o: ['"Tapos na ako. Ifa-fire na ako nito."', '"Lagi na lang akong palpak."', '"Na-delete ang sheet 10 minutes ago. Nasa Trash pa siya ng Google Drive at puwede pang i-restore."', '"Kasalanan ng Google, ang gulo ng interface."'], a: 2, w: ['Kwento ng takot \'yan: hinuhulaan mo ang future.', '"Lagi" na thinking. Hindi \'yan fact.', 'Yes! Facts lang: ano, kailan, ano ang puwedeng gawin. Nasa Trash pa ang file for 30 days.', 'Paninisi. Pag facts ang hawak mo, lumalabas agad ang solution.'] }
+              { q: 'Your client says: "Can you post it on TikTok too? It\'s the same content anyway." It isn\'t in your scope. What\'s the best reply?',
+                o: ['"Sure, no problem!"', '"That\'s not included in what you\'re paying for."', '"Yes, we can do that! It\'s extra work, so here are 2 options: a +$160 a month add-on, or we swap 4 FB posts for it, same price."', '(Just do it quietly so the client stays happy.)'],
+                a: 2,
+                w: ['Kind, but you pay for it with your time. Your hourly rate drops.', 'You\'re right, but you look hard to work with and miss out on extra income.', 'Yes! You said yes, with a price, and the client gets to choose.', 'That\'s still scope creep, and you\'ll only end up resenting it.'] },
+              { q: 'You\'re paid $400 a month. The work used to take 20 hours. Now, after all the "just add this" requests, it takes 36 hours. What\'s your hourly rate now?',
+                o: ['$20', '$15', 'About $11', '$40'],
+                a: 2,
+                w: ['That was your rate back when it was 20 hours.', 'Not low enough. $400 ÷ 36 = about $11.', 'Yes! $400 ÷ 36 hours = about $11. You lost almost half.', 'It\'s the other way around. More hours means a lower hourly rate.'] },
+              { q: 'Your client agrees to the TikTok add-on. What should you do before you start?',
+                o: ['Start right away, to be fast.', 'Put the new scope in one message: what\'s included, how much, and when it starts.', 'Wait for payment before talking to the client again.', 'Post a sample on the client\'s TikTok first.'],
+                a: 1,
+                w: ['Risky. Without anything in writing, you may remember the deal differently.', 'Yes! One clear message, so you both agree on the same thing.', 'You still need a clear agreement on scope and price.', 'Nothing is agreed in writing yet. Scope first, then work.'] },
+              { q: 'Why is it good to have an add-on menu ready?',
+                o: ['So you look expensive.', 'So you already have a price when someone asks you to "just add" something, and you don\'t have to decide on the spot.', 'So the client stops asking for more.', 'So you can raise your prices whenever you want.'],
+                a: 1,
+                w: ['That\'s not the point. The point is a clear answer.', 'Yes! Saying yes is easier when you already know the price.', 'Clients will keep asking, and that\'s fine. Now you have an answer.', 'The menu is there to make things clear, not to surprise the client.'] }
             ],
-            written: { prompt: '9 AM, nag-message si client: "Bakit wala pang post ngayong araw? Sabi mo daily?" Nag-fail pala ang scheduled post kagabi. Isulat ang reply mo gamit ang Nakita ko / Ginagawa ko / Babalikan kita.', rubric: ['May "Nakita ko": inamin mong alam mo na ang problem, walang drama.', 'May "Ginagawa ko": specific na action.', 'May "Babalikan kita": may oras ng next update.', 'Isang "sorry po" lang, walang sisi.'] }
+            written: {
+              prompt: 'You manage social media for a bakery: $300 a month for 10 FB posts. The client says: "Can you reply to our DMs too? Not many people message us anyway." Their Inbox shows about 25 messages a day. Write your reply to the client.',
+              rubric: ['Says yes in a friendly way, with no blame and no over-apologizing.', 'Explains why this is extra work (the hours or the number of messages).', 'Gives 2 options: an add-on with a price, or a swap within the current scope.', 'Has a next step: you\'ll put the new scope in writing before you start.']
+            }
           }
         },
         {
