@@ -187,12 +187,18 @@ window.COURSE = {
 <p>Search: <i>dental clinic near Marikina</i>. You find a clinic (sample only) with 42 reviews, 4.8 stars, and no website. On Facebook, the comments are full of "how much?" and "can I book an appointment?"</p>
 <ul><li><b>Score:</b> 4 out of 4.</li><li><b>Observation:</b> "Lots of people ask about prices and schedules in the comments, but there's no booking page."</li></ul>
 <p>Quick tips: research first, message later. And don't collect 50 prospects. This isn't a shopping cart you have to fill.</p>
-<h3><span>5</span>Your turn</h3>`,
+<h3><span>5</span>Your turn</h3>
+<p><b>Make your Prospect research sheet</b> (5 minutes, free):</p>
+<ol><li><b>Open a new sheet.</b> Sign in to your Google account, then type <b>sheets.new</b> in your browser's address bar and press Enter. A blank sheet opens.</li><li><b>Name it.</b> Click "Untitled spreadsheet" at the top left and type <i>Prospect research sheet - Dental clinics Marikina</i> (use your own niche and city).</li><li><b>Add the column titles in row 1.</b> Click each cell and type:
+<div style="overflow-x:auto"><table><tr><th>A1</th><th>B1</th><th>C1</th><th>D1</th><th>E1</th><th>F1</th><th>G1</th></tr><tr><td>Business name</td><td>Maps link</td><td>Facebook page</td><td>Reviews</td><td>Website?</td><td>Score</td><td>Observation</td></tr></table></div></li><li><b>Make row 1 stay on top.</b> Click the number <b>1</b> on the left to select the row, press <b>Ctrl+B</b> (Mac: <b>Cmd+B</b>) to make it bold, then go to <b>View &gt; Freeze &gt; 1 row</b>.</li><li><b>Add your first business in row 2.</b>
+<ul><li><b>Business name:</b> copy it from the Google Maps listing.</li><li><b>Maps link:</b> on the listing, click <b>Share &gt; Copy link</b>, then paste it here.</li><li><b>Facebook page:</b> search the business name on Facebook, open their page, copy the link from the address bar.</li><li><b>Reviews:</b> the number in brackets next to the stars, e.g. 44.</li><li><b>Website?:</b> type <i>No</i> if there's no Website button on the listing, <i>Yes</i> if there is.</li><li><b>Score:</b> a number from 0 to 4 (1 point each: no website, 20+ reviews, active, a problem you can fix).</li><li><b>Observation:</b> one specific thing you saw, e.g. <i>No booking link, so people can only book through DMs.</i></li></ul></li><li><b>Repeat</b> for 5 to 10 businesses, one row each.</li><li><b>Put your best prospects on top.</b> Click any cell in column F, then go to <b>Data &gt; Sort sheet &gt; Sort sheet by column F (Z to A)</b>. The highest scores move up.</li><li><b>Mark your #1.</b> Click the row number of your best prospect, click the paint bucket icon, and pick yellow.</li><li><b>Get the link for your portfolio.</b> Click <b>Share</b> (top right), under General access choose <b>Anyone with the link</b> as <b>Viewer</b>, then click <b>Copy link</b>.</li></ol>
+<p>Your sheet should look like this:</p>
+<div style="overflow-x:auto"><table><tr><th>Business name</th><th>Maps link</th><th>Facebook page</th><th>Reviews</th><th>Website?</th><th>Score</th><th>Observation</th></tr><tr><td>Smile Bright Dental (sample)</td><td>maps.app.goo.gl/...</td><td>facebook.com/...</td><td>42</td><td>No</td><td>4</td><td>Lots of people ask about prices and schedules in the comments, but there's no booking page.</td></tr></table></div>`,
           actions: [
-            'Search one niche + your city on Google Maps and open 5 to 10 businesses.',
-            'Add each one to a Google Sheet with these columns: Business name, Maps link, Facebook page, Reviews, Website (yes/no), Score, Observation.',
-            'Score all of them (0 to 4), then pick your 1 best prospect and write one specific observation. Don\'t message them yet.',
-            'Save the Sheet link. This is your Portfolio item: Prospect research sheet.'
+            'Make your Prospect research sheet: go to sheets.new and add the 7 column titles in row 1 (steps above).',
+            'Search one niche + your city on Google Maps and add 5 to 10 businesses, one row each.',
+            'Score all of them (0 to 4), sort by Score, and mark your #1 prospect in yellow. Don\'t message them yet.',
+            'Copy the Share link (Anyone with the link, Viewer). This is your Portfolio item: Prospect research sheet.'
           ],
           quiz: {
             q: [
