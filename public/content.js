@@ -215,6 +215,7 @@ window.COURSE = {
     { n: 3, t: 'Client brief at website audit', when: 'Week 2', d: 'Ano ang itatanong, ano ang i-che-check, at paano isusulat ang simple brief.', ch: 'Isulat ang brief', pf: 'Website audit report', lessons: [
         {
           id: 'm3l1', t: 'Client brief + website audit', min: 7, live: true,
+          video: 'https://youtu.be/4gbWEGwy_Fo',
           key: 'Owners don\'t buy websites. They buy fixes. The audit shows the problem, the brief shows the fix.',
           body: `
 <h3><span>1</span>What is it?</h3>
