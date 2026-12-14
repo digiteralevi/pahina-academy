@@ -290,7 +290,7 @@ function onClick(e) {
       V.out = compile(); V.src = 'local'; V.err = ''; render(); scrollOut(); return;
     case 'gaps': askGaps(); return;
     case 'upgrade': upgrade(); return;
-    case 'reset': S = blank(); S.lang = X.plang() === 'en' ? 'en' : 'tl'; V.out = ''; V.err = ''; saveDraft(); render(); return;
+    case 'reset': S = blank(); V.out = ''; V.err = ''; saveDraft(); render(); return;
     case 'save': if (V.out) { save(V.out, S.b.projectName); render(); } return;
     case 'dl': dl(S.b.projectName || S.sub, V.out); return;
     case 'tocheck': V.auditIn = V.out; V.tab = 'check'; V.err = ''; quickCheck(); window.scrollTo(0, 0); return;
@@ -336,7 +336,7 @@ window.PromptStudio = {
     if (!root || root.dataset.on) return;
     root.dataset.on = '1';
     const d = ls.get(DRAFT, null);
-    S = d && d.cat ? { ...blank(), ...d } : { ...blank(), lang: X.plang() === 'en' ? 'en' : 'tl' };
+    S = d && d.cat ? { ...blank(), ...d } : blank();
     if (!D.some(c => c.id === S.cat)) S = blank();
     root.addEventListener('click', onClick);
     root.addEventListener('input', onInput);
