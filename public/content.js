@@ -312,6 +312,7 @@ window.COURSE = {
         },
         {
           id: 'm8l8', t: 'Bonus: Tamang prompting sa ChatGPT at ibang AI', min: 14, live: true,
+          video: 'https://youtu.be/NmRr9R0Xupg',
           key: 'Kasing-galing lang ng brief mo ang AI. Vague na prompt, generic na output. Kumpletong brief, draft na halos ready nang i-send.',
           body: `
 <h3><span>1</span>What is it?</h3>
