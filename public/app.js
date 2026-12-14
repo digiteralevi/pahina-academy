@@ -52,8 +52,8 @@ const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 $('#tabs').innerHTML = [['home', 'Home'], ['learn', 'Learn'], ['toolkit', 'Toolkit'], ['grades', 'Grades'], ['me', 'Profile']].map(([k, l]) => `<button data-go="${k}">${ico(k)}${l}</button>`).join('');
 $('#nav').innerHTML = [['home', 'Home'], ['learn', 'Learn'], ['toolkit', 'Toolkit'], ['grades', 'Grades'], ['cert', 'Certificate'], ['me', 'Profile']].map(([k, l]) => `<button data-go="${k}">${l}</button>`).join('');
 
-const VIEWS = ['login', 'enroll', 'home', 'learn', 'lesson', 'quiz', 'grades', 'cert', 'mcert', 'toolkit', 'portfolio', 'rates', 'niche', 'me'];
-const TOOLV = ['portfolio', 'rates', 'niche'];
+const VIEWS = ['login', 'enroll', 'home', 'learn', 'lesson', 'quiz', 'grades', 'cert', 'mcert', 'toolkit', 'portfolio', 'rates', 'niche', 'prompts', 'me'];
+const TOOLV = ['portfolio', 'rates', 'niche', 'prompts'];
 function go(v) { if (location.hash !== '#' + v) location.hash = v; else show(); }
 function show() {
   let [v, arg] = location.hash.slice(1).split('/');
@@ -67,6 +67,7 @@ function show() {
   if (v === 'portfolio') openPortfolio();
   if (v === 'rates') renderRates();
   if (v === 'niche') renderNiche();
+  if (v === 'prompts' && window.PromptStudio) { PromptStudio.init({ api, toast, plang }); PromptStudio.open(arg); }
   if (v !== 'portfolio' && pfDirty && PF) toast('May hindi pa naka-save sa portfolio mo. Balikan at i-Save.');
   $$('.view').forEach(el => el.classList.toggle('on', el.id === 'v-' + v));
   const tab = v === 'lesson' || v === 'quiz' ? 'learn' : v === 'enroll' ? 'me' : v === 'mcert' ? 'cert' : TOOLV.includes(v) ? 'toolkit' : v;
@@ -439,6 +440,7 @@ $('#mcCopy').addEventListener('click', async () => { if (!mcCur) return; try { a
 const appIco = {
   portfolio: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h5M7 16h8"/>',
   rates: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/>',
+  prompts: '<path d="M4 17l5-5-5-5M12 19h8"/><path d="M17 3l.9 2.1L20 6l-2.1.9L17 9l-.9-2.1L14 6l2.1-.9z"/>',
   niche: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6" fill="currentColor"/>',
   cert: '<circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/>'
 };
@@ -446,6 +448,7 @@ const APPS = [
   { k: 'portfolio', n: 'Portfolio builder', d: 'Gumawa ng portfolio website na may sariling link, booking button at inquiry form.', kw: 'portfolio website link resume profile samples showcase page' },
   { k: 'rates', n: 'Rate calculator', d: 'Alamin ang tamang singil mo per hour o per package, sa PHP at USD.', kw: 'presyo singil magkano price pricing rate bayad usd php package quote' },
   { k: 'niche', n: 'Niche finder', d: "Sagutin ang 6 na madaling tanong. Malalaman mo kung anong klase ng VA work ang bagay sa'yo.", kw: 'niche specialty ano ang bagay saan magsisimula quiz career' },
+  { k: 'prompts', n: 'Expert Prompt Studio', d: 'Turn your brief into an expert prompt for ChatGPT, Claude or Gemini. Includes a quality check and your own prompt library.', kw: 'prompt ai chatgpt claude gemini caption script expert template library check audit video image copywriting' },
   { k: 'cert', n: 'Certificates', d: 'Tingnan at i-download ang module at course certificates mo.', kw: 'certificate cert diploma graduate verify badge' }
 ];
 const appSvg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${appIco[k]}</svg>`;
@@ -453,6 +456,7 @@ function appStatus(k) {
   if (k === 'portfolio' && pfMeta) return pfMeta.published ? '<span class="tag ok">Live</span>' : '<span class="tag l">Draft</span>';
   if (k === 'cert' && mcerts.length) return `<span class="tag ok">${mcerts.length + (cert ? 1 : 0)} earned</span>`;
   if (k === 'niche' && nicheSaved()) return '<span class="tag ok">Done</span>';
+  if (k === 'prompts' && window.PromptStudio && PromptStudio.count()) return `<span class="tag ok">${PromptStudio.count()} saved</span>`;
   return '<span class="tag l">Free</span>';
 }
 function renderApps() {
@@ -918,6 +922,7 @@ const KB = [
   [/cert|graduate|diploma/i, 'May module certificate ka pag natapos mo ang isang buong module, lalabas agad sa Certificate tab. Para sa full course certificate:\n1. Tapusin ang 8 modules\n2. Pumasa sa lahat ng situation quiz (3/4 pataas)\n3. I-submit ang Final Challenge\nPag approved ni levi, lalabas sa Certificate tab, may QR verify pa.'],
   [/quiz|pasa|bagsak|fail/i, 'Okay lang bumagsak, puwedeng mag-retake kahit ilang beses. Basahin ang explanation sa bawat maling sagot, doon talaga ang learning.'],
   [/presyo|price|singil|magkano/i, 'Gamitin ang Rate calculator sa Toolkit tab, bes! Ilagay lang ang gusto mong kitain at ilang oras ka magtatrabaho, lalabas ang tamang singil sa PHP at USD. Sample ranges lang ang nandoon, hindi guarantee. Nasa Module 8 Lesson 6 ang details.'],
+  [/prompt|chatgpt|gemini|\bai\b/i, 'Use the Expert Prompt Studio in the Toolkit tab! Pick the work and task, fill in the brief, then tap "Build prompt." The Check tab shows which of the 7 parts your prompt is missing. Details are in the Module 8 bonus lesson.'],
   [/template|proposal|contract|script|toolkit/i, 'Nasa Toolkit tab \'yan, bes! Proposal, agreement, outreach scripts at pricing calculator. Ilang links ay ilalabas this week.']
 ];
 const chipsList = ['Ano ang makukuha ko sa Academy?', 'Ano ang outcome after ng certificate?', 'Paano mag-reply sa galit na client?', 'Magkano dapat ang singil ko?'];

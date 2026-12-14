@@ -13,3 +13,5 @@ CREATE TABLE IF NOT EXISTS module_certs(code TEXT PRIMARY KEY, user_id INTEGER N
 CREATE TABLE IF NOT EXISTS portfolios(user_id INTEGER PRIMARY KEY, slug TEXT UNIQUE NOT NULL, published INTEGER DEFAULT 0, data TEXT NOT NULL, updated_at TEXT DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS inquiries(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, name TEXT, contact TEXT, service TEXT, message TEXT, at TEXT DEFAULT (datetime('now')));
 CREATE INDEX IF NOT EXISTS idx_inq_user ON inquiries(user_id, at);
+CREATE TABLE IF NOT EXISTS studio_uses(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, kind TEXT, at TEXT DEFAULT (datetime('now')));
+CREATE INDEX IF NOT EXISTS idx_studio_user ON studio_uses(user_id, at);

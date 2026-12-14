@@ -11,6 +11,7 @@ Free student app ng Pahina Client Solutions Academy (Website & Funnel Strategist
 - Module certificates: issued automatically (`POST /api/module-cert`) when every lesson of a module is live, done and its quiz passed. Code `PCSA-M{module}-{00001}`, checkable on `/verify`. PNG download is drawn in the browser.
 - Portfolio builder (`#portfolio`): saved in D1 `portfolios`; public page at `/p/{slug}` (`functions/p/[slug].js`), rendered by `public/pf-render.js` (shared by the live preview). Inquiries from the page go to D1 `inquiries` and show inside the builder.
 - Rate calculator (`#rates`) and Niche finder (`#niche`): run in the browser only, saved in localStorage. Sample rate ranges are in `RANGES` in `public/app.js`; niches in `NICHES`.
+- Expert Prompt Studio (`#prompts`): from Levi's Expert Prompt Studio. Data (studios, tasks, expert instructions, sample references) in `public/studio-data.js`, app in `public/studio.js`. "Buuin ang prompt" and the quick 7-part check run in the browser. The AI buttons (ask what's missing, upgrade, deep check) call `POST /api/studio` (same Workers AI model as Bes; shares the free daily AI allowance), limited per student per day by the `studio_daily_limit` setting (default 15), counted in D1 `studio_uses`. Saved prompts live in the browser (localStorage).
 - Search (top bar, or press `/`): searches lessons, modules, tools and Toolkit items.
 - New D1 tables are created automatically on first use (see `lib/extra.js`, also listed in `schema.sql`).
 

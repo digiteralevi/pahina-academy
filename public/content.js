@@ -542,6 +542,9 @@ Example: [Paste 1 sample of the tone you want, if you have one.]
 
 Before you answer, ask me up to 3 questions if any info is missing.</pre></div>
 
+<p class="vlab">Try it now: Expert Prompt Studio</p>
+<p>Don't want to type the 7 parts from scratch? Open the <a href="#prompts">Expert Prompt Studio</a> in the Toolkit. Pick the work (captions, video, image, VA tasks, websites and more), fill in the brief, and you get an expert prompt ready to copy. There's also a <a href="#prompts/check">Check</a> tab: paste an old prompt and see which of the 7 parts are missing. You can save your prompts to your own library too.</p>
+
 <p class="vlab">Next level: ang Pahina VA Career Coach</p>
 <p>Ito ang expert prompting na ginawang buong coach. Isang prompt lang, at nagiging personal VA coach mo ang ChatGPT, Claude o Gemini: 5-day full-focus bootcamp na may assessment, graded tasks, mock clients at Save Code para makapag-continue ka. <a href="https://pahina-va-coach.vercel.app" target="_blank" rel="noopener">Buksan at i-copy ang prompt dito</a>.</p>
 
@@ -570,6 +573,7 @@ Before you answer, ask me up to 3 questions if any info is missing.</pre></div>
     { c: 'Templates', t: 'doc', n: 'Sample service agreement', d: 'Plain-English agreement: scope, revisions, payment, ownership. Hindi legal advice.', f: 'Google Doc', url: '' },
     { c: 'Templates', t: 'doc', n: 'Portfolio project briefs', d: '4 ready briefs: dental booking page, bakery order funnel, business audit, coach lead magnet.', f: 'Google Doc', url: '' },
     { c: 'Scripts', t: 'script', n: 'Outreach script bank', d: 'FB, IG at email outreach, follow-ups, at replies pag sinabing "mahal."', f: 'Google Doc', url: '' },
+    { c: 'Scripts', t: 'tool', n: 'Expert Prompt Studio', d: 'Turn your brief into an expert prompt for ChatGPT, Claude or Gemini: captions, video, image, VA tasks, websites and more. Includes a quality check and a prompt library.', f: 'In-app', url: '#prompts' },
     { c: 'Scripts', t: 'script', n: 'AI prompt templates', d: 'Copy-ready prompts, Taglish at English, para sa captions, client replies, content calendar, proposal, rate quote at international clients.', f: 'In-app', url: '#lesson/m8l8' },
     { c: 'Scripts', t: 'script', n: '"I got it!" client messages', d: 'Ready replies pag may problem, delay o pagkakamali.', f: 'In-app', url: '#lesson/m1l2' },
     { c: 'Calculators', t: 'sheet', n: 'Rate at pricing calculator', d: 'Per hour o per package. Lalabas ang presyo, 50/50 split at effective hourly rate, sa PHP at USD.', f: 'In-app', url: '#rates' },
