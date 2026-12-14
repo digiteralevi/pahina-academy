@@ -284,6 +284,41 @@ async function bes(env, req, user) {
   return json({ reply: text });
 }
 
+// ---------- Expert Prompt Studio (Toolkit) ----------
+// Uses the same Workers AI model as Bes, with its own daily limit per student (settings key studio_daily_limit, default 15).
+const STUDIO_AI = '@cf/google/gemma-4-26b-a4b-it';
+const STUDIO_BASE = 'You help students of Pahina Academy (Filipino VAs, social media managers and freelancers) write expert prompts for AI tools like ChatGPT, Claude and Gemini. Only do prompt work for the brief or prompt given. Never invent prices, results, testimonials or credentials; use [placeholders] for missing facts.\n\n';
+async function studioLeft(env, user) {
+  await ensureTables(env);
+  const limit = Number(await setting(env, 'studio_daily_limit')) || 15;
+  const used = await env.DB.prepare("SELECT COUNT(*) AS n FROM studio_uses WHERE user_id=? AND at > datetime('now','-1 day')").bind(user.id).first();
+  return { limit, left: Math.max(0, limit - (used?.n || 0)) };
+}
+async function studio(env, req, user) {
+  const b = await req.json().catch(() => ({}));
+  const kind = ['build', 'gaps', 'audit'].includes(b.kind) ? b.kind : '';
+  const prompt = clip(b.prompt, 9000), system = clip(b.system, 4000);
+  if (!kind || !prompt) return err('Walang laman.');
+  const { limit, left } = await studioLeft(env, user);
+  if (left <= 0) return json({ text: null, limit: true, left: 0 });
+  if (!env.AI) return json({ text: null, busy: true, left });
+  let text = '';
+  try {
+    const out = await env.AI.run(STUDIO_AI, {
+      messages: [{ role: 'system', content: STUDIO_BASE + system }, { role: 'user', content: prompt }],
+      max_tokens: kind === 'gaps' ? 600 : 2400, temperature: kind === 'gaps' ? 0.4 : 0.6, chat_template_kwargs: { enable_thinking: false }
+    });
+    text = out?.response ?? out?.choices?.[0]?.message?.content ?? out?.result?.response ?? '';
+    if (typeof text !== 'string') text = JSON.stringify(text);
+  } catch (e) {
+    return json({ text: null, busy: true, left });
+  }
+  text = text.trim();
+  if (!text) return json({ text: null, busy: true, left });
+  await env.DB.prepare('INSERT INTO studio_uses(user_id,kind) VALUES(?,?)').bind(user.id, kind).run();
+  return json({ text, left: left - 1, limit });
+}
+
 async function wish(env, req, user) {
   const b = await req.json().catch(() => ({}));
   const w = clip(b.wish, 300);
@@ -365,6 +400,8 @@ export async function onRequest({ request, env, params }) {
     if (path === '/submit' && m === 'POST') return submit(env, request, user);
     if (path === '/bes' && m === 'POST') return bes(env, request, user);
     if (path === '/wish' && m === 'POST') return wish(env, request, user);
+    if (path === '/studio' && m === 'GET') return json(await studioLeft(env, user));
+    if (path === '/studio' && m === 'POST') return studio(env, request, user);
     if (path === '/module-cert' && m === 'POST') return moduleCert(env, request, user);
     if (path === '/portfolio' && m === 'GET') return portfolioGet(env, user);
     if (path === '/portfolio' && m === 'POST') return portfolioSave(env, request, user);
