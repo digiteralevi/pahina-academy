@@ -212,7 +212,51 @@ window.COURSE = {
           }
         }
       ] },
-    { n: 3, t: 'Client brief at website audit', when: 'Week 2', d: 'Ano ang itatanong, ano ang i-che-check, at paano isusulat ang simple brief.', ch: 'Isulat ang brief', pf: 'Website audit report', lessons: [] },
+    { n: 3, t: 'Client brief at website audit', when: 'Week 2', d: 'Ano ang itatanong, ano ang i-che-check, at paano isusulat ang simple brief.', ch: 'Isulat ang brief', pf: 'Website audit report', lessons: [
+        {
+          id: 'm3l1', t: 'Client brief + website audit', min: 7, live: true,
+          video: 'https://youtu.be/4gbWEGwy_Fo',
+          key: 'Owners don\'t buy websites. They buy fixes. The audit shows the problem, the brief shows the fix.',
+          body: `
+<h3><span>1</span>What is it?</h3>
+<ul><li><b>Website audit:</b> a quick health check of your prospect's online presence: their website, <a href="https://www.google.com/maps" target="_blank" rel="noopener">Google Maps</a> listing and Facebook page.</li><li><b>Client brief:</b> one page that says what you'll build, and why.</li></ul>
+<p>Do the audit first. The problems you find go straight into the brief.</p>
+<h3><span>2</span>Why does it matter?</h3>
+<p>Business owners don't buy websites. They buy fixes to their problems. The audit shows the problem, with proof. The brief shows the fix. And your first message almost writes itself.</p>
+<h3><span>3</span>How do you do it?</h3>
+<p><b>The 6-check audit.</b> Each check is either <b>Pass</b> or <b>Fix</b>:</p>
+<ol><li><b>5-second test.</b> Open their site. In 5 seconds, can you tell what they do, where they are, and how to book?</li><li><b>Mobile.</b> Open it on your phone. Is the text easy to read? Are the buttons easy to tap?</li><li><b>Speed.</b> Go to <a href="https://pagespeed.web.dev" target="_blank" rel="noopener">PageSpeed Insights</a>, paste their link, click <b>Analyze</b>. Check the <b>Performance</b> score on the <b>Mobile</b> tab. Under 50 = Fix.</li><li><b>Main button.</b> Is there one clear action, like "Book now" or "Message us"? Click it. Does it work?</li><li><b>Trust.</b> Reviews, real photos, prices or an FAQ. Would a stranger trust them?</li><li><b>Padlock.</b> Does the link start with <b>https</b>? If not, browsers show "Not secure." = Fix.</li></ol>
+<p><b>No website?</b> Use the same checks on their Google listing and Facebook page: missing hours, no photos, no booking link, slow replies. Those all count.</p>
+<p><b>The audit report.</b> For each check, write: Pass or Fix, what you saw, and how you'd fix it. End with your <b>top 3 fixes</b>. Keep it kind: "No booking button on mobile," not "Your site is terrible."</p>
+<p><b>The brief: 6 questions, 1 page.</b></p>
+<ol><li>What do they sell?</li><li>Who's their ideal customer?</li><li>What should visitors do? (book, call, buy)</li><li>What's broken right now? (from your audit)</li><li>What pages do they need?</li><li>Deadline and budget?</li></ol>
+<p>You won't know everything yet, and that's fine. Fill in what you can from your research, and write <b>To ask</b> for the rest.</p>
+<h3><span>4</span>Real example</h3>
+<p>Smile Bright Dental (sample only):</p>
+<div style="overflow-x:auto"><table><tr><th>Business</th><td>Smile Bright Dental, Marikina (dental clinic)</td></tr><tr><th>Goal</th><td>More online bookings</td></tr><tr><th>Audience</th><td>Families in Marikina</td></tr><tr><th>Main action</th><td>Book a checkup</td></tr><tr><th>Problems</th><td>No website; price questions pile up in Facebook comments</td></tr><tr><th>Pages</th><td>Home, Services with prices, Booking, FAQ</td></tr><tr><th>Deadline / budget</th><td>To ask</td></tr></table></div>
+<p>Quick tips: always test on your phone, since most of their customers are on mobile. And keep the brief to 1 page. If it needs a scroll bar, it's a novel.</p>
+<h3><span>5</span>Your turn</h3>
+<p><b>Make your Website audit report</b> (Google Docs, free):</p>
+<ol><li><b>Open a new doc.</b> Sign in to Google, then click <a href="https://docs.new" target="_blank" rel="noopener"><b>docs.new</b></a> (or type it in your browser's address bar). A blank doc opens.</li><li><b>Name it.</b> Click "Untitled document" at the top left and type <i>Website audit report - [business name]</i>.</li><li><b>Add a table.</b> Go to <b>Insert &gt; Table</b> and pick <b>4 columns x 7 rows</b> (move your mouse until the box says 4 x 7, then click).</li><li><b>Type the titles in row 1:</b> Check, Pass / Fix, What I saw, How to fix.</li><li><b>Type the 6 checks in the first column</b>, one per row: 5-second test, Mobile, Speed, Main button, Trust, Padlock.</li><li><b>Do each check and fill in the row.</b> For Speed, open <a href="https://pagespeed.web.dev" target="_blank" rel="noopener">PageSpeed Insights</a> in a new tab and write the Mobile Performance score, e.g. <i>38 on mobile</i>.</li><li><b>Under the table, type "Top 3 fixes"</b> and list the 3 most important fixes, 1 line each.</li><li><b>Get the link for your portfolio.</b> Click <b>Share</b> (top right), under General access choose <b>Anyone with the link</b> as <b>Viewer</b>, then click <b>Copy link</b>.</li></ol>
+<p><b>Write your 1-page brief</b> (your challenge):</p>
+<ol><li>Click <a href="https://docs.new" target="_blank" rel="noopener"><b>docs.new</b></a> again and name it <i>Client brief - [business name]</i>.</li><li>Type these 7 labels, each on its own line: <b>Business, Goal, Audience, Main action, Problems, Pages, Deadline / budget</b>. Tip: select them all and press <b>Ctrl+B</b> (Mac: <b>Cmd+B</b>) to make them bold.</li><li>Fill in each one from your research and your audit. For <b>Problems</b>, copy your top 3 fixes from the audit report.</li><li>Anything you don't know yet, write <b>To ask</b>.</li><li>Check it fits on 1 page. Done!</li></ol>`,
+          actions: [
+            'Run the 6-check audit on the prospect you picked in Module 2 (use PageSpeed Insights for Speed, and your phone for Mobile).',
+            'Make your Website audit report in Google Docs with the 4-column table and your top 3 fixes (steps above).',
+            'Write your 1-page client brief with the 7 labels. Write "To ask" for anything you don\'t know yet.',
+            'Copy the Share link of your audit report (Anyone with the link, Viewer). This is your Portfolio item: Website audit report.'
+          ],
+          quiz: {
+            q: [
+              { q: 'You open your prospect\'s website. After 5 seconds you still can\'t tell where they are or how to book. What do you write for the 5-second test?', o: ['Pass, the site has nice colors.', 'Fix: "Can\'t find the location or a way to book on the first screen."', 'Fix: "The website is bad."', 'Skip it, that check doesn\'t matter much.'], a: 1, w: ['Colors don\'t pass the test. A visitor has to know what, where and how to book.', 'Yes! Fix, plus exactly what you saw. That\'s useful and kind.', 'It\'s a Fix, but "bad" doesn\'t say what\'s wrong, and it sounds like an insult.', 'It\'s one of the most important checks. Most visitors leave in seconds.'] },
+              { q: 'PageSpeed Insights gives their site 34 on Mobile and 78 on Desktop. What do you write for Speed?', o: ['Pass, because 78 is good.', 'Fix: "34 on mobile, so it loads slowly on phones."', 'Pass, the average is about 56.', 'Skip it, speed is too technical for clients.'], a: 1, w: ['Most of their customers are on phones. Check the Mobile score.', 'Yes! Under 50 on mobile is a Fix, and you said it in plain words.', 'Don\'t average them. The Mobile score is the one that counts.', 'Just explain it simply: "slow on phones." Clients get that.'] },
+              { q: 'Your prospect has no website, just a Google listing and a Facebook page. What do you do?', o: ['Skip the audit, there\'s nothing to check.', 'Audit their Google listing and Facebook page with the same 6 checks.', 'Build the website first, then do the audit.', 'Ask them for their website login.'], a: 1, w: ['There\'s a lot to check: hours, photos, booking link, reviews, replies.', 'Yes! Missing hours, no photos and no booking link all count as Fix.', 'The audit tells you what to build. Do it first.', 'You don\'t need any login. The audit uses only what anyone can see.'] },
+              { q: 'You\'re writing the brief, but you don\'t know their budget or deadline yet. What do you write?', o: ['Guess a number so the brief looks complete.', 'Leave the whole brief for later.', '"To ask", and fill in the rest from your research.', 'Write "cheapest possible."'], a: 2, w: ['A wrong guess can cost you the client. Don\'t make it up.', 'You can do most of it now, from your research and audit.', 'Yes! You\'ll ask on your first call. The rest you can already fill in.', 'Never assume that. And it sets a low price before you\'ve even talked.'] }
+            ],
+            written: { prompt: 'Write the "Top 3 fixes" for the prospect you picked in Module 2. For each fix: what you saw, and how you\'d fix it, in 1 line.', rubric: ['Each fix comes from a real check I did (not a guess).', 'Each one says exactly what I saw, e.g. "No booking button on mobile."', 'Each one has a simple fix a client would understand.', 'It\'s kind: no insults like "your site is bad."'] }
+          }
+        }
+      ] },
     { n: 4, t: 'Gawin ang demo website', when: 'Week 3', d: 'Mag-build ng demo para sa prospect mo, kahit wala kang coding skills.', ch: 'I-build ang demo', pf: 'Live demo website', lessons: [] },
     { n: 5, t: 'Funnel basics', when: 'Week 3', d: 'Paano nagiging lead ang visitor: page, offer, form, follow-up.', ch: 'I-map ang funnel', pf: 'Funnel map', lessons: [] },
     { n: 6, t: 'Service package at presyo', when: 'Week 4', d: 'Gawing malinaw na package ang service mo, at paano mag-explain ng price.', ch: 'Isulat ang package', pf: 'Service package one-pager', lessons: [] },
