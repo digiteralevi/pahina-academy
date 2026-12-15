@@ -50,9 +50,10 @@ $('#seg').addEventListener('click', e => { const b = e.target.closest('[data-t]'
 const icons = { toolkit: '<path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18"/>', home: '<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>', learn: '<path d="M4 19V6a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM8 8h6"/>', grades: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', cert: '<circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/>', me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-7 8-7s7 2 8 7"/>' };
 const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${icons[k]}</svg>`;
 $('#tabs').innerHTML = [['home', 'Home'], ['learn', 'Learn'], ['toolkit', 'Toolkit'], ['grades', 'Grades'], ['me', 'Profile']].map(([k, l]) => `<button data-go="${k}">${ico(k)}${l}</button>`).join('');
-$('#nav').innerHTML = [['home', 'Home'], ['learn', 'Learn'], ['toolkit', 'Toolkit'], ['grades', 'Grades'], ['cert', 'Certificate'], ['me', 'Profile']].map(([k, l]) => `<button data-go="${k}">${l}</button>`).join('');
+$('#nav').innerHTML = [['home', 'Home'], ['learn', 'Learn'], ['found', 'Foundation'], ['pro', 'Pro'], ['toolkit', 'Toolkit'], ['grades', 'Grades'], ['cert', 'Certificate'], ['me', 'Profile']].map(([k, l]) => `<button data-go="${k}">${l}</button>`).join('');
 
-const VIEWS = ['login', 'enroll', 'home', 'learn', 'lesson', 'quiz', 'grades', 'cert', 'mcert', 'toolkit', 'portfolio', 'rates', 'niche', 'prompts', 'me'];
+const VIEWS = ['login', 'enroll', 'home', 'learn', 'lesson', 'quiz', 'grades', 'cert', 'mcert', 'toolkit', 'portfolio', 'rates', 'niche', 'prompts', 'me', ...(window.Hub ? Hub.views : [])];
+const HUBTAB = { found: 'found', flesson: 'found', guide: 'found', costs: 'found', pro: 'pro', plesson: 'pro', ideas: 'pro', comm: 'pro', redeem: 'pro' };
 const TOOLV = ['portfolio', 'rates', 'niche', 'prompts'];
 function go(v) { if (location.hash !== '#' + v) location.hash = v; else show(); }
 function show() {
@@ -68,11 +69,12 @@ function show() {
   if (v === 'rates') renderRates();
   if (v === 'niche') renderNiche();
   if (v === 'prompts' && window.PromptStudio) { PromptStudio.init({ api, toast, plang }); PromptStudio.open(arg); }
+  if (window.Hub && Hub.views.includes(v)) { const r = Hub.show(v, arg); if (r) v = r; }
   if (v !== 'portfolio' && pfDirty && PF) toast('May hindi pa naka-save sa portfolio mo. Balikan at i-Save.');
   $$('.view').forEach(el => el.classList.toggle('on', el.id === 'v-' + v));
-  const tab = v === 'lesson' || v === 'quiz' ? 'learn' : v === 'enroll' ? 'me' : v === 'mcert' ? 'cert' : TOOLV.includes(v) ? 'toolkit' : v;
+  const tab = v === 'lesson' || v === 'quiz' ? 'learn' : v === 'enroll' ? 'me' : v === 'mcert' ? 'cert' : TOOLV.includes(v) ? 'toolkit' : HUBTAB[v] || v;
   $$('#nav [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === tab));
-  $$('#tabs [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === (tab === 'cert' ? 'grades' : tab)));
+  $$('#tabs [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === (tab === 'cert' ? 'grades' : tab === 'found' || tab === 'pro' ? 'learn' : tab)));
   if (v === 'enroll' && U) { $('#fName').value = U.name || ''; $('#fRole').value = U.role || 'Virtual Assistant'; $('#fGoal').value = U.goal || 'Makuha ang first website client ko'; $('#fMarket').value = U.market || 'Local PH small businesses'; }
   $('#fab').style.display = !U || !U.enrolled || v === 'enroll' || v === 'portfolio' ? 'none' : '';
   $('#fab').classList.remove('away');
@@ -503,6 +505,7 @@ function searchIndex() {
     it.push({ ty: 'Module', n: `Module ${m.n}: ${m.t}`, d: m.d, go: 'learn', kw: m.ch + ' ' + (m.pf || '') });
     m.lessons.forEach((l, i) => it.push({ ty: l.live ? 'Lesson' : 'Soon', n: l.t, d: l.live ? `Module ${m.n} • Lesson ${i + 1} • ${l.key || ''}` : `Module ${m.n} • Coming soon`, go: l.live ? 'lesson/' + l.id : 'learn', kw: l.live ? strip(l.body) + ' ' + (l.actions || []).join(' ') : '' }));
   });
+  if (window.Hub) Hub.searchItems().forEach(x => it.push(x));
   C.toolkit.forEach(r => it.push({ ty: 'Template', n: r.n, d: r.d, go: !r.url ? 'toolkit' : r.url.startsWith('#') ? r.url.slice(1) : r.url, kw: r.c + ' ' + r.f }));
   it.forEach(x => { x.fn = fold(x.n); x.fd = fold(x.d); x.fk = fold(x.kw); });
   return SIDX = it;
@@ -977,6 +980,9 @@ function initGoogle() {
   google.accounts.id.renderButton($('#gBtn'), { theme: 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', width: 300 });
 }
 window.gsiReady = initGoogle;
+
+// Used by hub.js (Foundation + Pahina Pro screens)
+window.AppAPI = { api, toast, go, applyPL: () => applyPL(), isDone: id => done.has(id), markDone, user: () => U };
 
 async function load() {
   try {
