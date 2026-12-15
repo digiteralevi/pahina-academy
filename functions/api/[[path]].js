@@ -5,6 +5,7 @@ import '../../public/content.js';
 import '../../public/pf-render.js';
 import { ensureTables, moduleCode } from '../../lib/extra.js';
 import { accessGet, accessCreate, share as demoShare, corsFor } from '../../lib/demo.js';
+import { proCatalog, proLesson, proIdeas, proCommunities, proProgress, proPrint, proFile, proRedeem, proIssue, guideMedia, adminPro, adminProGrant, adminProCodes, adminMedia, adminProSettings } from '../../lib/pro.js';
 const COURSE = globalThis.COURSE;
 const PF = globalThis.PFRender;
 
@@ -132,7 +133,7 @@ async function profile(env, req, user) {
 
 async function progress(env, req, user) {
   const { lessonId } = await req.json().catch(() => ({}));
-  if (!/^m\d+l\d+$/.test(lessonId || '')) return err('Invalid lesson.');
+  if (!/^(m\d+l\d+|f\d+l\d+|g-[a-z]+)$/.test(lessonId || '')) return err('Invalid lesson.');
   await env.DB.prepare('INSERT OR IGNORE INTO progress(user_id,lesson_id) VALUES(?,?)').bind(user.id, lessonId).run();
   return json({ ok: true });
 }
@@ -393,6 +394,7 @@ export async function onRequest({ request, env, params }) {
       const origin = request.headers.get('origin');
       if (origin && origin !== url.origin) return err('Bad origin.', 403);
     }
+    if (path === '/pro/issue' && m === 'POST') return proIssue(env, request); // server-to-server from the shop (secret header)
     if (path === '/config' && m === 'GET') return config(env);
     if (path === '/auth/google' && m === 'POST') return googleLogin(env, request);
     if (path === '/logout' && m === 'POST') return logout(env, request);
@@ -400,7 +402,20 @@ export async function onRequest({ request, env, params }) {
     if (path === '/inquiry' && m === 'POST') return inquiry(env, request);
 
     const user = await currentUser(env, request);
+    if (path.startsWith('/pro/print/') && m === 'GET') return proPrint(env, user, await isAdmin(env, user), path.slice(11));
     if (!user) return err('Mag-sign in muna.', 401);
+    if (path.startsWith('/pro/')) {
+      const admin = await isAdmin(env, user);
+      if (path === '/pro/catalog' && m === 'GET') return proCatalog(env, user, admin);
+      if (path.startsWith('/pro/lesson/') && m === 'GET') return proLesson(env, user, admin, path.slice(12));
+      if (path === '/pro/ideas' && m === 'GET') return proIdeas(env, user, admin);
+      if (path === '/pro/communities' && m === 'GET') return proCommunities(env, user, admin);
+      if (path.startsWith('/pro/file/') && m === 'GET') return proFile(env, user, admin, path.slice(10));
+      if (path === '/pro/progress' && m === 'POST') return proProgress(env, request, user, admin);
+      if (path === '/pro/redeem' && m === 'POST') return proRedeem(env, request, user);
+      return err('Not found.', 404);
+    }
+    if (path === '/guide-media' && m === 'GET') return guideMedia(env);
     if (path === '/me' && m === 'GET') return me(env, user);
     if (path === '/profile' && m === 'POST') return profile(env, request, user);
     if (path === '/progress' && m === 'POST') return progress(env, request, user);
@@ -425,6 +440,11 @@ export async function onRequest({ request, env, params }) {
       if (path === '/admin/overview' && m === 'GET') return adminOverview(env);
       if (path === '/admin/review' && m === 'POST') return adminReview(env, request);
       if (path === '/admin/settings' && m === 'POST') return adminSettings(env, request);
+      if (path === '/admin/pro' && m === 'GET') return adminPro(env);
+      if (path === '/admin/pro/grant' && m === 'POST') return adminProGrant(env, request, user);
+      if (path === '/admin/pro/codes' && m === 'POST') return adminProCodes(env, request);
+      if (path === '/admin/pro/settings' && m === 'POST') return adminProSettings(env, request);
+      if (path === '/admin/media' && m === 'POST') return adminMedia(env, request);
     }
     return err('Not found.', 404);
   } catch (e) {

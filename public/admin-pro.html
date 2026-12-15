@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tl" data-theme="dark" data-acc="violet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pahina Pro admin • Pahina Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+<script>try{const l=JSON.parse(localStorage.getItem('pa-look')||'{}');if(l.theme)document.documentElement.dataset.theme=l.theme;if(l.acc)document.documentElement.dataset.acc=l.acc}catch(e){}</script>
+<style>body{padding-bottom:40px}.tabsA{display:flex;gap:8px;overflow-x:auto;margin:10px 0 16px}.tabsA button{flex:none;min-height:42px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-weight:600}.tabsA button.on{background:var(--grad);color:#fff;border-color:transparent}
+.pane{display:none}.pane.on{display:block}.list{display:grid;gap:8px}.item{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}.item small{color:var(--mute);display:block;margin-top:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row input,.row select{flex:1;min-width:180px}code{user-select:all}
+.slot{display:flex;justify-content:space-between;gap:10px;align-items:center}.slot.have b{color:var(--ok)}
+#prev{position:relative;max-width:900px;cursor:crosshair;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}#prev img{display:block;width:100%}
+#prev .mk{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#ef4444;color:#fff;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(239,68,68,.35)}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><div class="mark">P</div><div>Pahina Academy<small>Pahina Pro admin</small></div></a><a class="btn ghost sm" href="/admin" style="margin-left:auto">Main admin</a></div></header>
+<div class="wrap" id="app"><p class="mute">Loading...</p></div>
+<div class="toast" id="toast" hidden></div>
+<script src="/foundation.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;setTimeout(()=>e.hidden=true,3500)};
+async function api(p,b){const r=await fetch('/api'+p,b===undefined?{}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Error');return d}
+const day=s=>String(s||'').slice(0,16).replace('T',' ');
+let D,tab='codes',newCodes=[],sel='',marks=[];
+// Foundation (free) screenshot slots come from public/foundation.js; Pro slots come from the server.
+const FSLOTS=FOUNDATION.guides.flatMap(g=>g.steps.map((s,i)=>s.shot?{key:`g-${g.id}-${i+1}`,label:`Screenshot • ${g.name} • step ${i+1}: ${s.shot}`}:null).filter(Boolean));
+async function load(){try{D=await api('/admin/pro')}catch(e){$('#app').innerHTML=`<h1>Pahina Pro admin</h1><p>${esc(e.message)} <a href="/">Mag-sign in muna</a> gamit ang admin Gmail.</p>`;return}draw()}
+const mediaOf=k=>(D.media.find(m=>m.key===k)||{}).data;
+function draw(){
+ const used=D.codes.filter(c=>c.used_by&&!c.revoked).length,active=D.grants.filter(g=>!g.revoked).length;
+ const slots=[...D.proSlots,...FSLOTS],have=slots.filter(s=>mediaOf(s.key)).length,vids=D.proSlots.filter(s=>s.key.startsWith('video:')),vh=vids.filter(s=>mediaOf(s.key)).length;
+ $('#app').innerHTML=`<h1>Pahina Pro admin</h1>
+ <div class="kpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0">${[[active,'students with Pro'],[D.codes.length-used,'unused codes'],[vh+' / '+vids.length,'videos added'],[have-vh+' / '+(slots.length-vids.length),'screenshots added']].map(([b,s])=>`<div class="card" style="padding:14px"><b style="font-size:26px;font-weight:800;display:block">${b}</b><span class="mute" style="font-size:13px">${s}</span></div>`).join('')}</div>
+ <div class="tabsA">${[['codes','Access codes'],['grants','Students with Pro'],['media','Videos + screenshots'],['pay','How to buy text']].map(([k,l])=>`<button data-t="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
+ <div class="pane ${tab==='codes'?'on':''}">
+  <div class="card"><h3>Gumawa ng access codes</h3><p class="mute" style="font-size:15px">Para sa buyers na nagbayad via GCash/Maya. Isang code = isang student. Ibigay ang code (o ang redeem link) sa buyer. Puwede ring gumawa ng code sa License Desk ng shop mo.</p>
+   <form id="gen" class="row"><input id="gN" type="number" min="1" max="50" value="1" style="max-width:110px"><input id="gNote" placeholder="Note (buyer name, GCash ref)"><button class="btn">Generate</button></form>
+   ${newCodes.length?`<div class="list" style="margin-top:12px">${newCodes.map(c=>`<div class="item"><code>${c}</code><small>Redeem link: <code>${location.origin}/#redeem/${c}</code></small></div>`).join('')}</div>`:''}</div>
+  <div class="list" style="margin-top:16px">${D.codes.map(c=>`<div class="item"><div class="slot"><span><code>${esc(c.code)}</code> ${c.revoked?'<span class="tag l">Revoked</span>':c.used_by?'<span class="tag ok">Used</span>':'<span class="tag">Unused</span>'}</span><button class="btn sm ghost" data-cr="${esc(c.code)}" data-rv="${c.revoked?0:1}">${c.revoked?'Restore':'Revoke'}</button></div><small>${esc(c.note||'')} • made ${day(c.created_at)}${c.used_by?` • used by ${esc(c.used_by)} ${day(c.used_at)}`:''}</small></div>`).join('')||'<p class="mute">Wala pang codes.</p>'}</div></div>
+ <div class="pane ${tab==='grants'?'on':''}">
+  <div class="card"><h3>Grant Pro by email</h3><p class="mute" style="font-size:15px">Gamitin kung alam mo ang Gmail na pang-sign in ng student. Kung code ang gamit nila, automatic na lalabas sila dito.</p>
+   <form id="gr" class="row"><input id="grE" type="email" placeholder="student@gmail.com"><input id="grN" placeholder="Note (GCash ref)"><button class="btn">Grant</button></form></div>
+  <div class="list" style="margin-top:16px">${D.grants.map(g=>`<div class="item"><div class="slot"><span><b>${esc(g.name||g.email)}</b> ${g.revoked?'<span class="tag l">Revoked</span>':'<span class="tag ok">Active</span>'}</span><button class="btn sm ghost" data-ge="${esc(g.email)}" data-rv="${g.revoked?0:1}">${g.revoked?'Restore':'Revoke'}</button></div><small>${esc(g.email)} • ${esc(g.note||'')} • by ${esc(g.granted_by||'')} ${day(g.granted_at)} • ${g.lessonsRead}/${D.totalLessons} guides read</small></div>`).join('')||'<p class="mute">Wala pa.</p>'}</div></div>
+ <div class="pane ${tab==='media'?'on':''}">
+  <div class="card"><h3>Magdagdag ng video o screenshot</h3>
+   <p class="mute" style="font-size:15px">Video: YouTube link (unlisted). Lalabas lang ito sa Pro students, at doon pa lang mamarkahan ang lesson na "video-complete." Screenshot: totoong screenshot ng platform, naka-upload sa Cloudinary (o ibang https link). I-click ang image para lagyan ng numbered marker, at isulat ang maikling paliwanag.</p>
+   <label>Slot<select id="mSlot"><option value="">Pumili...</option>${slots.map(s=>`<option value="${esc(s.key)}" ${s.key===sel?'selected':''}>${mediaOf(s.key)?'✓ ':''}${esc(s.label)}</option>`).join('')}</select></label>
+   <div id="mEdit"></div></div>
+  <p class="sec">Status</p><div class="list">${slots.map(s=>`<div class="item slot ${mediaOf(s.key)?'have':''}"><span>${mediaOf(s.key)?'<b>✓</b> ':'○ '}${esc(s.label)}</span><button class="btn sm ghost" data-pick="${esc(s.key)}">Edit</button></div>`).join('')}</div></div>
+ <div class="pane ${tab==='pay'?'on':''}"><div class="card"><h3>"Paano bumili" text</h3><p class="mute" style="font-size:15px">Lalabas sa Pahina Pro page ng students na wala pang access. Ilagay ang link ng product sa shop mo o kung paano mag-GCash/Maya.</p>
+  <form id="pf" style="display:grid;gap:10px"><textarea id="pI" rows="5" maxlength="1500">${esc(D.payInfo)}</textarea><button class="btn">Save</button></form></div></div>`;
+ if(tab==='media')drawEdit();
+}
+function drawEdit(){
+ const el=$('#mEdit');if(!sel){el.innerHTML='';return}
+ const cur=mediaOf(sel)||{},isVid=sel.startsWith('video:');
+ if(!isVid&&!marks.length&&cur.marks)marks=cur.marks.map(m=>({...m}));
+ el.innerHTML=`<form id="mf" style="display:grid;gap:10px;margin-top:12px"><label>${isVid?'YouTube link':'Image URL (https)'}<input id="mU" value="${esc(cur.url||'')}" placeholder="https://"></label>
+ ${isVid?'':`<label>Alt text<input id="mA" value="${esc(cur.alt||'')}" maxlength="200"></label><div id="prev"></div><div id="mks" class="list"></div>`}
+ <div class="row"><button class="btn">Save</button>${cur.url?'<button type="button" class="btn ghost" id="mDel">Remove</button>':''}${isVid?'':'<button type="button" class="btn ghost" id="mClr">Clear markers</button>'}</div></form>`;
+ if(!isVid){
+  const pv=()=>{const u=$('#mU').value.trim();$('#prev').innerHTML=/^https:\/\//.test(u)?`<img src="${esc(u)}" alt="">${marks.map((m,i)=>`<span class="mk" style="left:${m.x}%;top:${m.y}%">${i+1}</span>`).join('')}`:'<p class="mute" style="padding:12px;margin:0">I-paste ang image URL para makita ang preview.</p>';
+   $('#mks').innerHTML=marks.map((m,i)=>`<div class="row"><b>${i+1}</b><input data-mt="${i}" value="${esc(m.t||'')}" placeholder="Hal. I-click ang Upload" maxlength="80"><button type="button" class="btn sm ghost" data-md="${i}">×</button></div>`).join('')};
+  pv();$('#mU').addEventListener('change',pv);
+  $('#prev').addEventListener('click',e=>{const img=$('#prev img');if(!img||marks.length>=12)return;const r=img.getBoundingClientRect();marks.push({x:+((e.clientX-r.left)/r.width*100).toFixed(1),y:+((e.clientY-r.top)/r.height*100).toFixed(1),t:''});pv()});
+  $('#mks').addEventListener('input',e=>{const i=e.target.dataset.mt;if(i!==undefined)marks[+i].t=e.target.value});
+  $('#mks').addEventListener('click',e=>{const i=e.target.dataset.md;if(i!==undefined){marks.splice(+i,1);pv()}});
+  $('#mClr').onclick=()=>{marks=[];pv()};
+ }
+ const del=$('#mDel');if(del)del.onclick=async()=>{try{await api('/admin/media',{key:sel,remove:true});toast('Removed');marks=[];load()}catch(e){toast(e.message)}};
+}
+document.addEventListener('click',async e=>{
+ const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;draw();return}
+ const p=e.target.closest('[data-pick]');if(p){sel=p.dataset.pick;marks=[];draw();scrollTo(0,0);return}
+ const c=e.target.closest('[data-cr]');if(c){try{await api('/admin/pro/codes',c.dataset.rv==='1'?{revoke:c.dataset.cr}:{restore:c.dataset.cr});toast('Saved');load()}catch(err){toast(err.message)}return}
+ const g=e.target.closest('[data-ge]');if(g){try{await api('/admin/pro/grant',{email:g.dataset.ge,revoke:g.dataset.rv==='1'});toast('Saved');load()}catch(err){toast(err.message)}return}
+});
+document.addEventListener('change',e=>{if(e.target.id==='mSlot'){sel=e.target.value;marks=[];drawEdit()}});
+document.addEventListener('submit',async e=>{
+ e.preventDefault();const id=e.target.id;
+ try{
+  if(id==='gen'){const r=await api('/admin/pro/codes',{count:+$('#gN').value,note:$('#gNote').value});newCodes=r.codes;toast(r.codes.length+' code(s) ready');await load()}
+  if(id==='gr'){await api('/admin/pro/grant',{email:$('#grE').value,note:$('#grN').value});toast('Granted');await load()}
+  if(id==='pf'){await api('/admin/pro/settings',{payInfo:$('#pI').value});toast('Saved');await load()}
+  if(id==='mf'){const b={key:sel,url:$('#mU').value.trim()};if(!sel.startsWith('video:')){b.alt=$('#mA').value;b.marks=marks}await api('/admin/media',b);toast('Saved');marks=[];await load()}
+ }catch(err){toast(err.message)}
+});
+load();
+</script>
+</body>
+</html>
